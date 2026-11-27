@@ -70,7 +70,7 @@ parser.add_argument('target', type=str, help='''Name of the target to be predict
 parser.add_argument('num_cores', type=int, default=1,
                     help='Number of cores to be used for parallel processing. Default is 1.')
 
-parser.add_argument('num_gpus', type=int, default=1,)
+parser.add_argument('num_gpus', type=int, default=0,)
 
 args = parser.parse_args()
 feature_comb = args.feature_comb
@@ -287,6 +287,7 @@ Define X and y
 X_dict = {
     'Sleep': Sleep,
     'Cov': Cov,
+    'Age_SEX_BMI': ['Age_at_Scan', 'SEX', 'BMI'],
     'Brain': Thickness_Schaefer + Area_Schaefer + Subcortical,
     'CT': Thickness_Schaefer,
     'SA': Area_Schaefer,

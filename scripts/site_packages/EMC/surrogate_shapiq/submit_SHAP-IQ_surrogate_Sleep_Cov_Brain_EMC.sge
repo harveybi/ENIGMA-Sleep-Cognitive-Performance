@@ -1,0 +1,56 @@
+#!/bin/bash
+#$ -S /bin/bash
+#$ -cwd
+#$ -N shapiq_surrogate_EMC
+#$ -o /home/hnguyen/ENIGMA-Sleep/logs/sge/shapiq_surrogate_EMC.$JOB_ID.out
+#$ -e /home/hnguyen/ENIGMA-Sleep/logs/sge/shapiq_surrogate_EMC.$JOB_ID.err
+#$ -l h_rt=48:00:00
+#$ -l h_vmem=32G
+#$ -pe smp 8
+
+set -euo pipefail
+
+echo "===================================================================="
+echo "Job started at: $(date)"
+echo "Job ID: ${JOB_ID:-NA}"
+echo "Host: $(hostname)"
+echo "===================================================================="
+
+PROJECT_ROOT="/home/hnguyen/ENIGMA-Sleep"
+PACKAGE_DIR="$PROJECT_ROOT/EMC_SHAP-IQ_surrogate_package"          # folder of this package
+SCRIPT="$PACKAGE_DIR/SHAP-IQ_surrogate_Sleep_Cov_Brain_EMC.py"
+
+cd "$PROJECT_ROOT"
+mkdir -p "$PROJECT_ROOT/logs/sge"
+
+# -----------------------------
+# Activate environment (the one used for the Sleep_Cov_Brain SHAP run; needs autogluon 1.4.0 and xgboost)
+# -----------------------------
+source /home/hnguyen/miniforge3/etc/profile.d/conda.sh
+conda activate cpu_autogluon_Sleep_Cov_Brain
+
+export CUDA_VISIBLE_DEVICES=""
+export PYTHONUNBUFFERED=1
+# AutoGluon prediction single-threaded; XGBoost gets the requested slots via --n_cpus
+export OMP_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export TORCH_NUM_THREADS=1
+
+python -c "import xgboost, autogluon.tabular as ag; print('xgboost', xgboost.__version__, '| autogluon', ag.__version__)"
+
+# -----------------------------
+# Run (resumes from the last checkpoint if the job is restarted)
+# -----------------------------
+python "$SCRIPT" Stroop \
+    --project_root "$PROJECT_ROOT" \
+    --data_file "$PROJECT_ROOT/EMC_dataset_renamed_2910.csv" \
+    --model_dir "$PROJECT_ROOT/models/AutoGluon/Stroop/Sleep_Cov_Brain" \
+    --output_dir "$PROJECT_ROOT/results/SHAP-IQ_surrogate_EMC/Stroop" \
+    --n_cpus "${NSLOTS:-8}" \
+    --batch_size 50
+
+echo "===================================================================="
+echo "Job finished at: $(date)"
+echo "===================================================================="

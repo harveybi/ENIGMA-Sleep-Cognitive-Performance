@@ -17,7 +17,7 @@ df_KI_demo, df_KI_imaging = utils.dataset_loader(KI_data_path + 'ENIGMA-Sleep&Co
 df_KI_demo_all = utils.rm_missed_measure(df_KI_demo)
 
 df_KI_subcor = pd.read_csv(KI_data_path + 'KI_subcor_volume_filtered.csv')
-# rename the 'Sub_ID' column's value from 'sub-9001' to '9001'
+# rename the 'Sub_ID' column's value from 'sub-XXXX' to 'XXXX'
 df_KI_subcor['Sub_ID'] = df_KI_subcor['Sub_ID'].apply(lambda x: x.split('-')[1])
 
 # %%

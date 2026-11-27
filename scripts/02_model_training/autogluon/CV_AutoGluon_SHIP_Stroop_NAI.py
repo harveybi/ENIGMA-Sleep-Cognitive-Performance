@@ -5,8 +5,8 @@ sys.path.append('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cogniti
 import utils
 # import advanced_ml_pipeline
 # from advanced_ml_pipeline import AdMLPipeline
-import AutoGluon_pipeline
-from AutoGluon_pipeline import AdMLPipeline
+import AutoGluon_pipeline_GPU
+from AutoGluon_pipeline_GPU import AdMLPipeline
 
 import argparse
 import pandas as pd
@@ -108,7 +108,7 @@ print(f"\nStarting AutoGluon pipeline for {target} prediction with feature combi
 
 # %%
 data_save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/'
-model_save_path = f'/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results/AutoGluon/{target}/SHIP_Trend/'
+model_save_path = f'/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results/AutoGluon/{target}/SHIP_Trend_no_DK/'
 # results_path = f'/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results/AutoGluon/{target}/SHIP_Trend/'
 
 # %%
@@ -435,6 +435,7 @@ Define X and y
 X_dict = {
     'Sleep': Sleep,
     'Cov': Cov,
+    'Age_SEX_BMI': ['Age_at_Scan', 'SEX', 'BMI'],
     'Brain': Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical,
     'CT': Thickness_DK + Thickness_Schaefer,
     'SA': Area_DK + Area_Schaefer,
@@ -505,42 +506,42 @@ scores.to_csv(case_results_path + 'scores.csv', index=False)
 print(f"\nCV resulting finished")
 
 # %%
-from sklearn.metrics import r2_score, mean_squared_error, mean_absolute_error
-from scipy.stats import spearmanr
-
-if 'Age_at_Scan' in X_dict[feature_comb] and 'rgo_age' in y:
-    if 'Stroop_Test' in y:
-        y_target = 'Stroop_Test'
-    elif 'Memory_Test' in y:
-        y_target = 'Memory_Test'
-
-    # load transformer whole_age_poly.pkl and whole_age_lr.pkl
-    # with open(case_results_path + 'whole_age_poly.pkl', 'rb') as file:
-    #     whole_age_poly = pickle.load(file)
-    # with open(case_results_path + 'whole_age_lr.pkl', 'rb') as file:
-    #     whole_age_lr = pickle.load(file)
-    whole_age_poly = joblib.load(case_results_path + 'whole_age_poly.pkl')
-    whole_age_lr = joblib.load(case_results_path + 'whole_age_lr.pkl')
-
-    y_true = df_train[y_target]
-    age_train = df_train['Age_at_Scan'].values.reshape(-1, 1)
-    age_train_poly = whole_age_poly.transform(age_train)
-    y_true = y_true - whole_age_lr.predict(age_train_poly)
-    print(f"Age adjusted {y_target} is used for evaluation.")
-else:
-    print(f"{y} is used for evaluation.")
-    print(X_dict[feature_comb])
-    y_true = df_train[y]
-
-# %%
-model = TabularPredictor.load(predictor_save_path)
-
-y_oof_predict = model.predict_oof()
-r2_oof = r2_score(y_true, y_oof_predict)
-mse_oof = mean_squared_error(y_true, y_oof_predict)
-mae_oof = mean_absolute_error(y_true, y_oof_predict)
-r_corr_oof = np.corrcoef(y_true, y_oof_predict)[0, 1]
-r_spearman_oof, _ = spearmanr(y_true, y_oof_predict)
+# from sklearn.metrics import r2_score, mean_squared_error, mean_absolute_error
+# from scipy.stats import spearmanr
+#
+# if 'Age_at_Scan' in X_dict[feature_comb] and 'rgo_age' in y:
+#     if 'Stroop_Test' in y:
+#         y_target = 'Stroop_Test'
+#     elif 'Memory_Test' in y:
+#         y_target = 'Memory_Test'
+#
+#     # load transformer whole_age_poly.pkl and whole_age_lr.pkl
+#     # with open(case_results_path + 'whole_age_poly.pkl', 'rb') as file:
+#     #     whole_age_poly = pickle.load(file)
+#     # with open(case_results_path + 'whole_age_lr.pkl', 'rb') as file:
+#     #     whole_age_lr = pickle.load(file)
+#     whole_age_poly = joblib.load(case_results_path + 'whole_age_poly.pkl')
+#     whole_age_lr = joblib.load(case_results_path + 'whole_age_lr.pkl')
+#
+#     y_true = df_train[y_target]
+#     age_train = df_train['Age_at_Scan'].values.reshape(-1, 1)
+#     age_train_poly = whole_age_poly.transform(age_train)
+#     y_true = y_true - whole_age_lr.predict(age_train_poly)
+#     print(f"Age adjusted {y_target} is used for evaluation.")
+# else:
+#     print(f"{y} is used for evaluation.")
+#     print(X_dict[feature_comb])
+#     y_true = df_train[y]
+#
+# # %%
+# model = TabularPredictor.load(predictor_save_path)
+#
+# y_oof_predict = model.predict_oof()
+# r2_oof = r2_score(y_true, y_oof_predict)
+# mse_oof = mean_squared_error(y_true, y_oof_predict)
+# mae_oof = mean_absolute_error(y_true, y_oof_predict)
+# r_corr_oof = np.corrcoef(y_true, y_oof_predict)[0, 1]
+# r_spearman_oof, _ = spearmanr(y_true, y_oof_predict)
 
 # %%
 # load results csv
@@ -552,21 +553,21 @@ results['Average CV Test R2'] = scores['test_r2'].mean()
 results['Average CV Test Pearson r'] = scores['test_r_corr'].mean()
 results['Average CV Test Spearman r'] = scores['test_spearmanr'].mean()
 
-# after 'Average CV Test MAE' column, add 'OOF MAE'
-loc_mae = results.columns.get_loc('Average CV Test MAE')
-results.insert(loc_mae + 1, 'OOF MAE', mae_oof)
-# after 'Average CV Test RMSE' column, add 'OOF RMSE'
-loc_rmse = results.columns.get_loc('Average CV Test RMSE')
-results.insert(loc_rmse + 1, 'OOF RMSE', np.sqrt(mse_oof))
-# after 'Average CV Test R2' column, add 'OOF R2'
-loc_r2 = results.columns.get_loc('Average CV Test R2')
-results.insert(loc_r2 + 1, 'OOF R2', r2_oof)
-# after 'Average CV Test Pearson r' column, add 'OOF Pearson r'
-loc_r_corr = results.columns.get_loc('Average CV Test Pearson r')
-results.insert(loc_r_corr + 1, 'OOF Pearson r', r_corr_oof)
-# after 'Average CV Test Spearman r' column, add 'OOF Spearman r'
-loc_r_spearman = results.columns.get_loc('Average CV Test Spearman r')
-results.insert(loc_r_spearman + 1, 'OOF Spearman r', r_spearman_oof)
+# # after 'Average CV Test MAE' column, add 'OOF MAE'
+# loc_mae = results.columns.get_loc('Average CV Test MAE')
+# results.insert(loc_mae + 1, 'OOF MAE', mae_oof)
+# # after 'Average CV Test RMSE' column, add 'OOF RMSE'
+# loc_rmse = results.columns.get_loc('Average CV Test RMSE')
+# results.insert(loc_rmse + 1, 'OOF RMSE', np.sqrt(mse_oof))
+# # after 'Average CV Test R2' column, add 'OOF R2'
+# loc_r2 = results.columns.get_loc('Average CV Test R2')
+# results.insert(loc_r2 + 1, 'OOF R2', r2_oof)
+# # after 'Average CV Test Pearson r' column, add 'OOF Pearson r'
+# loc_r_corr = results.columns.get_loc('Average CV Test Pearson r')
+# results.insert(loc_r_corr + 1, 'OOF Pearson r', r_corr_oof)
+# # after 'Average CV Test Spearman r' column, add 'OOF Spearman r'
+# loc_r_spearman = results.columns.get_loc('Average CV Test Spearman r')
+# results.insert(loc_r_spearman + 1, 'OOF Spearman r', r_spearman_oof)
 
 # save results
 results.to_csv(case_results_path + 'cv_results.csv')
@@ -575,4 +576,4 @@ results.to_csv(case_results_path + 'cv_results.csv')
 print(f"\nDone! AutoGluon pipeline for {target} prediction by {feature_comb} completed successfully.")
 
 # print Date and Time
-print(f"Current date and time: {datetime.now().strftime("%d-%m-%Y %H:%M:%S")}\n")
+print("Current date and time: ", datetime.now().strftime("%d-%m-%Y %H:%M:%S"))

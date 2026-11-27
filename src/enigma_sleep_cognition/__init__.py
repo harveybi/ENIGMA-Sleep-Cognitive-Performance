@@ -1,3 +1,3 @@
-"""Reusable analysis utilities for the ENIGMA Sleep Cognition project."""
+"""Shared pipeline modules for the ENIGMA-Sleep cognitive performance analyses."""
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"

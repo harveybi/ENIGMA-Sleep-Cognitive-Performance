@@ -32,13 +32,20 @@ df_Spatial_N_Back_06102018 = pd.read_excel(raw_data_save_path + 'Spatial_N-Back 
 # %%
 """
 For df_SomnoSafe_Schlafauswertungsmatrix_02072019_final, create a new column 'Sub_ID'.
-The value of 'Sub_ID' is the combination of 'Sub_ID' and 'Site_Name'.
-Combination rule: 'sub-' + column 'Kennung''s value + column 'Exponum''s value (orginal value is 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, to 001, 002, 003, 004, 005, 006, 007, 008, 009, 010)
+'Exponum' is the night number, not the session number:
+1: Adaptation, 2: Basis_1, 3: Basis_2, 4-8: C_1 to C_5, 9: Erholung_1, 11: Erholung_2 (night 10 is the sleep deprivation night, no PSG).
+Session 1 (scan 001) is the day after night 8 (C_5), session 2 (scan 002) is the day after night 9 (Erholung_1),
+and session SD (scan 003) is the day after the sleep deprivation night.
+So only night 8 and night 9 are kept, as session 001 and 002. Session 003 has no PSG (NaN after the left merge).
+Combination rule: 'sub-' + column 'Kennung''s value + session (001, 002)
 """
+night_to_session = {8: 1, 9: 2}
+df_SomnoSafe_Schlafauswertungsmatrix_02072019_final = df_SomnoSafe_Schlafauswertungsmatrix_02072019_final[
+    df_SomnoSafe_Schlafauswertungsmatrix_02072019_final['Exponum'].isin(night_to_session.keys())].copy()
 df_SomnoSafe_Schlafauswertungsmatrix_02072019_final['Sub_ID'] = (
     'sub-' +
     df_SomnoSafe_Schlafauswertungsmatrix_02072019_final['Kennung'].astype(str) +
-    df_SomnoSafe_Schlafauswertungsmatrix_02072019_final['Exponum'].apply(lambda x: str(x).zfill(3))
+    df_SomnoSafe_Schlafauswertungsmatrix_02072019_final['Exponum'].map(night_to_session).apply(lambda x: str(x).zfill(3))
 )
 
 # Move the 'Sub_ID' column to the first position
@@ -289,13 +296,13 @@ def letter_last_12_stats(group):
     })
 
 
-letter_stats_1 = df_Letter_N_Back_061018_filtered_1.groupby('Kennung').apply(last_12_stats).reset_index()
+letter_stats_1 = df_Letter_N_Back_061018_filtered_1.groupby('Kennung').apply(letter_last_12_stats).reset_index()
 df_Juelich_SomnoSafe_1 = df_Juelich_SomnoSafe_1.merge(letter_stats_1, on='Kennung', how='left')
 
-letter_stats_2 = df_Letter_N_Back_061018_filtered_2.groupby('Kennung').apply(last_12_stats).reset_index()
+letter_stats_2 = df_Letter_N_Back_061018_filtered_2.groupby('Kennung').apply(letter_last_12_stats).reset_index()
 df_Juelich_SomnoSafe_2 = df_Juelich_SomnoSafe_2.merge(letter_stats_2, on='Kennung', how='left')
 
-letter_stats_SD = df_Letter_N_Back_061018_filtered_SD.groupby('Kennung').apply(last_12_stats).reset_index()
+letter_stats_SD = df_Letter_N_Back_061018_filtered_SD.groupby('Kennung').apply(letter_last_12_stats).reset_index()
 df_Juelich_SomnoSafe_SD = df_Juelich_SomnoSafe_SD.merge(letter_stats_SD, on='Kennung', how='left')
 
 # %%
@@ -341,10 +348,10 @@ df_Juelich_SomnoSafe_2 = pd.read_csv(data_save_path + 'Juelich_SomnoSafe_2.csv',
 df_Juelich_SomnoSafe_SD = pd.read_csv(data_save_path + 'Juelich_SomnoSafe_SD.csv', index_col=0)
 
 # %%
-# for these three dataframe, drop 'Letter_HR_y', 'Letter_Rtmean_y', 'Letter_Sensitivity_y' columns.
-df_Juelich_SomnoSafe_1.drop(['Letter_HR_y', 'Letter_Rtmean_y', 'Letter_Sensitivity_y'], axis=1, inplace=True)
-df_Juelich_SomnoSafe_2.drop(['Letter_HR_y', 'Letter_Rtmean_y', 'Letter_Sensitivity_y'], axis=1, inplace=True)
-df_Juelich_SomnoSafe_SD.drop(['Letter_HR_y', 'Letter_Rtmean_y', 'Letter_Sensitivity_y'], axis=1, inplace=True)
+# for these three dataframe, drop 'Letter_HR_y', 'Letter_Rtmean_y', 'Letter_Sensitivity_y' columns (only exist when the letter cell was run twice).
+df_Juelich_SomnoSafe_1.drop(['Letter_HR_y', 'Letter_Rtmean_y', 'Letter_Sensitivity_y'], axis=1, inplace=True, errors='ignore')
+df_Juelich_SomnoSafe_2.drop(['Letter_HR_y', 'Letter_Rtmean_y', 'Letter_Sensitivity_y'], axis=1, inplace=True, errors='ignore')
+df_Juelich_SomnoSafe_SD.drop(['Letter_HR_y', 'Letter_Rtmean_y', 'Letter_Sensitivity_y'], axis=1, inplace=True, errors='ignore')
 
 # rename 'Letter_HR_x', 'Letter_Rtmean_x', 'Letter_Sensitivity_x' columns to 'Letter_HR', 'Letter_Rtmean', 'Letter_Sensitivity'
 df_Juelich_SomnoSafe_1.rename(columns={'Letter_HR_x': 'Letter_HR', 'Letter_Rtmean_x': 'Letter_Rtmean', 'Letter_Sensitivity_x': 'Letter_Sensitivity'}, inplace=True)
@@ -356,3 +363,22 @@ df_Juelich_SomnoSafe_SD.rename(columns={'Letter_HR_x': 'Letter_HR', 'Letter_Rtme
 df_Juelich_SomnoSafe_1.to_csv(data_save_path + 'Juelich_SomnoSafe_1.csv')
 df_Juelich_SomnoSafe_2.to_csv(data_save_path + 'Juelich_SomnoSafe_2.csv')
 df_Juelich_SomnoSafe_SD.to_csv(data_save_path + 'Juelich_SomnoSafe_SD.csv')
+
+# %%
+# target cleaning (same as the Juelich part in every_data_checking.py): Letter_Sensitivity, Spatial_Sensitivity value * 100,
+# rename to 'Letter_Sensitivity_Test', 'Spatial_Sensitivity_Test'. Sleep units are converted later in the validation scripts.
+df_Juelich_SomnoSafe_1['Letter_Sensitivity'] = df_Juelich_SomnoSafe_1['Letter_Sensitivity'] * 100
+df_Juelich_SomnoSafe_2['Letter_Sensitivity'] = df_Juelich_SomnoSafe_2['Letter_Sensitivity'] * 100
+df_Juelich_SomnoSafe_SD['Letter_Sensitivity'] = df_Juelich_SomnoSafe_SD['Letter_Sensitivity'] * 100
+df_Juelich_SomnoSafe_1['Spatial_Sensitivity'] = df_Juelich_SomnoSafe_1['Spatial_Sensitivity'] * 100
+df_Juelich_SomnoSafe_2['Spatial_Sensitivity'] = df_Juelich_SomnoSafe_2['Spatial_Sensitivity'] * 100
+df_Juelich_SomnoSafe_SD['Spatial_Sensitivity'] = df_Juelich_SomnoSafe_SD['Spatial_Sensitivity'] * 100
+
+df_Juelich_SomnoSafe_1.rename(columns={'Letter_Sensitivity': 'Letter_Sensitivity_Test', 'Spatial_Sensitivity': 'Spatial_Sensitivity_Test'}, inplace=True)
+df_Juelich_SomnoSafe_2.rename(columns={'Letter_Sensitivity': 'Letter_Sensitivity_Test', 'Spatial_Sensitivity': 'Spatial_Sensitivity_Test'}, inplace=True)
+df_Juelich_SomnoSafe_SD.rename(columns={'Letter_Sensitivity': 'Letter_Sensitivity_Test', 'Spatial_Sensitivity': 'Spatial_Sensitivity_Test'}, inplace=True)
+
+df_Juelich_SomnoSafe_1.to_csv(data_save_path + 'Juelich_SomnoSafe_1_target_cleaned.csv')
+df_Juelich_SomnoSafe_2.to_csv(data_save_path + 'Juelich_SomnoSafe_2_target_cleaned.csv')
+df_Juelich_SomnoSafe_SD.to_csv(data_save_path + 'Juelich_SomnoSafe_SD_target_cleaned.csv')
+# then run Out-of-sample_validation/Juelich/make_Juelich_dataset.py to add the imaging data
