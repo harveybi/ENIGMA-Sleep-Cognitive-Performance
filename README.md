@@ -26,7 +26,6 @@ scripts/
     04_shap/                    SHAP and SHAP-IQ values (Greifswald and external cohorts)
     05_subgroups_interactions/  SHAP-based clustering, subgroup rules, interaction analysis
     06_figures_tables/          manuscript figures and tables
-    site_packages/EMC/          code that was run locally at the Rotterdam site
 hpc/condor/                     HTCondor wrappers and submit-file generators, mirroring scripts/
 envs/                           conda environment specifications
 config/env.example.sh           template for the environment variables
@@ -48,9 +47,9 @@ Each folder under `scripts/` has a README that lists its scripts in the order th
 | `KI` | Stockholm cohort |
 | `Pitts` | Pittsburgh cohort |
 | `Juelich` | Jülich cohort |
-| `Cov` | feature list with age, sex and BMI |
-| `Sleep` | feature list with the four sleep measures (duration and efficiency, from polysomnography and from questionnaires) and the depressive score |
-| `Sleep_Cov`, `Brain`, `Sleep_Cov_Brain` | feature sets: `Sleep` with `Cov` (eight features), brain morphometry, all three (844 features) |
+| `Cov` | demographics: age, sex, BMI and depressive score |
+| `Sleep` | sleep duration and sleep efficiency, each from polysomnography and from questionnaires |
+| `Sleep_Cov`, `Brain`, `Sleep_Cov_Brain` | feature sets: sleep with demographics (eight features), brain morphometry, all three (844 features) |
 | `..._Shuffle` | negative-control feature sets with shuffled sleep or brain features |
 | `..._APOE` | feature sets that add APOE-ε4 carriership |
 | `Stroop`, `Memory` | Stroop test score and memory test score |
@@ -127,8 +126,8 @@ jobs call the matching `run_*.sh` wrapper. The wrapper activates the conda envir
 starts the Python script. The submit files use `getenv = True`, so the variables above have
 to be set in the shell that submits the jobs.
 
-The Rotterdam data could not leave the site. The code in `scripts/site_packages/EMC/` was run
-there by the local analyst and only aggregate outputs were returned.
+The Rotterdam cohort was analysed at the site by the local team, with adapted copies of these
+scripts; only summary results were returned. Those copies are not part of the repository.
 
 ## Data availability
 

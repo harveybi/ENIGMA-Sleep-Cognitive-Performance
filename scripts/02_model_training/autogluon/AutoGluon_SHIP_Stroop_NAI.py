@@ -4,8 +4,6 @@ import sys
 
 sys.path.append(TRAINING_LIB)
 import utils
-# import advanced_ml_pipeline
-# from advanced_ml_pipeline import AdMLPipeline
 import AutoGluon_pipeline
 from AutoGluon_pipeline import AdMLPipeline
 
@@ -103,8 +101,8 @@ df_KI = df_KI.dropna(subset=['Memory_Test'])
 """
 Define feature lists
 """
-Sleep = ['PSG_Sleep_Dur', 'PSG_Sleep_Eff', 'Self_Sleep_Dur', 'Self_Sleep_Eff', 'Depression_score']
-Cov = ['Age_at_Scan', 'SEX', 'BMI']
+Sleep = ['PSG_Sleep_Dur', 'PSG_Sleep_Eff', 'Self_Sleep_Dur', 'Self_Sleep_Eff']
+Cov = ['Depression_score', 'Age_at_Scan', 'SEX', 'BMI']
 APOE4 = ['APOE4']
 TIV = 'EstimatedTotalIntraCranialVol'
 
@@ -370,8 +368,8 @@ df_Liege_COGNAP_ml[columns_to_object] = df_Liege_COGNAP_ml[columns_to_object].as
 df_KI_ml[columns_to_object] = df_KI_ml[columns_to_object].astype('category')
 
 # Convert specified columns to 'float64' data type
-columns_to_float = Sleep + ['Age_at_Scan', 'BMI', TIV] + Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical + targets
-columns_to_float_KI = Sleep + ['Age_at_Scan', 'BMI', TIV] + Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical + ['Memory_Test']
+columns_to_float = Sleep + ['Depression_score', 'Age_at_Scan', 'BMI', TIV] + Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical + targets
+columns_to_float_KI = Sleep + ['Depression_score', 'Age_at_Scan', 'BMI', TIV] + Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical + ['Memory_Test']
 df_SHIP_ml[columns_to_float] = df_SHIP_ml[columns_to_float].astype('float64')
 df_Liege_ml[columns_to_float] = df_Liege_ml[columns_to_float].astype('float64')
 df_Liege_COF_ml[columns_to_float] = df_Liege_COF_ml[columns_to_float].astype('float64')
@@ -439,7 +437,6 @@ ml_pipe_instance = AdMLPipeline(X, y, df_train, num_cores, case_results_path)
 
 model = ml_pipe_instance.autogluon_pipe()
 
-# TODO: In advanced_ml_pipeline, add a function to get cross-validation results
 # scores = ml_pipe_instance.run_autogluon_cross_val_iteration(stratified_label='Group_Age_SEX')
 
 print(f"\nModel training completed.\n")

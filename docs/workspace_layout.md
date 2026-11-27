@@ -20,7 +20,7 @@ $ENIGMA_SLEEP_ROOT/
 └── Code/
     ├── AutoGluon/, XGBoost/, ...           job logs and scratch files of the training stage
     ├── Out-of-sample_validation/
-    │   ├── feature_lists.pkl               feature names of every feature set
+    │   ├── feature_lists.pkl               feature names, written by make_feature_lists.py
     │   ├── models/AutoGluon/               final models without brain morphometry
     │   ├── models/AutoGluon_no_DK/         final models with brain morphometry, SHAP outputs,
     │   │                                   subgroup analyses and publication figures

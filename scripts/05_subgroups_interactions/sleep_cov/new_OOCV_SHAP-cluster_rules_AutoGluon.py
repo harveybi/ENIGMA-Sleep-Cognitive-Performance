@@ -283,7 +283,7 @@ def prep(df, rs=33):
 
     # dtypes
     df[['SEX', 'APOE4']] = df[['SEX', 'APOE4']].astype('category')
-    float_cols = (Sleep + ['Age_at_Scan', 'BMI', TIV] +
+    float_cols = (Sleep + ['Depression_score', 'Age_at_Scan', 'BMI', TIV] +
                   Thickness_DK + Thickness_Schaefer +
                   Area_DK + Area_Schaefer + Subcortical)
     df[float_cols] = df[float_cols].astype('float64')

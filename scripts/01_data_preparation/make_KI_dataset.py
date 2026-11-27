@@ -147,8 +147,8 @@ sleep_eff_cols = ['PSG_Sleep_Eff']
 df_KI_ml = utils.convert_units(df_KI_renamed, sleep_dur_cols, sleep_eff_cols)
 
 # remove subjects with missing data in necessary features
-X_sleep = ['PSG_Sleep_Dur', 'PSG_Sleep_Eff', 'Self_Sleep_Dur', 'Depression_score']
-X_cov = ['Age_at_Scan', 'SEX', 'BMI']
+X_sleep = ['PSG_Sleep_Dur', 'PSG_Sleep_Eff', 'Self_Sleep_Dur']
+X_cov = ['Depression_score', 'Age_at_Scan', 'SEX', 'BMI']
 X_list = X_sleep + X_cov
 y_list = ['Memory_Test']
 Brain_img = df_KI_renamed.columns[15:]

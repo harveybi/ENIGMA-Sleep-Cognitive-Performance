@@ -65,8 +65,8 @@ df_SHIP = df_SHIP.dropna(subset=['Stroop_Test', 'Memory_Test'])
 """
 Define feature lists
 """
-Sleep = ['PSG_Sleep_Dur', 'PSG_Sleep_Eff', 'Self_Sleep_Dur', 'Self_Sleep_Eff', 'Depression_score']
-Cov = ['Age_at_Scan', 'SEX', 'BMI']
+Sleep = ['PSG_Sleep_Dur', 'PSG_Sleep_Eff', 'Self_Sleep_Dur', 'Self_Sleep_Eff']
+Cov = ['Depression_score', 'Age_at_Scan', 'SEX', 'BMI']
 APOE4 = ['APOE4']
 TIV = 'EstimatedTotalIntraCranialVol'
 
@@ -131,7 +131,7 @@ if feature_comb == 'Sleep_Cov_Brain_Shuffle':
 columns_to_object = ['SEX', 'APOE4']
 df_SHIP_ml[columns_to_object] = df_SHIP_ml[columns_to_object].astype('category')
 
-columns_to_float = Sleep + ['Age_at_Scan', 'BMI', TIV] + Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical + targets
+columns_to_float = Sleep + ['Depression_score', 'Age_at_Scan', 'BMI', TIV] + Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical + targets
 df_SHIP_ml[columns_to_float] = df_SHIP_ml[columns_to_float].astype('float64')
 
 # %%

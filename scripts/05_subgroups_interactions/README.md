@@ -24,4 +24,4 @@ external cohorts; interactions are summarised per subgroup.
 | `SHAP-IQ_surrogate_Sleep_Cov_Brain_OOCV_new.py` | Surrogate interactions in the external cohorts |
 
 Environment: `cluster_rules` for clustering and rules, `gpu_autogluon` for the surrogate
-scripts. The Rotterdam counterparts are in `../site_packages/EMC/`.
+scripts.

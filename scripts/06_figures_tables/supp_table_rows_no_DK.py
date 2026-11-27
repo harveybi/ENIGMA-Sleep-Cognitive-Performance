@@ -7,8 +7,7 @@ scripts of the external cohorts (AutoGluon_<cohort>_validate_no_DK.py), and writ
     no_DK_AutoGluon_brain_blocks_for_Supp_Tables_3-4.csv    mean (SD) over the 50 outer test folds
     no_DK_AutoGluon_brain_rows_for_Supp_Tables_10-23.csv    one row per cohort, outcome and feature set
 
-The Rotterdam rows (Supplementary Table 9) are produced at the site, see
-scripts/site_packages/EMC/validation_shap/.
+The Rotterdam rows (Supplementary Table 9) come from the results returned by the site.
 """
 from enigma_sleep_cognition.paths import PROJECT_ROOT
 import argparse

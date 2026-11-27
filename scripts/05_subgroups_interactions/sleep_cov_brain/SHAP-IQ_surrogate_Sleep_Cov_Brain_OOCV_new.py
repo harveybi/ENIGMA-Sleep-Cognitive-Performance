@@ -101,8 +101,8 @@ if args.stage == 'interactions' and args.site not in target_sites:
 Features (model order) and the 41 display groups
 """
 X = pd.read_csv(code_path / 'Sleep_Cov_Brain_no_DK_feature_list.csv')['feature'].tolist()
-Sleep = ['PSG_Sleep_Dur', 'PSG_Sleep_Eff', 'Self_Sleep_Dur', 'Self_Sleep_Eff', 'Depression_score']
-Cov = ['Age_at_Scan', 'SEX', 'BMI']
+Sleep = ['PSG_Sleep_Dur', 'PSG_Sleep_Eff', 'Self_Sleep_Dur', 'Self_Sleep_Eff']
+Cov = ['Depression_score', 'Age_at_Scan', 'SEX', 'BMI']
 if X[:8] != Sleep + Cov or len(X) != 844:
     raise ValueError('Unexpected Sleep_Cov_Brain feature list.')
 thickness_cols = [f for f in X[8:] if f.endswith('_thickness')]

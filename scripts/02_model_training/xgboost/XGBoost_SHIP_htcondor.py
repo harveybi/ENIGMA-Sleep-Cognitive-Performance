@@ -74,8 +74,8 @@ df_SHIP = df_SHIP.dropna(subset=['Stroop_Test', 'Memory_Test'])
 """
 Define feature lists
 """
-Sleep = ['PSG_Sleep_Dur', 'PSG_Sleep_Eff', 'Self_Sleep_Dur', 'Self_Sleep_Eff', 'Depression_score']
-Cov = ['Age_at_Scan', 'SEX', 'BMI']
+Sleep = ['PSG_Sleep_Dur', 'PSG_Sleep_Eff', 'Self_Sleep_Dur', 'Self_Sleep_Eff']
+Cov = ['Depression_score', 'Age_at_Scan', 'SEX', 'BMI']
 APOE4 = ['APOE4']
 TIV = 'EstimatedTotalIntraCranialVol'
 
@@ -574,7 +574,7 @@ cat_dtypes = {col: df_SHIP_ml[col].dtype for col in columns_to_cat}
 with open(case_results_path + "cat_dtypes.pkl", "wb") as f:
     pickle.dump(cat_dtypes, f)
 
-columns_to_float = Sleep + ['Age_at_Scan', 'BMI', TIV] + Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical + targets
+columns_to_float = Sleep + ['Depression_score', 'Age_at_Scan', 'BMI', TIV] + Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical + targets
 df_SHIP_ml[columns_to_float] = df_SHIP_ml[columns_to_float].astype('float64')
 
 X = X_dict[feature_comb]

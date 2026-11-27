@@ -82,8 +82,8 @@ df_Liege_COGNAP = pd.read_csv(data_save_path + 'Liege_COGNAP_dataset_renamed.csv
 """
 Define feature lists
 """
-Sleep = ['PSG_Sleep_Dur', 'PSG_Sleep_Eff', 'Self_Sleep_Dur', 'Self_Sleep_Eff', 'Depression_score']
-Cov = ['Age_at_Scan', 'SEX', 'BMI']
+Sleep = ['PSG_Sleep_Dur', 'PSG_Sleep_Eff', 'Self_Sleep_Dur', 'Self_Sleep_Eff']
+Cov = ['Depression_score', 'Age_at_Scan', 'SEX', 'BMI']
 TIV = 'EstimatedTotalIntraCranialVol'
 
 columns = df_SHIP.columns.tolist()

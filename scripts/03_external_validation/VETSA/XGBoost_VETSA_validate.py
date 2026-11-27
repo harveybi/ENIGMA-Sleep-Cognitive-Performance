@@ -169,7 +169,7 @@ columns_to_object = ['SEX', 'APOE4']
 df_VETSA_ml[columns_to_object] = df_VETSA_ml[columns_to_object].astype('category')
 
 # Convert specified columns to 'float64' data type
-columns_to_float = Sleep + ['Age_at_Scan', 'BMI', TIV] + Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical
+columns_to_float = Sleep + ['Depression_score', 'Age_at_Scan', 'BMI', TIV] + Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical
 df_VETSA_ml[columns_to_float] = df_VETSA_ml[columns_to_float].astype('float64')
 
 # %%

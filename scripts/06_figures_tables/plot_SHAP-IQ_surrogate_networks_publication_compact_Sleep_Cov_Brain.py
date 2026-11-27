@@ -59,8 +59,8 @@ for path in [legend_path] + [output_path / t for t in targets]:
 """
 Display groups (same order as the saved tables), label names and colours
 """
-Sleep = ['PSG_Sleep_Dur', 'PSG_Sleep_Eff', 'Self_Sleep_Dur', 'Self_Sleep_Eff', 'Depression_score']
-Cov = ['Age_at_Scan', 'SEX', 'BMI']
+Sleep = ['PSG_Sleep_Dur', 'PSG_Sleep_Eff', 'Self_Sleep_Dur', 'Self_Sleep_Eff']
+Cov = ['Depression_score', 'Age_at_Scan', 'SEX', 'BMI']
 networks = ['Vis', 'SomMot', 'DorsAttn', 'SalVentAttn', 'Limbic', 'Cont', 'Default']
 bilateral_structures = [
     'Lateral-Ventricle', 'Inf-Lat-Vent', 'Cerebellum-White-Matter',

@@ -158,7 +158,7 @@ columns_to_object = ['SEX', 'APOE4']
 df_VETSA_ml[columns_to_object] = df_VETSA_ml[columns_to_object].astype('category')
 
 # Convert specified columns to 'float64' data type
-columns_to_float = Sleep + ['Age_at_Scan', 'BMI', TIV] + Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical
+columns_to_float = Sleep + ['Depression_score', 'Age_at_Scan', 'BMI', TIV] + Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical
 df_VETSA_ml[columns_to_float] = df_VETSA_ml[columns_to_float].astype('float64')
 
 # %%
@@ -236,8 +236,7 @@ results_metrics_df = pd.DataFrame({
 # %%
 # Fix the creation of results_values_df to avoid SettingWithCopyError
 results_values_df = df_test_VETSA[['Age_at_Scan']].copy()  # Explicitly create a new DataFrame
-# results_values_df['VETSA_pred'] = VETSA_pred  # Add predictions
-results_values_df["VETSA_pred"] = np.expm1(VETSA_pred)  # for Sleep_Cov, Stroop
+results_values_df['VETSA_pred'] = VETSA_pred  # Add predictions
 results_values_df['VETSA_true'] = VETSA_true  # Add true values
 
 # Save model metrics and performance
