@@ -44,7 +44,7 @@ What this script does (no participant-level data leaves EMC):
 Results to send back are written to <output_dir>/share_back/ (density curves, aggregate tables and figures only).
 """
 parser = argparse.ArgumentParser(description='Sleep feature densities of EMC for the sleep ridge plots.')
-parser.add_argument('--project_root', type=str, default='/home/hnguyen/ENIGMA-Sleep',
+parser.add_argument('--project_root', type=str, default='/path/to/ENIGMA-Sleep',
                     help='Folder that contains lib/ and the EMC data file.')
 parser.add_argument('--data_file', type=str, default=None,
                     help='EMC data csv (default: <project_root>/EMC_dataset_renamed_2910.csv).')

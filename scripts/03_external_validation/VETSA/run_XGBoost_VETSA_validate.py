@@ -1,3 +1,4 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, REPO_ROOT
 import os
 from pathlib import Path
 import subprocess
@@ -22,8 +23,8 @@ def run_script(script_path, feature, target, log_file):
 # Main execution
 def main():
     # Define the path to the Python script and log directory
-    script_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/VETSA/XGBoost_VETSA_validate.py'  # Update the path to your script
-    log_dir = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/combined_logs/VETSA/XGBoost'  # Update the path to your log directory
+    script_path = REPO_ROOT + '/scripts/03_external_validation/VETSA/XGBoost_VETSA_validate.py'  # Update the path to your script
+    log_dir = PROJECT_ROOT + '/Code/Out-of-sample_validation/combined_logs/VETSA/XGBoost'  # Update the path to your log directory
 
     # Create the log directory if it does not exist
     Path(log_dir).mkdir(parents=True, exist_ok=True)

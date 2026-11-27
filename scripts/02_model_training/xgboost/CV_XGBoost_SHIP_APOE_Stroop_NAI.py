@@ -1,6 +1,7 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, TRAINING_LIB
 import os
 import sys
-sys.path.append('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/lib')
+sys.path.append(TRAINING_LIB)
 
 import utils
 import CV_XGBoost_pipeline
@@ -88,8 +89,8 @@ print(f"\nStarting XGBoost pipeline for {target} prediction with feature combina
 start_time = datetime.now()
 
 # %%
-data_save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/'
-results_path = f'/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results/CV_XGBoost/{target}/SHIP_Trend/'
+data_save_path = PROJECT_ROOT + '/Data/'
+results_path = PROJECT_ROOT + f'/Results/CV_XGBoost/{target}/SHIP_Trend/'
 
 # %%
 df_SHIP = pd.read_csv(data_save_path + 'SHIP_Trend_dataset_renamed.csv')

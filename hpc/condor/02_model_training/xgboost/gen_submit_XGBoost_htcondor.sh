@@ -1,4 +1,6 @@
 #!/bin/bash
+: "${ENIGMA_SLEEP_ROOT:?Set ENIGMA_SLEEP_ROOT to the workspace with Data/, Results/ and generated artefacts (see README, Configuration)}"
+: "${ENIGMA_SLEEP_REPO:?Set ENIGMA_SLEEP_REPO to the root of this repository (see README, Configuration)}"
 
 # Output file for HTCondor submit
 submit_file="submit_run_XGBoost_SHIP_htcondor.submit"
@@ -20,13 +22,13 @@ echo "" >> $submit_file
 
 # Write the execution settings to the submit file
 echo "# Execution" >> $submit_file
-echo "executable = /data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/XGBoost/run_XGBoost_SHIP_htcondor.sh" >> $submit_file
+echo "executable = ${ENIGMA_SLEEP_REPO}/hpc/condor/02_model_training/xgboost/run_XGBoost_SHIP_htcondor.sh" >> $submit_file
 echo "" >> $submit_file
 
 # Define common variables
-log_dir="/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/XGBoost/condor_logs/SHIP/ml_pipeline_htcondor"
-output_dir="/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/XGBoost/condor_outputs/SHIP/ml_pipeline_htcondor"
-error_dir="/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/XGBoost/condor_errors/SHIP/ml_pipeline_htcondor"
+log_dir="${ENIGMA_SLEEP_ROOT}/Code/XGBoost/condor_logs/SHIP/ml_pipeline_htcondor"
+output_dir="${ENIGMA_SLEEP_ROOT}/Code/XGBoost/condor_outputs/SHIP/ml_pipeline_htcondor"
+error_dir="${ENIGMA_SLEEP_ROOT}/Code/XGBoost/condor_errors/SHIP/ml_pipeline_htcondor"
 
 # Define the list of feature combinations, zscore cases, and targets
 #feature_combs=("Sleep" "Cov" "Sleep_Cov" "Sleep_Shuffle_Cov" "Brain" "Sleep_Cov_Brain" "Sleep_Cov_Brain_Shuffle" "Sleep_APOE" "Sleep_APOE_Shuffle" "Sleep_Cov_APOE" "Sleep_Cov_APOE_Shuffle" "Sleep_Cov_Brain_APOE" "Sleep_Cov_Brain_APOE_Shuffle")

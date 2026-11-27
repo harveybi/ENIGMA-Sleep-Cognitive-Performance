@@ -1,3 +1,4 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT
 import os
 import pandas as pd
 import numpy as np
@@ -69,8 +70,8 @@ EMC: PASTEL PINK #F3B6BC
 VETSA: LAVENDER #D7C5E5
 """
 # Load the data
-data_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/'
-save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Results_making/stats_figs/'
+data_path = PROJECT_ROOT + '/Data/'
+save_path = PROJECT_ROOT + '/Code/Results_making/stats_figs/'
 df_SHIP_renamed = pd.read_csv(data_path + 'SHIP_Trend_dataset_renamed.csv')
 df_Liege_renamed = pd.read_csv(data_path + 'Liege_dataset_renamed.csv')
 df_KI_renamed = pd.read_csv(data_path + 'KI_dataset_renamed.csv')

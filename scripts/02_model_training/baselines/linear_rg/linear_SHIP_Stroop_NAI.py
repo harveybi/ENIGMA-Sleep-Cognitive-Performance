@@ -1,6 +1,7 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, TRAINING_LIB
 import os
 import sys
-sys.path.append('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/lib/')
+sys.path.append(TRAINING_LIB)
 import utils
 import ml_pipeline
 from ml_pipeline import MLPipeline
@@ -71,8 +72,8 @@ num_cores = args.num_cores
 print(f"\nStarting Linear regression pipeline for {target} prediction with feature combination {feature_comb}.\n")
 
 # %%
-data_save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/'
-results_path = f'/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results/Linear/{target}/SHIP_Trend/'
+data_save_path = PROJECT_ROOT + '/Data/'
+results_path = PROJECT_ROOT + f'/Results/Linear/{target}/SHIP_Trend/'
 
 # %%
 df_SHIP = pd.read_csv(data_save_path + 'SHIP_Trend_dataset_renamed.csv')

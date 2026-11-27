@@ -1,3 +1,4 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT
 import os
 import sys
 import argparse
@@ -651,7 +652,7 @@ def parse_args():
     parser.add_argument(
         "--project_root",
         type=str,
-        default="/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive",
+        default=PROJECT_ROOT,
     )
 
     parser.add_argument(

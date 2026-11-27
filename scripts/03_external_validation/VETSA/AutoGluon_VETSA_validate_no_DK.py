@@ -1,7 +1,8 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, VALIDATION_LIB
 import os
 import sys
 
-sys.path.append('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/lib/')  # change to the path where the lib folder is located
+sys.path.append(VALIDATION_LIB)
 import utils
 import AutoGluon_pipeline
 from AutoGluon_pipeline import AdMLPipeline
@@ -63,16 +64,16 @@ target = args.target
 print(f"\nStarting AutoGluon out-of-sample validation pipeline for {target} prediction with feature combination {feature_comb}.\n")
 
 # %%
-data_save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/'  # where the data is saved
-results_path = f'/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/Results/AutoGluon_no_DK/VETSA/{target}/{feature_comb}/'  # where the results will be saved
+data_save_path = PROJECT_ROOT + '/Data/'  # where the data is saved
+results_path = PROJECT_ROOT + f'/Code/Out-of-sample_validation/Results/AutoGluon_no_DK/VETSA/{target}/{feature_comb}/'  # where the results will be saved
 
 if 'Memory' in target:
     if 'rgo_age' in target:
-        trained_models_path = f'/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/models/AutoGluon_no_DK/Memory_rgo_age/{feature_comb}/'
+        trained_models_path = PROJECT_ROOT + f'/Code/Out-of-sample_validation/models/AutoGluon_no_DK/Memory_rgo_age/{feature_comb}/'
     else:
-        trained_models_path = f'/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/models/AutoGluon_no_DK/Memory/{feature_comb}/'  # where the trained models are saved
+        trained_models_path = PROJECT_ROOT + f'/Code/Out-of-sample_validation/models/AutoGluon_no_DK/Memory/{feature_comb}/'  # where the trained models are saved
 else:
-    trained_models_path = f'/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/models/AutoGluon_no_DK/{target}/{feature_comb}/'  # where the trained models are saved
+    trained_models_path = PROJECT_ROOT + f'/Code/Out-of-sample_validation/models/AutoGluon_no_DK/{target}/{feature_comb}/'  # where the trained models are saved
 
 df_VETSA = pd.read_csv(data_save_path + 'VETSA_dataset_renamed_target_cleaned.csv')
 df_VETSA = df_VETSA.dropna(subset=['Stroop_Test', 'Memory_Digit_Test', 'Memory_Letter_Test'])
@@ -90,7 +91,7 @@ df_VETSA['PSG_Sleep_Eff'] = float('nan')
 Define feature lists
 """
 # load the feature lists from feature_lists.pkl
-feature_lists_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/feature_lists.pkl'  # where the feature lists are saved
+feature_lists_path = PROJECT_ROOT + '/Code/Out-of-sample_validation/feature_lists.pkl'  # where the feature lists are saved
 with open(feature_lists_path, 'rb') as f:
     feature_lists = pickle.load(f)
 
@@ -190,7 +191,7 @@ y_dict = {
 }
 
 print(f"\nLoad model")
-# trained_models_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results/AutoGluon/Stroop/SHIP_Trend_no_DK/Sleep_Cov/'
+# trained_models_path = '<PROJECT_ROOT>/Results/AutoGluon/Stroop/SHIP_Trend_no_DK/Sleep_Cov/'
 model = TabularPredictor.load(trained_models_path + 'autogluon')
 X = X_dict[feature_comb]
 y = y_dict[target]

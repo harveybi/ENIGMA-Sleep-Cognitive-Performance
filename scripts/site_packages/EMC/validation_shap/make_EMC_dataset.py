@@ -1,14 +1,15 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, VALIDATION_LIB, TEMPLATES_DIR
 import os
 import sys
 
-sys.path.append('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/lib')  # edit to your path
+sys.path.append(VALIDATION_LIB)
 import utils
 
 import pandas as pd
 
 # %%
-data_save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/'  # edit to your path
-templates_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/data_extract_scripts/'  # edit to your path
+data_save_path = PROJECT_ROOT + '/Data/'  # edit to your path
+templates_path = TEMPLATES_DIR  # edit to your path
 
 # %%
 # Load the data

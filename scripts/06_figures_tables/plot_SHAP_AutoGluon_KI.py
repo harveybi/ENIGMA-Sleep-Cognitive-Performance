@@ -1,7 +1,8 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, TRAINING_LIB
 import os
 import sys
 
-sys.path.append('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/lib/')
+sys.path.append(TRAINING_LIB)
 import utils
 import AutoGluon_pipeline
 from AutoGluon_pipeline import AdMLPipeline
@@ -64,7 +65,7 @@ print(f"\nStarting SHAP for AutoGluon pipeline for {target} prediction with feat
 Define feature lists
 """
 # load the feature lists from feature_lists.pkl
-feature_lists_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/feature_lists.pkl'  # where the feature lists are saved
+feature_lists_path = PROJECT_ROOT + '/Code/Out-of-sample_validation/feature_lists.pkl'  # where the feature lists are saved
 with open(feature_lists_path, 'rb') as f:
     feature_lists = pickle.load(f)
 
@@ -106,8 +107,8 @@ X = X_dict[feature_comb]
 y = y_dict[target]
 
 # %%
-data_save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/'
-results_path = f'/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/models/AutoGluon/{target}/'
+data_save_path = PROJECT_ROOT + '/Data/'
+results_path = PROJECT_ROOT + f'/Code/Out-of-sample_validation/models/AutoGluon/{target}/'
 
 case_results_path = results_path + f"{feature_comb}/"
 SHAP_path = case_results_path + 'SHAP/'

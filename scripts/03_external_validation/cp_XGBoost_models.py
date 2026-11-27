@@ -1,9 +1,10 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT
 import os
 import sys
 
 # %%
-results_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results/XGBoost/'
-model_save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/models/XGBoost/'
+results_path = PROJECT_ROOT + '/Results/XGBoost/'
+model_save_path = PROJECT_ROOT + '/Code/Out-of-sample_validation/models/XGBoost/'
 
 # %%
 target_list = ['Memory', 'Memory_rgo_age', 'Stroop', 'Stroop_rgo_age']

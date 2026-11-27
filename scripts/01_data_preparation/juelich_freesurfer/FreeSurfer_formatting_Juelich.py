@@ -1,8 +1,9 @@
+from enigma_sleep_cognition.paths import JUELICH_MRI_ROOT
 import os
 
 # %%
-sleepless_dir = '/data/project/sleep_ENIGMA_harmonization/data/sleepless/'
-somnosafe_dir = '/data/project/sleep_ENIGMA_harmonization/data/somnosafe/'
+sleepless_dir = JUELICH_MRI_ROOT + '/sleepless/'
+somnosafe_dir = JUELICH_MRI_ROOT + '/somnosafe/'
 
 # %%
 sleepless_subjects = os.listdir(sleepless_dir)
@@ -14,10 +15,10 @@ sleepless_subjects = [s for s in sleepless_subjects if s.startswith('sub-')]
 somnosafe_subjects = [s for s in somnosafe_subjects if s.startswith('sub-')]
 
 # %%
-freesurfer_dir = '/data/project/sleep_ENIGMA_harmonization/data/Juelich_FreeSurfer/'
+freesurfer_dir = JUELICH_MRI_ROOT + '/Juelich_FreeSurfer/'
 
 # %%
-# for each subject in sleepless and somnosafe, copy the .nii.gz files to the FreeSurfer directory. .nii.gz files are like /data/project/sleep_ENIGMA_harmonization/data/somnosafe/sub-XXXXXX/ses-bl/anat/sub-XXXXXX_ses-bl_T1w.nii.gz
+# for each subject in sleepless and somnosafe, copy the .nii.gz files to the FreeSurfer directory. .nii.gz files are like <JUELICH_MRI_ROOT>/somnosafe/sub-XXXXXX/ses-bl/anat/sub-XXXXXX_ses-bl_T1w.nii.gz
 for subject in sleepless_subjects:
     subject_dir = os.path.join(sleepless_dir, subject, 'ses-bl', 'anat')
     T1w_file = os.path.join(subject_dir, f'{subject}_ses-bl_T1w.nii.gz')

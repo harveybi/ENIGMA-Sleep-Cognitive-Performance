@@ -1,13 +1,14 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, TRAINING_LIB, TEMPLATES_DIR
 import os
 import sys
 
-sys.path.append('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/lib/')
+sys.path.append(TRAINING_LIB)
 import utils
 
 import pandas as pd
 
 # %%
-data_save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/'
+data_save_path = PROJECT_ROOT + '/Data/'
 
 # %%
 # Load the data
@@ -36,28 +37,28 @@ df_KI_subcor.columns = ['Sub_ID'] + label_subcortical
 # rename cortical thickness
 # Schaefer
 example_schaefer_ct_df = pd.read_csv(
-    '/data/project/sleep_ENIGMA_insomnia/Codes/data_extract_scripts/control_thickness_Schaefer.csv')
+    TEMPLATES_DIR + 'control_thickness_Schaefer.csv')
 filtered_columns = [col for col in example_schaefer_ct_df.columns if
                     col not in ['subject_ID', 'BrainSegVolNotVent', 'eTIV']]
 renamed_schaefer_ct_df_columns = [col.replace('lh_7Networks_', '').replace('rh_7Networks_', '') for col in
                                   filtered_columns]
 # DK
 example_dk_ct_df = pd.read_csv(
-    '/data/project/sleep_ENIGMA_insomnia/Codes/data_extract_scripts/control_thickness_DK.csv')
+    TEMPLATES_DIR + 'control_thickness_DK.csv')
 renamed_dk_ct_df_columns = [col for col in example_dk_ct_df.columns if
                             col not in ['subject_ID', 'BrainSegVolNotVent', 'eTIV']]
 
 # rename surface area
 # Schaefer
 example_schaefer_sa_df = pd.read_csv(
-    '/data/project/sleep_ENIGMA_insomnia/Codes/data_extract_scripts/control_area_Schaefer.csv')
+    TEMPLATES_DIR + 'control_area_Schaefer.csv')
 filtered_columns = [col for col in example_schaefer_sa_df.columns if
                     col not in ['subject_ID', 'BrainSegVolNotVent', 'eTIV', 'lh_WhiteSurfArea_area',
                                 'rh_WhiteSurfArea_area']]
 renamed_schaefer_sa_df_columns = [col.replace('lh_7Networks_', '').replace('rh_7Networks_', '') for col in
                                   filtered_columns]
 # DK
-example_dk_sa_df = pd.read_csv('/data/project/sleep_ENIGMA_insomnia/Codes/data_extract_scripts/control_area_DK.csv')
+example_dk_sa_df = pd.read_csv(TEMPLATES_DIR + 'control_area_DK.csv')
 renamed_dk_sa_df_columns = [col for col in example_dk_sa_df.columns if
                             col not in ['subject_ID', 'BrainSegVolNotVent', 'eTIV']]
 

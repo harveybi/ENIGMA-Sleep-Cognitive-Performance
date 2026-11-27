@@ -1,7 +1,8 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, VALIDATION_LIB
 import os
 import sys
 
-sys.path.append('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/lib')  # change to the path where the lib folder is located
+sys.path.append(VALIDATION_LIB)
 import utils
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import StandardScaler
@@ -16,9 +17,9 @@ warnings.filterwarnings("ignore", category=FutureWarning)
 warnings.filterwarnings('ignore', category=pd.errors.SettingWithCopyWarning)
 
 # %%
-data_save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/'  # where the data is saved
-# trained_models_path = f'/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results/XGBoost/{target}/SHIP_Trend_test/{feature_comb}/'
-# trained_models_path = f'/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/models/XGBoost/{target}/{feature_comb}/'
+data_save_path = PROJECT_ROOT + '/Data/'  # where the data is saved
+# trained_models_path = f'<PROJECT_ROOT>/Results/XGBoost/{target}/SHIP_Trend_test/{feature_comb}/'
+# trained_models_path = f'<PROJECT_ROOT>/Code/Out-of-sample_validation/models/XGBoost/{target}/{feature_comb}/'
 
 
 df_SHIP = pd.read_csv(data_save_path + 'SHIP_Trend_dataset_renamed.csv')
@@ -29,7 +30,7 @@ df_SHIP = df_SHIP.dropna(subset=['Stroop_Test', 'Memory_Test'])
 Define feature lists
 """
 # load the feature lists from feature_lists.pkl
-feature_lists_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/feature_lists.pkl'  # where the feature lists are saved
+feature_lists_path = PROJECT_ROOT + '/Code/Out-of-sample_validation/feature_lists.pkl'  # where the feature lists are saved
 with open(feature_lists_path, 'rb') as f:
     feature_lists = pickle.load(f)
 
@@ -122,7 +123,7 @@ for feature_comb in feature_comb_list:
         'Sleep_Cov_Brain_APOE_Shuffle': Sleep + Cov + Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + APOE4,
     }
 
-    preprocessor_save_path = f'/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/preprocessors_XGBoost_AutoGluon/{feature_comb}/'
+    preprocessor_save_path = PROJECT_ROOT + f'/Code/Out-of-sample_validation/preprocessors_XGBoost_AutoGluon/{feature_comb}/'
 
     if not os.path.exists(preprocessor_save_path):
         os.makedirs(preprocessor_save_path)

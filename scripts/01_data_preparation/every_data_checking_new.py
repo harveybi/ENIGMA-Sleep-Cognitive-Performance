@@ -1,7 +1,8 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, TRAINING_LIB
 import os
 import sys
 import json
-sys.path.append('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/lib/')
+sys.path.append(TRAINING_LIB)
 import utils
 
 import numpy as np
@@ -29,8 +30,8 @@ import importlib
 importlib.reload(utils)
 
 # %%
-data_save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/'
-result_save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Results_making/stats_figs_new/'
+data_save_path = PROJECT_ROOT + '/Data/'
+result_save_path = PROJECT_ROOT + '/Code/Results_making/stats_figs_new/'
 os.makedirs(result_save_path, exist_ok=True)
 
 def describe_and_count(df):
@@ -669,7 +670,7 @@ SHIP-Trend
 """
 df_SHIP_cleaned = pd.read_csv(data_save_path + 'SHIP_Trend_dataset_renamed_all_cleaned.csv')
 df_SHIP_renamed = pd.read_csv(data_save_path + 'SHIP_Trend_dataset_renamed.csv')
-df_SHIP_raw = pd.read_csv('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/raw_datasets/SHIP_Trend_ENIGMA_Sleep_and_cognitive_performance.csv')
+df_SHIP_raw = pd.read_csv(PROJECT_ROOT + '/Data/raw_datasets/SHIP_Trend_ENIGMA_Sleep_and_cognitive_performance.csv')
 
 df_SHIP_renamed_cld = df_SHIP_renamed.dropna(subset=['Stroop_Test', 'Memory_Test'])
 
@@ -763,7 +764,7 @@ df_KI_renamed_cld = utils.convert_units(df_KI_renamed_cld, sleep_dur_cols, sleep
 describe_and_count(df_KI_renamed_cld)
 
 # for df_KI_demo, rename Depression_HADS to Depression_score
-df_KI_demo = pd.read_csv('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/raw_datasets/ENIGMA-Sleep&Cognition_Phenotypic_v4__HB_Jul06.csv')
+df_KI_demo = pd.read_csv(PROJECT_ROOT + '/Data/raw_datasets/ENIGMA-Sleep&Cognition_Phenotypic_v4__HB_Jul06.csv')
 df_KI_demo.rename(columns={'Depression_HADS': 'Depression_score'}, inplace=True)
 
 df_KI_demo_cld = df_KI_demo.dropna(subset=['Memory_Test'])
@@ -918,7 +919,7 @@ Rotterdam
 
 TODO: The saving of ture target value, predicted target value and the age is not correct. Revise it in the apply model script.
 """
-df_EMC_results = pd.read_csv('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/Results/XGBoost/EMC/Stroop/Brain/results_values.csv')
+df_EMC_results = pd.read_csv(PROJECT_ROOT + '/Code/Out-of-sample_validation/Results/XGBoost/EMC/Stroop/Brain/results_values.csv')
 
 # print the description of df_EMC_results
 print(df_EMC_results.describe())
@@ -1185,7 +1186,7 @@ Density curves of the sleep features of all sites except Rotterdam, for the EMC 
 EMC adds its own curves and draws the complete sleep ridge plots. Only density curves are shared, no participant data.
 Same KDE as ridgeplot in ridge_plot_new (statsmodels, Gaussian kernel, FFT), settings from the package.
 """
-EMC_package_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/EMC_sleep_ridge_plot_package/ship_files/'
+EMC_package_path = PROJECT_ROOT + '/Code/Out-of-sample_validation/EMC_sleep_ridge_plot_package/ship_files/'
 with open(EMC_package_path + 'kde_settings.json') as f:
     kde_settings = json.load(f)
 

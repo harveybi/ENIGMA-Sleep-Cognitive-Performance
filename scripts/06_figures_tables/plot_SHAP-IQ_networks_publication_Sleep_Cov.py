@@ -1,3 +1,4 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, TRAINING_LIB
 import os
 import sys
 
@@ -51,7 +52,7 @@ feature_comb = 'Sleep_Cov'
 print("\nStarting publication panels of the Sleep_Cov SHAP-IQ networks.\n")
 
 # %%
-code_path = Path('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation')
+code_path = Path(PROJECT_ROOT + '/Code/Out-of-sample_validation')
 data_path = code_path.parents[1] / 'Data'
 model_paths = {t: code_path / f'models/AutoGluon/{t}/{feature_comb}' for t in targets}
 output_path = code_path / 'models/AutoGluon/SHAP-IQ_publication_Sleep_Cov'
@@ -59,7 +60,7 @@ legend_path = output_path / 'shared_legends'
 for path in [legend_path] + [output_path / t for t in targets]:
     path.mkdir(parents=True, exist_ok=True)
 
-sys.path.append(str(code_path.parent / 'lib'))
+sys.path.append(TRAINING_LIB)
 import utils
 
 # Greifswald subgroups: spectral clustering of the SHAP values, as in new_OOCV_SHAP-cluster_rules_AutoGluon.py

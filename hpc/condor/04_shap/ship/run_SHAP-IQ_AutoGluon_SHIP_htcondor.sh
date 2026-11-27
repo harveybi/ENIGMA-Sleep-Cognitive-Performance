@@ -1,5 +1,7 @@
 #!/bin/bash
-source /home/h.bi/anaconda3/etc/profile.d/conda.sh
+: "${ENIGMA_SLEEP_ROOT:?Set ENIGMA_SLEEP_ROOT to the workspace with Data/, Results/ and generated artefacts (see README, Configuration)}"
+: "${ENIGMA_SLEEP_REPO:?Set ENIGMA_SLEEP_REPO to the root of this repository (see README, Configuration)}"
+source "${CONDA_SH:-$HOME/miniforge3/etc/profile.d/conda.sh}"
 
 conda deactivate
 conda activate new_autogluon
@@ -10,4 +12,4 @@ export OPENBLAS_NUM_THREADS=1
 export NUMEXPR_NUM_THREADS=1
 export OMP_NUM_THREADS=1
 
-python3 /data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/AutoGluon/SHAP-IQ_AutoGluon_SHIP_htcondor.py "$@" >> "/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/AutoGluon/combined_logs/SHIP/SHAP-IQ/${2}_${1}_log.txt" 2>&1
+python3 ${ENIGMA_SLEEP_REPO}/scripts/04_shap/ship/SHAP-IQ_AutoGluon_SHIP_htcondor.py "$@" >> "${ENIGMA_SLEEP_ROOT}/Code/AutoGluon/combined_logs/SHIP/SHAP-IQ/${2}_${1}_log.txt" 2>&1

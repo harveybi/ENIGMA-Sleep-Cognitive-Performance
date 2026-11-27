@@ -1,5 +1,7 @@
 #!/bin/bash
-source /home/h.bi/miniforge3/etc/profile.d/conda.sh
+: "${ENIGMA_SLEEP_ROOT:?Set ENIGMA_SLEEP_ROOT to the workspace with Data/, Results/ and generated artefacts (see README, Configuration)}"
+: "${ENIGMA_SLEEP_REPO:?Set ENIGMA_SLEEP_REPO to the root of this repository (see README, Configuration)}"
+source "${CONDA_SH:-$HOME/miniforge3/etc/profile.d/conda.sh}"
 
 conda deactivate
 #conda activate new_autogluon
@@ -11,9 +13,9 @@ export OPENBLAS_NUM_THREADS=1
 export NUMEXPR_NUM_THREADS=1
 export OMP_NUM_THREADS=1
 
-LOG="/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/AutoGluon/combined_logs/SHIP/ml_pipeline_no_DK/${2}_${1}_log.txt"
+LOG="${ENIGMA_SLEEP_ROOT}/Code/AutoGluon/combined_logs/SHIP/ml_pipeline_no_DK/${2}_${1}_log.txt"
 
-python3 /data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/AutoGluon/AutoGluon_SHIP_Stroop_NAI_no_DK.py "$@" >> "$LOG" 2>&1
+python3 ${ENIGMA_SLEEP_REPO}/scripts/02_model_training/autogluon/AutoGluon_SHIP_Stroop_NAI_no_DK.py "$@" >> "$LOG" 2>&1
 rc=$?
 ts=$(date '+%F %T')
 

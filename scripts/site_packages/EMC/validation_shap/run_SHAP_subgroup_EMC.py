@@ -1,3 +1,4 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT
 import os
 import sys
 import subprocess
@@ -71,13 +72,13 @@ def main():
 
     # Full path to SHAP_subgroup_EMC.py
     script_path = (
-        "/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/"
-        "Code/Out-of-sample_validation/EMC/SHAP_subgroup_EMC.py"
+        (PROJECT_ROOT + "/" +
+        "Code/Out-of-sample_validation/EMC/SHAP_subgroup_EMC.py")
     )
 
     # Project root containing Data/ and Code/
     project_root = (
-        "/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive"
+        PROJECT_ROOT
     )
 
     # Optional: explicitly set EMC data file.
@@ -111,8 +112,8 @@ def main():
 
     # Log directory
     log_dir = (
-        "/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/"
-        "Code/Out-of-sample_validation/logs/subgroup_EMC"
+        (PROJECT_ROOT + "/" +
+        "Code/Out-of-sample_validation/logs/subgroup_EMC")
     )
 
     Path(log_dir).mkdir(parents=True, exist_ok=True)

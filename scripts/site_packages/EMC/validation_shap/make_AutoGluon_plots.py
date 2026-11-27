@@ -1,7 +1,8 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, VALIDATION_LIB
 import os
 import sys
 
-sys.path.append('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/lib/')  # change to the path where the lib folder is located
+sys.path.append(VALIDATION_LIB)
 
 import argparse
 import pandas as pd
@@ -44,7 +45,7 @@ target = args.target
 print(f"\nStarting AutoGluon out-of-sample validation pipeline for {target} prediction with feature combination {feature_comb}.\n")
 
 # %%
-results_save_path = f'/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/Results/AutoGluon/EMC/{target}/{feature_comb}/'
+results_save_path = PROJECT_ROOT + f'/Code/Out-of-sample_validation/Results/AutoGluon/EMC/{target}/{feature_comb}/'
 
 df_results_values = pd.read_csv(results_save_path + 'results_values.csv')
 

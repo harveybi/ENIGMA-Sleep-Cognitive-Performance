@@ -1,3 +1,4 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, JUELICH_MRI_ROOT, SCHAEFER_GCS_DIR
 # %%
 import os
 from os import listdir
@@ -279,11 +280,11 @@ After you run the recon-all command on your subjects, you will have a folder nam
 folder and all subjects' folders. The subjects folder includes all the results of FreeSurfer for that subject.
 """
 # So here, you should change the path to your 'recon-all_***' folder
-subject_path = '/data/project/sleep_ENIGMA_harmonization/data/Juelich_FreeSurfer'
+subject_path = JUELICH_MRI_ROOT + '/Juelich_FreeSurfer'
 # Your gcs file path
-gcs_file_path = '/data/project/sleep_ENIGMA_insomnia/Codes/Yeo_FreeSurfer5.3/gcs'
+gcs_file_path = SCHAEFER_GCS_DIR
 # Your script path. Notice, the output of this script will be saved in this script's directory.
-save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/'
+save_path = PROJECT_ROOT + '/Code/'
 
 # %%
 """First step, individual space mapping for Schaefer atlas"""

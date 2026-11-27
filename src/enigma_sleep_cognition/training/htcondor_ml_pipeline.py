@@ -263,12 +263,12 @@ class MLPipeline:
         #
         # with parallel_config(
         #         backend="htcondor",
-        #         pool="head2.htc.inm7.de",
+        #         pool=HTCONDOR_POOL,
         #         n_jobs=-1,
         #         request_cpus=1,
         #         request_disk="1GB",
         #         request_memory="4Gb",
-        #         shared_data_dir="/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/rf/joblib_htcondor/",
+        #         shared_data_dir="<PROJECT_ROOT>/Code/rf/joblib_htcondor/",
         #         max_recursion_level=1,
         #         throttle=[25, 50],
         # ):

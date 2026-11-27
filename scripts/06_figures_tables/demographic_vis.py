@@ -1,6 +1,7 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, TRAINING_LIB
 import os
 import sys
-sys.path.append('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/lib/')
+sys.path.append(TRAINING_LIB)
 import utils
 
 import pandas as pd
@@ -14,7 +15,7 @@ importlib.reload(utils)
 
 # %%
 # Load data
-data_save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/'
+data_save_path = PROJECT_ROOT + '/Data/'
 
 df_SHIP = pd.read_csv(data_save_path + 'SHIP_Trend_dataset_renamed_cleaned.csv')
 df_Liege = pd.read_csv(data_save_path + 'Liege_dataset_renamed_cleaned.csv')

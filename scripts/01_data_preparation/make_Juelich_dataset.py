@@ -1,14 +1,15 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, TRAINING_LIB
 import os
 import sys
 
-sys.path.append('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/lib/')
+sys.path.append(TRAINING_LIB)
 import utils
 
 import pandas as pd
 
 # %%
-raw_data_save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/raw_datasets/Juelich/'
-data_save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/'
+raw_data_save_path = PROJECT_ROOT + '/Data/raw_datasets/Juelich/'
+data_save_path = PROJECT_ROOT + '/Data/'
 
 # %%
 df_SleepLess = pd.read_excel(raw_data_save_path + 'Participants_SleepLess.xlsx')

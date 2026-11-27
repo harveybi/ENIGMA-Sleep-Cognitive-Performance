@@ -266,11 +266,11 @@ After you run the recon-all command on your subjects, you will have a folder nam
 folder and all subjects' folders. The subjects folder includes all the results of FreeSurfer for that subject.
 """
 # So here, you should change the path to your 'recon-all_***' folder
-subject_path = '/data/project/sleep_ENIGMA_insomnia/Data/KUMS_Iran_20.07.2021/KUMS/recon-all_control'
+subject_path = '/path/to/freesurfer/subjects'
 # Your gcs file path
-gcs_file_path = '/data/project/sleep_ENIGMA_insomnia/Codes/Yeo_FreeSurfer5.3/gcs'
+gcs_file_path = '/path/to/Schaefer2018_gcs'
 # Your script path. Notice, the output of this script will be saved in this script's directory.
-save_path = '/data/project/sleep_ENIGMA_insomnia/Codes/data_extract_scripts/'
+save_path = '/path/to/output/'
 
 # %%
 """First step, individual space mapping for Schaefer atlas"""

@@ -1,7 +1,8 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, VALIDATION_LIB, HTCONDOR_POOL
 import os
 import sys
 
-sys.path.append('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/lib/')
+sys.path.append(VALIDATION_LIB)
 import utils
 import AutoGluon_pipeline
 from AutoGluon_pipeline import AdMLPipeline
@@ -55,8 +56,8 @@ target = args.target
 print(f"\nStarting SHAP-IQ for AutoGluon pipeline for {target} prediction with feature combination {feature_comb}.\n")
 
 # %%
-data_save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/'  # where the data is saved
-trained_models_path = f'/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/models/AutoGluon/{target}/{feature_comb}/'  # where the trained models are saved
+data_save_path = PROJECT_ROOT + '/Data/'  # where the data is saved
+trained_models_path = PROJECT_ROOT + f'/Code/Out-of-sample_validation/models/AutoGluon/{target}/{feature_comb}/'  # where the trained models are saved
 
 df_SHIP = pd.read_csv(data_save_path + 'SHIP_Trend_dataset_renamed.csv')
 df_SHIP = df_SHIP.dropna(subset=['Stroop_Test', 'Memory_Test'])
@@ -69,7 +70,7 @@ df_KI = df_KI.dropna(subset=['Memory_Test'])
 Define feature lists
 """
 # load the feature lists from feature_lists.pkl
-feature_lists_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/feature_lists.pkl'  # where the feature lists are saved
+feature_lists_path = PROJECT_ROOT + '/Code/Out-of-sample_validation/feature_lists.pkl'  # where the feature lists are saved
 with open(feature_lists_path, 'rb') as f:
     feature_lists = pickle.load(f)
 
@@ -303,12 +304,12 @@ def explain_instance(x):
 
 with parallel_config(
         backend="htcondor",
-        pool="head2.htc.inm7.de",
+        pool=HTCONDOR_POOL,
         n_jobs=-1,
         request_cpus=1,
         request_disk="1GB",
         request_memory="2Gb",
-        shared_data_dir="/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/joblib_htcondor/KI",
+        shared_data_dir=PROJECT_ROOT + "/Code/Out-of-sample_validation/joblib_htcondor/KI",
         throttle=[20],
         export_metadata=True
 ):

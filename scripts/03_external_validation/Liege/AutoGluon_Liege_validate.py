@@ -1,7 +1,8 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, VALIDATION_LIB
 import os
 import sys
 
-sys.path.append('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/lib/')  # change to the path where the lib folder is located
+sys.path.append(VALIDATION_LIB)
 import utils
 import AutoGluon_pipeline
 from AutoGluon_pipeline import AdMLPipeline
@@ -60,9 +61,9 @@ target = args.target
 print(f"\nStarting AutoGluon out-of-sample validation pipeline for {target} prediction with feature combination {feature_comb}.\n")
 
 # %%
-data_save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/'  # where the data is saved
-trained_models_path = f'/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/models/AutoGluon/{target}/{feature_comb}/'  # where the trained models are saved
-results_path = f'/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/Results/AutoGluon/Liege/{target}/{feature_comb}/'  # where the results will be saved
+data_save_path = PROJECT_ROOT + '/Data/'  # where the data is saved
+trained_models_path = PROJECT_ROOT + f'/Code/Out-of-sample_validation/models/AutoGluon/{target}/{feature_comb}/'  # where the trained models are saved
+results_path = PROJECT_ROOT + f'/Code/Out-of-sample_validation/Results/AutoGluon/Liege/{target}/{feature_comb}/'  # where the results will be saved
 
 df_Liege = pd.read_csv(data_save_path + 'Liege_dataset_renamed_target_cleaned.csv')
 df_Liege = df_Liege.dropna(subset=['Stroop_Test', 'Memory_Test'])
@@ -76,7 +77,7 @@ print(f"Range of Memory_Test: {df_Liege['Memory_Test'].min()} - {df_Liege['Memor
 Define feature lists
 """
 # load the feature lists from feature_lists.pkl
-feature_lists_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/feature_lists.pkl'  # where the feature lists are saved
+feature_lists_path = PROJECT_ROOT + '/Code/Out-of-sample_validation/feature_lists.pkl'  # where the feature lists are saved
 with open(feature_lists_path, 'rb') as f:
     feature_lists = pickle.load(f)
 

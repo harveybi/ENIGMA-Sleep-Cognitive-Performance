@@ -1,7 +1,8 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, TRAINING_LIB, HTCONDOR_POOL
 import os
 import sys
 
-sys.path.append('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/lib/')
+sys.path.append(TRAINING_LIB)
 import utils
 import AutoGluon_pipeline
 from AutoGluon_pipeline import AdMLPipeline
@@ -56,8 +57,8 @@ target = args.target
 print(f"\nStarting SHAP-IQ for AutoGluon pipeline for {target} prediction with feature combination {feature_comb}.\n")
 
 # %%
-data_save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/'
-results_path = f'/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results/AutoGluon/{target}/SHIP_Trend/'
+data_save_path = PROJECT_ROOT + '/Data/'
+results_path = PROJECT_ROOT + f'/Results/AutoGluon/{target}/SHIP_Trend/'
 
 # %%
 df_SHIP = pd.read_csv(data_save_path + 'SHIP_Trend_dataset_renamed.csv')
@@ -270,13 +271,13 @@ else:
 
 with parallel_config(
         backend="htcondor",
-        pool="head2.htc.inm7.de",
+        pool=HTCONDOR_POOL,
         n_jobs=-1,
         request_cpus=1,
         request_disk="1GB",
         request_memory=memory_request,
-        shared_data_dir="/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/AutoGluon/joblib_htcondor/SHAP-IQ",
-        log_dir_prefix="/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/AutoGluon/logs/SHAP-IQ",
+        shared_data_dir=PROJECT_ROOT + "/Code/AutoGluon/joblib_htcondor/SHAP-IQ",
+        log_dir_prefix=PROJECT_ROOT + "/Code/AutoGluon/logs/SHAP-IQ",
         throttle=[100],
         export_metadata=True
 ):

@@ -1,6 +1,7 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, TRAINING_LIB
 import os
 import sys
-sys.path.append('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/lib/')
+sys.path.append(TRAINING_LIB)
 import utils
 
 import pandas as pd
@@ -15,17 +16,17 @@ import importlib
 importlib.reload(utils)
 
 # %%
-data_save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/'
+data_save_path = PROJECT_ROOT + '/Data/'
 
 # %%
 # df_Liege = pd.read_csv(data_save_path + 'Liege_dataset_renamed.csv')
 df_Liege_cleaned = pd.read_csv(data_save_path + 'Liege_dataset_renamed_cleaned.csv')
 df_Liege_renamed = pd.read_csv(data_save_path + 'Liege_dataset_renamed.csv')
-df_Liege_raw = pd.read_excel('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/raw_datasets/Liege/Liege_ENIGMA_table_HB_Jul06.xlsx')
+df_Liege_raw = pd.read_excel(PROJECT_ROOT + '/Data/raw_datasets/Liege/Liege_ENIGMA_table_HB_Jul06.xlsx')
 
 # %%
-df_COF_Stroop = pd.read_csv('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/raw_datasets/Liege/COF_Stroop_Reactiontimes.csv', sep=';')
-df_COGNAP_Stroop = pd.read_csv('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/raw_datasets/Liege/COGNAP_Stroop.csv', sep=';')
+df_COF_Stroop = pd.read_csv(PROJECT_ROOT + '/Data/raw_datasets/Liege/COF_Stroop_Reactiontimes.csv', sep=';')
+df_COGNAP_Stroop = pd.read_csv(PROJECT_ROOT + '/Data/raw_datasets/Liege/COGNAP_Stroop.csv', sep=';')
 
 # %%
 # for df_COF_Stroop add one column 'RT_diff' which is the 'RTI' - 'RTNE'

@@ -53,7 +53,7 @@ Participant-level files stay in <output_dir>/local_only/ and should not be share
 parser = argparse.ArgumentParser(description='SHIP surrogate SHAP-IQ and subgroup validation for EMC (Sleep_Cov_Brain).')
 parser.add_argument('target', type=str, nargs='?', default='Stroop', choices=['Stroop'],
                     help='Prediction target (EMC: Stroop).')
-parser.add_argument('--project_root', type=str, default='/home/hnguyen/ENIGMA-Sleep',
+parser.add_argument('--project_root', type=str, default='/path/to/ENIGMA-Sleep',
                     help='Folder that contains lib/, feature_lists.pkl, the EMC data file and models/.')
 parser.add_argument('--data_file', type=str, default=None,
                     help='EMC data csv (default: <project_root>/EMC_dataset_renamed_2910.csv).')

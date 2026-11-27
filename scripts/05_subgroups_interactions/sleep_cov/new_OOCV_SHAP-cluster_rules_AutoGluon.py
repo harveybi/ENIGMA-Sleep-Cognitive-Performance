@@ -1,3 +1,4 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, TRAINING_LIB
 import os
 import sys
 from pathlib import Path
@@ -16,7 +17,7 @@ print(f"\nStarting SHAP-IQ OOCV clustering → target={target}, feature_comb={fe
 # ==========================
 # Imports
 # ==========================
-sys.path.append('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/lib/')
+sys.path.append(TRAINING_LIB)
 import utils  # noqa
 
 import pandas as pd
@@ -132,8 +133,8 @@ def maybe_save_show(
 # Feature lists
 # ==========================
 feature_lists_path = (
-    '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/'
-    'Code/Out-of-sample_validation/feature_lists.pkl'
+    (PROJECT_ROOT + '/' +
+    'Code/Out-of-sample_validation/feature_lists.pkl')
 )
 with open(feature_lists_path, 'rb') as f:
     feature_lists = pickle.load(f)
@@ -182,19 +183,19 @@ y = y_dict[target]
 # Paths: load from models, save to Results
 # ==========================
 data_save_path = (
-    '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/'
+    PROJECT_ROOT + '/Data/'
 )
 
 # Model folder (only for LOADING SHAP / SHAP-IQ)
 model_case_path = (
-    '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/'
-    f'Out-of-sample_validation/models/AutoGluon/{target}/{feature_comb}/'
+    (PROJECT_ROOT + '/Code/' +
+    f'Out-of-sample_validation/models/AutoGluon/{target}/{feature_comb}/')
 )
 
 # New results folder for all plots
 results_root = (
-    '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/'
-    'Out-of-sample_validation/Results/OOCV_SHAP_clustering/'
+    (PROJECT_ROOT + '/Code/' +
+    'Out-of-sample_validation/Results/OOCV_SHAP_clustering/')
 )
 case_results_path = os.path.join(results_root, target, feature_comb)
 os.makedirs(case_results_path, exist_ok=True)

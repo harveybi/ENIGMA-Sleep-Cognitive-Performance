@@ -1,3 +1,4 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT
 import os
 import sys
 
@@ -64,8 +65,8 @@ target = args.target
 print(f"\nStarting SHAP-IQ for AutoGluon pipeline for {target} prediction with feature combination {feature_comb}.\n")
 
 # %%
-data_save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/'
-results_path = f'/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results/AutoGluon/{target}/SHIP_Trend/'
+data_save_path = PROJECT_ROOT + '/Data/'
+results_path = PROJECT_ROOT + f'/Results/AutoGluon/{target}/SHIP_Trend/'
 
 df_SHIP = pd.read_csv(data_save_path + 'SHIP_Trend_dataset_renamed.csv')
 df_SHIP = df_SHIP.dropna(subset=['Stroop_Test', 'Memory_Test'])

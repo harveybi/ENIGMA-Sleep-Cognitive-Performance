@@ -1,8 +1,9 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, TRAINING_LIB
 import os
 from pathlib import Path
 from typing import Optional, Tuple, List
 import sys
-sys.path.append('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/lib')
+sys.path.append(TRAINING_LIB)
 import utils  # noqa: F401  (kept for your environment)
 
 import numpy as np
@@ -26,10 +27,10 @@ sns.set_theme(style="ticks", rc=custom_params)
 # -------------------------------
 # Config (edit here interactively)
 # -------------------------------
-BASE_DIR = "/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/Results"
+BASE_DIR = PROJECT_ROOT + "/Code/Out-of-sample_validation/Results"
 MODEL = "AutoGluon"
 MODEL_NO_DK = "AutoGluon_no_DK"
-OUT_DIR = "/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Results_making/new_figs_20261125/no_DK/validation_panels_short_title"
+OUT_DIR = PROJECT_ROOT + "/Code/Results_making/new_figs_20261125/no_DK/validation_panels_short_title"
 
 SAVE_PNG = True  # True or False
 SAVE_SVG = True  # True or False

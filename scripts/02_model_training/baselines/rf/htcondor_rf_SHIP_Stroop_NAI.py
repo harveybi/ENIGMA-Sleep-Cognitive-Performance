@@ -1,6 +1,7 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, TRAINING_LIB, HTCONDOR_POOL
 import os
 import sys
-sys.path.append('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/lib/')
+sys.path.append(TRAINING_LIB)
 import utils
 import htcondor_ml_pipeline
 from htcondor_ml_pipeline import MLPipeline
@@ -71,8 +72,8 @@ num_cores = args.num_cores
 print(f"\nStarting Random Forest pipeline for {target} prediction with feature combination {feature_comb}.\n")
 
 # %%
-data_save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/'
-results_path = f'/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results/rf/{target}/SHIP_Trend_HTCondor/'
+data_save_path = PROJECT_ROOT + '/Data/'
+results_path = PROJECT_ROOT + f'/Results/rf/{target}/SHIP_Trend_HTCondor/'
 
 # %%
 df_SHIP = pd.read_csv(data_save_path + 'SHIP_Trend_dataset_renamed.csv')
@@ -374,12 +375,12 @@ register_htcondor("INFO")
 
 with parallel_config(
         backend="htcondor",
-        pool="head2.htc.inm7.de",
+        pool=HTCONDOR_POOL,
         n_jobs=-1,
         request_cpus=1,
         request_disk="1GB",
         request_memory="2Gb",
-        shared_data_dir="/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/rf/joblib_htcondor/",
+        shared_data_dir=PROJECT_ROOT + "/Code/rf/joblib_htcondor/",
         max_recursion_level=1,
         throttle=[25, 50],
 ):
@@ -458,12 +459,12 @@ By Julearn directly
 #
 #     with parallel_config(
 #             backend="htcondor",
-#             pool="head2.htc.inm7.de",
+#             pool=HTCONDOR_POOL,
 #             n_jobs=-1,
 #             request_cpus=1,
 #             request_disk="1GB",
 #             request_memory="4Gb",
-#             shared_data_dir="/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/rf/joblib_htcondor/",
+#             shared_data_dir="<PROJECT_ROOT>/Code/rf/joblib_htcondor/",
 #             max_recursion_level=1,
 #             throttle=[25, 50],
 #     ):

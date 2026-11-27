@@ -1,11 +1,12 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT
 import os
 import sys
 
 # %%
-# results_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results/AutoGluon/'
-# model_save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/models/AutoGluon/'
-results_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results/AutoGluon/'
-model_save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/models/AutoGluon_no_DK/'
+# results_path = '<PROJECT_ROOT>/Results/AutoGluon/'
+# model_save_path = '<PROJECT_ROOT>/Code/Out-of-sample_validation/models/AutoGluon/'
+results_path = PROJECT_ROOT + '/Results/AutoGluon/'
+model_save_path = PROJECT_ROOT + '/Code/Out-of-sample_validation/models/AutoGluon_no_DK/'
 
 # %%
 target_list = ['Memory', 'Memory_rgo_age', 'Stroop', 'Stroop_rgo_age']

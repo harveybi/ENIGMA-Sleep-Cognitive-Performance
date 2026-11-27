@@ -1,3 +1,4 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT
 import os
 import sys
 import argparse
@@ -48,7 +49,7 @@ feature_comb = 'Sleep_Cov'
 print("\nStarting Sleep_Cov SHAP-IQ networks (old style).\n")
 
 # %%
-code_path = Path('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation')
+code_path = Path(PROJECT_ROOT + '/Code/Out-of-sample_validation')
 model_paths = {t: code_path / f'models/AutoGluon/{t}/{feature_comb}' for t in targets}
 # subgroup members written by plot_SHAP-IQ_networks_publication_Sleep_Cov.py (Greifswald clusters checked against
 # Supplementary Tables 5/6; external cohorts: exactly one rule, sex kept as 1 = male / 2 = female)

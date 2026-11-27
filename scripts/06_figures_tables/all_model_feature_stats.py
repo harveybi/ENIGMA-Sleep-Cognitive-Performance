@@ -1,6 +1,7 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, TRAINING_LIB
 import os
 import sys
-sys.path.append('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/lib')
+sys.path.append(TRAINING_LIB)
 import utils
 
 from pathlib import Path
@@ -21,7 +22,7 @@ from statsmodels.stats.multitest import multipletests
 
 # %%
 # ------------------------------- configuration -------------------------------
-base_dir     = Path("/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results")
+base_dir     = Path(PROJECT_ROOT + "/Results")
 
 feature_list = ['Sleep', 'Cov', 'Sleep_Cov', 'Sleep_Shuffle_Cov',
                 'Brain', 'Sleep_Cov_Brain', 'Sleep_Cov_Brain_Shuffle',
@@ -75,8 +76,8 @@ with pd.option_context("display.max_rows", None,
 
 # %%
 out_dir = Path(
-    "/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code"
-    "/Results_making/model_feature_stats"
+    (PROJECT_ROOT + "/Code" +
+    "/Results_making/model_feature_stats")
 )
 out_dir.mkdir(parents=True, exist_ok=True)
 

@@ -1,3 +1,4 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT
 import os
 import numpy as np
 import pandas as pd
@@ -111,7 +112,7 @@ def replot_plot(y_true, y_pred, save_path=None, fig_title=None, scatter_color=No
     plt.close()
 
 # %%
-results_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/Results/AutoGluon/EMC/'
+results_path = PROJECT_ROOT + '/Code/Out-of-sample_validation/Results/AutoGluon/EMC/'
 
 target_list = ['Stroop', 'Stroop_rgo_age']
 feature_list = ['Sleep', 'Cov', 'Sleep_Cov', 'Sleep_Shuffle_Cov',

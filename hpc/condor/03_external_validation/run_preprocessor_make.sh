@@ -1,12 +1,14 @@
 #!/bin/bash
-source /home/h.bi/anaconda3/etc/profile.d/conda.sh  # Change the path to your conda.sh file
+: "${ENIGMA_SLEEP_ROOT:?Set ENIGMA_SLEEP_ROOT to the workspace with Data/, Results/ and generated artefacts (see README, Configuration)}"
+: "${ENIGMA_SLEEP_REPO:?Set ENIGMA_SLEEP_REPO to the root of this repository (see README, Configuration)}"
+source "${CONDA_SH:-$HOME/miniforge3/etc/profile.d/conda.sh}"  # Change the path to your conda.sh file
 
 conda deactivate
 conda activate XGBoost
 
 # Define the path to your script and log directory
-script_path='/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/preprocessor_make_save.py'  # Change the path to your script
-log_path='/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/combined_logs/preprocessor_make/'  # Change the path to your log directory
+script_path="${ENIGMA_SLEEP_REPO}/scripts/03_external_validation/preprocessor_make_save.py"
+log_path="${ENIGMA_SLEEP_ROOT}/Code/Out-of-sample_validation/combined_logs/preprocessor_make/"
 
 # Create the log directory if it does not exist
 mkdir -p "$log_path"

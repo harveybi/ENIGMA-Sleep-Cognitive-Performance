@@ -1,3 +1,4 @@
+from enigma_sleep_cognition.paths import HTCONDOR_POOL
 import os
 import shutil
 import numpy as np
@@ -164,7 +165,7 @@ class AdMLPipeline:
                     cores=1,
                     memory="4GB",  # 8GB
                     disk="2GB",  # 4GB
-                    submit_command_extra=["-name", "head2.htc.inm7.de"],
+                    submit_command_extra=(["-name", HTCONDOR_POOL] if HTCONDOR_POOL else []),
                 )
 
         cluster.scale(jobs=self.num_cores)

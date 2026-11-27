@@ -1,3 +1,4 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT
 import re
 import json
 from pathlib import Path
@@ -13,7 +14,7 @@ precision and recall are the out-of-bag values of the primary rule (rules_[0]), 
 # -------------------------------
 # Config
 # -------------------------------
-MODEL_DIR = Path("/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/models")
+MODEL_DIR = Path(PROJECT_ROOT + "/Code/Out-of-sample_validation/models")
 MODEL = "AutoGluon_no_DK"
 FEATURE_COMB = "Sleep_Cov_Brain"
 RUN_ID = "spectral_umap_844_20260924"

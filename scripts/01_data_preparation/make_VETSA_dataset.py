@@ -1,7 +1,8 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, TRAINING_LIB
 import os
 import sys
 
-sys.path.append('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/lib/')
+sys.path.append(TRAINING_LIB)
 import utils
 
 import pandas as pd
@@ -10,8 +11,8 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 
 # %%
-raw_data_save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/raw_datasets/San Diago/ENIGMA_Sleep_Masoud_2024_10_14/files/'
-data_save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/'
+raw_data_save_path = PROJECT_ROOT + '/Data/raw_datasets/San Diago/ENIGMA_Sleep_Masoud_2024_10_14/files/'
+data_save_path = PROJECT_ROOT + '/Data/'
 
 # %%
 df_demo_VETSA = pd.read_csv(raw_data_save_path + 'ESR_01_ENIGMA_Sleep_nonMRIdata_revised.csv')

@@ -1,6 +1,7 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, TRAINING_LIB, HTCONDOR_POOL
 import os
 import sys
-sys.path.append('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/lib')
+sys.path.append(TRAINING_LIB)
 
 import utils
 
@@ -63,8 +64,8 @@ print(f"\nStarting XGBoost pipeline for {target} prediction with feature combina
 start_time = datetime.now()
 
 # %%
-data_save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/'
-results_path = f'/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results/XGBoost/{target}/SHIP_Trend_htcondor/'
+data_save_path = PROJECT_ROOT + '/Data/'
+results_path = PROJECT_ROOT + f'/Results/XGBoost/{target}/SHIP_Trend_htcondor/'
 
 df_SHIP = pd.read_csv(data_save_path + 'SHIP_Trend_dataset_renamed.csv')
 df_SHIP = df_SHIP.dropna(subset=['Stroop_Test', 'Memory_Test'])
@@ -422,7 +423,7 @@ class AdMLPipeline:
         register_htcondor("INFO")
         with parallel_config(
                 backend="htcondor",
-                pool="head2.htc.inm7.de",
+                pool=HTCONDOR_POOL,
                 request_cpus=1,
                 request_disk="1GB",
                 request_memory="2Gb",
@@ -558,10 +559,10 @@ train_start_time = datetime.now()
 case_results_path = results_path + f"{feature_comb}/"
 if not os.path.exists(case_results_path):
     os.makedirs(case_results_path)
-joblib_htcondor_path = "/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/XGBoost/joblib_htcondor/" + f"{target}/" + f"{feature_comb}"
+joblib_htcondor_path = PROJECT_ROOT + "/Code/XGBoost/joblib_htcondor/" + f"{target}/" + f"{feature_comb}"
 if not os.path.exists(joblib_htcondor_path):
     os.makedirs(joblib_htcondor_path)
-joblib_log_path =  "/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/XGBoost/logs/" + f"{target}/" + f"{feature_comb}"
+joblib_log_path =  PROJECT_ROOT + "/Code/XGBoost/logs/" + f"{target}/" + f"{feature_comb}"
 
 columns_to_int = ['SEX', 'APOE4']
 df_SHIP_ml[columns_to_int] = df_SHIP_ml[columns_to_int].fillna(0).astype('int64')

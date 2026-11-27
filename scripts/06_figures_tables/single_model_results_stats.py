@@ -1,3 +1,4 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT
 import os
 
 import matplotlib.pyplot as plt
@@ -9,7 +10,7 @@ import numpy as np
 '''
 Ridge model results for Liege dataset
 '''
-ridge_results_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results/Ridge/'
+ridge_results_path = PROJECT_ROOT + '/Results/Ridge/'
 target_list = ['1-back', '2-back', '3-back', 'Memory', 'Stroop']
 feature_list = ["Sleep", "Cov", "Sleep_Cov"]
 
@@ -43,7 +44,7 @@ plt.close()
 """
 SVM-rbf model results for Liege dataset
 """
-ridge_results_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results/SVM-rbf/'
+ridge_results_path = PROJECT_ROOT + '/Results/SVM-rbf/'
 target_list = ['1-back', '2-back', '3-back', 'Memory', 'Stroop']
 feature_list = ["Sleep", "Cov", "Sleep_Cov"]
 
@@ -96,7 +97,7 @@ def create_nan_df(columns):
 df_Stroop_results = None
 for model in model_list:
     for feature in all_feature_list:
-        path = os.path.join('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results', model,
+        path = os.path.join(PROJECT_ROOT + '/Results', model,
                             'Stroop', 'SHIP_Trend', feature, 'results.csv')
         if os.path.exists(path):
             df = pd.read_csv(path, index_col=0)
@@ -120,7 +121,7 @@ df_Stroop_results.reset_index(inplace=True, drop=True)
 df_Memory_results = None
 for model in model_list:
     for feature in all_feature_list:
-        path = os.path.join('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results', model,
+        path = os.path.join(PROJECT_ROOT + '/Results', model,
                             'Memory', 'SHIP_Trend', feature, 'results.csv')
         if os.path.exists(path):
             df = pd.read_csv(path, index_col=0)

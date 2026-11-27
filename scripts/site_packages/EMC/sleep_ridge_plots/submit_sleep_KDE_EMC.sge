@@ -2,8 +2,8 @@
 #$ -S /bin/bash
 #$ -cwd
 #$ -N sleep_KDE_EMC
-#$ -o /home/hnguyen/ENIGMA-Sleep/logs/sge/sleep_KDE_EMC.$JOB_ID.out
-#$ -e /home/hnguyen/ENIGMA-Sleep/logs/sge/sleep_KDE_EMC.$JOB_ID.err
+#$ -o /path/to/ENIGMA-Sleep/logs/sge/sleep_KDE_EMC.$JOB_ID.out
+#$ -e /path/to/ENIGMA-Sleep/logs/sge/sleep_KDE_EMC.$JOB_ID.err
 #$ -l h_rt=01:00:00
 #$ -l h_vmem=8G
 
@@ -15,7 +15,7 @@ echo "Job ID: ${JOB_ID:-NA}"
 echo "Host: $(hostname)"
 echo "===================================================================="
 
-PROJECT_ROOT="/home/hnguyen/ENIGMA-Sleep"
+PROJECT_ROOT="/path/to/ENIGMA-Sleep"
 PACKAGE_DIR="$PROJECT_ROOT/EMC_sleep_ridge_plot_package"          # folder of this package
 SCRIPT="$PACKAGE_DIR/sleep_KDE_EMC.py"
 
@@ -25,7 +25,7 @@ mkdir -p "$PROJECT_ROOT/logs/sge"
 # -----------------------------
 # Activate environment (the one used for the Sleep_Cov_Brain SHAP run; needs statsmodels, ridgeplot 0.5.0 and kaleido)
 # -----------------------------
-source /home/hnguyen/miniforge3/etc/profile.d/conda.sh
+source $HOME/miniforge3/etc/profile.d/conda.sh
 conda activate cpu_autogluon_Sleep_Cov_Brain
 
 export PYTHONUNBUFFERED=1

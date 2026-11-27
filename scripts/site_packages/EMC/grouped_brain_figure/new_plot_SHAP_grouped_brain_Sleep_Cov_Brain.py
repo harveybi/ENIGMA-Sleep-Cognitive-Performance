@@ -1,3 +1,4 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT
 import os
 import sys
 import pickle
@@ -86,7 +87,7 @@ if args.shap_file and not args.site:
 # -------------------------------
 # Config
 # -------------------------------
-MODEL_DIR = Path("/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/models")
+MODEL_DIR = Path(PROJECT_ROOT + "/Code/Out-of-sample_validation/models")
 MODEL  = "AutoGluon_no_DK"
 TARGET = args.target              # 'Stroop' or 'Memory'
 FEATURE_COMB = "Sleep_Cov_Brain"

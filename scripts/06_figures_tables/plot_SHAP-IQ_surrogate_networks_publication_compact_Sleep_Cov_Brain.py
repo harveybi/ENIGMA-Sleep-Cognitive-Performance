@@ -1,3 +1,4 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT
 import os
 import sys
 
@@ -42,7 +43,7 @@ targets = ['Stroop', 'Memory']
 print("\nStarting compact publication panels of the surrogate SHAP-IQ networks (Sleep_Cov_Brain).\n")
 
 # %%
-code_path = Path('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation')
+code_path = Path(PROJECT_ROOT + '/Code/Out-of-sample_validation')
 ship_paths = {t: code_path / f'models/AutoGluon_no_DK/{t}/Sleep_Cov_Brain/SHAP-IQ_surrogate_new' for t in targets}
 # external cohorts with validated predictions: folder name → (cohort name in the paper, name in file names)
 external_sites = {'Stroop': {'EMC': ('Rotterdam', 'Rotterdam'), 'VETSA': ('San Diego', 'SanDiego'), 'Liege': ('Liège', 'Liege')},

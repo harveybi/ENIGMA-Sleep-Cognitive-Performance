@@ -1,3 +1,4 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, ENIGMA_TOOLBOX_DIR
 import os
 import sys
 import re
@@ -60,7 +61,7 @@ warnings.filterwarnings('ignore', category=pd.errors.SettingWithCopyWarning)
 # -------------------------------
 # Config
 # -------------------------------
-feature_lists_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/feature_lists.pkl'
+feature_lists_path = PROJECT_ROOT + '/Code/Out-of-sample_validation/feature_lists.pkl'
 with open(feature_lists_path, 'rb') as f:
     feature_lists = pickle.load(f)
 
@@ -74,7 +75,7 @@ Area_DK = feature_lists[6]
 Area_Schaefer = feature_lists[7]
 Subcortical = feature_lists[8]
 
-MODEL_DIR = Path("/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/models")
+MODEL_DIR = Path(PROJECT_ROOT + "/Code/Out-of-sample_validation/models")
 MODEL  = "AutoGluon_no_DK"      # 'AutoGluon' or 'XGBoost'
 TARGET = ("Memory")         # 'Stroop' or 'Memory'
 FEATURE_COMB = "Sleep_Cov_Brain"  # 'Sleep_Cov' or 'Sleep_Cov_Brain'
@@ -199,10 +200,10 @@ _DK_SYNONYMS = {
 
 # DK_CSV_DIR = Path("~").expanduser() / "Projects/ENIGMA/ENIGMA/enigmatoolbox/datasets/parcellations"
 # DK_CSV_PATH = DK_CSV_DIR / "aparc_conte69.csv"
-DK_CSV_PATH = Path("/home/h.bi/Projects/ENIGMA/ENIGMA/enigmatoolbox/datasets/parcellations/aparc_conte69.csv")
+DK_CSV_PATH = Path(ENIGMA_TOOLBOX_DIR + "/datasets/parcellations/aparc_conte69.csv")
 
 # ---- where the ENIGMA subcortex meshes live (you already set these) ----
-SCTX_DIR = Path('/home/h.bi/Projects/ENIGMA/ENIGMA/enigmatoolbox/datasets/surfaces')
+SCTX_DIR = Path(ENIGMA_TOOLBOX_DIR + '/datasets/surfaces')
 SCTX_LH = SCTX_DIR / "sctx_lh.gii"
 SCTX_RH = SCTX_DIR / "sctx_rh.gii"
 

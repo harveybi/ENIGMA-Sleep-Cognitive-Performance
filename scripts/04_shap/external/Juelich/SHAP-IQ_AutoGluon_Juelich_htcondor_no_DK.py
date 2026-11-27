@@ -1,7 +1,8 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, TRAINING_LIB, HTCONDOR_POOL
 import os
 import sys
 
-sys.path.append('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/lib/')
+sys.path.append(TRAINING_LIB)
 import utils
 import AutoGluon_pipeline
 from AutoGluon_pipeline import AdMLPipeline
@@ -61,8 +62,8 @@ sess = args.sess
 print(f"\nStarting SHAP-IQ for AutoGluon pipeline for {target} prediction with feature combination {feature_comb}.\n")
 
 # %%
-data_save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/'  # where the data is saved
-trained_models_path = f'/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/models/AutoGluon_no_DK/{target}/{feature_comb}/'  # where the trained models are saved
+data_save_path = PROJECT_ROOT + '/Data/'  # where the data is saved
+trained_models_path = PROJECT_ROOT + f'/Code/Out-of-sample_validation/models/AutoGluon_no_DK/{target}/{feature_comb}/'  # where the trained models are saved
 
 df_SHIP = pd.read_csv(data_save_path + 'SHIP_Trend_dataset_renamed.csv')
 df_SHIP = df_SHIP.dropna(subset=['Stroop_Test', 'Memory_Test'])
@@ -84,7 +85,7 @@ df_Juelich['APOE4'] = None
 Define feature lists
 """
 # load the feature lists from feature_lists.pkl
-feature_lists_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/feature_lists.pkl'  # where the feature lists are saved
+feature_lists_path = PROJECT_ROOT + '/Code/Out-of-sample_validation/feature_lists.pkl'  # where the feature lists are saved
 with open(feature_lists_path, 'rb') as f:
     feature_lists = pickle.load(f)
 
@@ -342,12 +343,12 @@ else:
 
 with parallel_config(
         backend="htcondor",
-        pool="head2.htc.inm7.de",
+        pool=HTCONDOR_POOL,
         n_jobs=-1,
         request_cpus=1,
         request_disk="1GB",
         request_memory=memory_request,
-        shared_data_dir="/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/joblib_htcondor/Juelich",
+        shared_data_dir=PROJECT_ROOT + "/Code/Out-of-sample_validation/joblib_htcondor/Juelich",
         throttle=[100],
         export_metadata=True
 ):

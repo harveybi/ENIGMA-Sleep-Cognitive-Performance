@@ -1,3 +1,4 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT
 import os
 
 import re
@@ -18,7 +19,7 @@ from julearn.stats.corrected_ttest import corrected_ttest
 # ------------------------------------------------------------------
 # IO helpers
 # ------------------------------------------------------------------
-NO_DK_DIR = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results/AutoGluon'  # nested CV scores of the no_DK AutoGluon models
+NO_DK_DIR = PROJECT_ROOT + '/Results/AutoGluon'  # nested CV scores of the no_DK AutoGluon models
 def scores_path(base_dir: str, model_key: str, target: str, feature: str) -> str:
     # no_DK: AutoGluon models with brain features use the nested CV scores of the models without DK atlas
     if model_key == 'AutoGluon' and 'Brain' in feature:
@@ -134,7 +135,7 @@ def _safe(s: str) -> str:
 # ------------------------------------------------------------------
 # Config
 # ------------------------------------------------------------------
-BASE_DIR = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Results_making/model_results'
+BASE_DIR = PROJECT_ROOT + '/Code/Results_making/model_results'
 FEATURE = 'Sleep_Cov_Brain'  # 'Sleep', 'Cov', 'Sleep_Cov', 'Brain', 'Sleep_Cov_Brain', 'Sleep_Shuffle_Cov'
 TARGETS = ['Stroop', 'Memory']
 MODELS = ['Linear', 'Ridge', 'SVM-linear', 'SVM-rbf', 'rf', 'XGBoost', 'AutoGluon']  # display/analysis order
@@ -318,7 +319,7 @@ stats_memory_df_corr  = stats_memory_df_full.query("metric == 'test_r_corr'").co
 # FEATURES_TO_PLOT = ['Cov', 'Sleep', 'Sleep_Cov', 'Brain', 'Sleep_Cov_Brain', 'Sleep_Shuffle_Cov']
 FEATURES_TO_PLOT = ['Cov', 'Sleep_Cov', 'Sleep_Cov_Brain']
 SAVE_PLOTS = True  # set True to write PNGs
-OUT_DIR = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Results_making/new_figs_20261125/no_DK/SuppFig2'  # used if SAVE_PLOTS=True
+OUT_DIR = PROJECT_ROOT + '/Code/Results_making/new_figs_20261125/no_DK/SuppFig2'  # used if SAVE_PLOTS=True
 
 SAVE_STATS = True
 STATS_DIR = os.path.join(OUT_DIR, "tables")  # or any path you want

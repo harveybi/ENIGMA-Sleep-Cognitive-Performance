@@ -1,3 +1,4 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT
 import os
 import sys
 import json
@@ -60,7 +61,7 @@ args = parser.parse_args()
 # -------------------------------
 # Config
 # -------------------------------
-MODEL_DIR = Path("/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/models")
+MODEL_DIR = Path(PROJECT_ROOT + "/Code/Out-of-sample_validation/models")
 OOCV_RESULTS_DIR = MODEL_DIR.parent / "Results" / "OOCV_SHAP_clustering"
 TARGET = args.target              # 'Stroop' or 'Memory'
 FEATURE_COMB = args.feature_comb  # 'Sleep_Cov_Brain' or 'Sleep_Cov'

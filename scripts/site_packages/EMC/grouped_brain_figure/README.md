@@ -17,7 +17,7 @@ as `plot_SHAP_brain_no_DK.py`, which you ran before, and takes about a minute.
 These are files from your earlier runs. The paths below are the ones used in the command in Step 2.
 
 ```
-/home/hnguyen/ENIGMA-Sleep/
+/path/to/ENIGMA-Sleep/
 └── models/AutoGluon/Stroop/Sleep_Cov_Brain/
     └── SHAP/explanation_train_set_test_EMC.pkl   (result of your Sleep_Cov_Brain SHAP run)
 ```
@@ -28,11 +28,11 @@ downloaded during that run and are reused.
 
 ## Step 1: Copy the package
 
-Copy the whole folder `EMC_SHAP_grouped_brain_package` to `/home/hnguyen/ENIGMA-Sleep/`. Keep the subfolder
+Copy the whole folder `EMC_SHAP_grouped_brain_package` to `/path/to/ENIGMA-Sleep/`. Keep the subfolder
 `ship_files/` next to the script:
 
 ```
-/home/hnguyen/ENIGMA-Sleep/EMC_SHAP_grouped_brain_package/
+/path/to/ENIGMA-Sleep/EMC_SHAP_grouped_brain_package/
 ├── new_plot_SHAP_grouped_brain_Sleep_Cov_Brain.py
 ├── README.md
 └── ship_files/
@@ -46,7 +46,7 @@ You do not need to edit the `.py` file; all paths are given in the command below
 Activate the environment that you used for `plot_SHAP_brain_no_DK.py`, then run the script in the same way, for example:
 
 ```
-cd /home/hnguyen/ENIGMA-Sleep
+cd /path/to/ENIGMA-Sleep
 python EMC_SHAP_grouped_brain_package/new_plot_SHAP_grouped_brain_Sleep_Cov_Brain.py Stroop \
     --site EMC \
     --shap_file models/AutoGluon/Stroop/Sleep_Cov_Brain/SHAP/explanation_train_set_test_EMC.pkl \

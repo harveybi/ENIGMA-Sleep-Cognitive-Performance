@@ -1,4 +1,7 @@
 #!/bin/bash
+: "${ENIGMA_SLEEP_ROOT:?Set ENIGMA_SLEEP_ROOT to the workspace with Data/, Results/ and generated artefacts (see README, Configuration)}"
+: "${ENIGMA_SLEEP_REPO:?Set ENIGMA_SLEEP_REPO to the root of this repository (see README, Configuration)}"
+: "${ENIGMA_SLEEP_JUELICH_MRI:?Set ENIGMA_SLEEP_JUELICH_MRI to the folder with the Juelich BIDS datasets and FreeSurfer outputs (see README, Configuration)}"
 
 # Output file for HTCondor submit
 submit_file="recon-all_Juelich_FreeSurfer.submit"
@@ -20,18 +23,16 @@ echo "" >> $submit_file
 
 # Write the execution settings to the submit file
 echo "# Execution" >> $submit_file
-echo "executable = /data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/recon-all_Juelich_FreeSurfer.sh" >> $submit_file
+echo "executable = ${ENIGMA_SLEEP_REPO}/hpc/condor/01_data_preparation/juelich_freesurfer/recon-all_Juelich_FreeSurfer.sh" >> $submit_file
 echo "" >> $submit_file
 
 # Define common variables
-log_dir="/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/condor_logs/Juelich_FreeSurfer"
-output_dir="/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/condor_outputs/Juelich_FreeSurfer"
-error_dir="/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/condor_errors/Juelich_FreeSurfer"
+log_dir="${ENIGMA_SLEEP_ROOT}/Data/condor_logs/Juelich_FreeSurfer"
+output_dir="${ENIGMA_SLEEP_ROOT}/Data/condor_outputs/Juelich_FreeSurfer"
+error_dir="${ENIGMA_SLEEP_ROOT}/Data/condor_errors/Juelich_FreeSurfer"
 
-# get subject list from /data/project/sleep_ENIGMA_insomnia/Data/Chongqing_BIDS. Subjects are in the format of sub-xxx, it's the name of the folder
-#subjects=($(ls /data/project/sleep_ENIGMA_insomnia/Data/Chongqing_BIDS))
-# another way, subject is just the name of the file. like the xxx of xxx.nii
-subjects=($(ls /data/project/sleep_ENIGMA_harmonization/data/Juelich_FreeSurfer/*.nii.gz | xargs -n 1 basename | cut -d '_' -f 1))
+# The subject list is taken from the T1-weighted file names (the part before the first underscore)
+subjects=($(ls ${ENIGMA_SLEEP_JUELICH_MRI}/Juelich_FreeSurfer/*.nii.gz | xargs -n 1 basename | cut -d '_' -f 1))
 
 # Loop through subjects
 for subject in ${subjects[@]}; do

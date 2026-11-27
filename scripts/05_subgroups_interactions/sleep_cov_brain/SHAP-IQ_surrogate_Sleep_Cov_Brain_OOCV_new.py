@@ -1,3 +1,4 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT
 import os
 import sys
 
@@ -59,7 +60,7 @@ feature_comb = 'Sleep_Cov_Brain'
 print(f"\nStarting SHIP surrogate on external sites for {target} prediction with feature combination {feature_comb}, stage {args.stage}.\n")
 
 # %%
-code_path = Path('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation')
+code_path = Path(PROJECT_ROOT + '/Code/Out-of-sample_validation')
 data_path = code_path.parents[1] / 'Data'
 model_path = code_path / f'models/AutoGluon_no_DK/{target}/{feature_comb}'
 surrogate_path = model_path / 'SHAP-IQ_surrogate_new'

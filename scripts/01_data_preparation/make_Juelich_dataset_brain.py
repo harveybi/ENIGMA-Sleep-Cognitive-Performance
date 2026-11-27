@@ -1,14 +1,15 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, VALIDATION_LIB, TEMPLATES_DIR
 import os
 import sys
 
-sys.path.append('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/lib')  # edit to your path
+sys.path.append(VALIDATION_LIB)
 import utils
 
 import pandas as pd
 
 # %%
-data_save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/'  # edit to your path
-templates_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/data_extract_scripts/'  # edit to your path
+data_save_path = PROJECT_ROOT + '/Data/'  # edit to your path
+templates_path = TEMPLATES_DIR  # edit to your path
 
 # %%
 # Load the data
@@ -16,12 +17,12 @@ df_Juelich_1 = pd.read_csv(data_save_path + 'Juelich_SomnoSafe_1_target_cleaned.
 df_Juelich_2 = pd.read_csv(data_save_path + 'Juelich_SomnoSafe_2_target_cleaned.csv', index_col=0)
 df_Juelich_SD = pd.read_csv(data_save_path + 'Juelich_SomnoSafe_SD_target_cleaned.csv', index_col=0)
 
-df_Juelich_Thickness_DK = pd.read_csv('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/raw_datasets/Juelich/Juelich_thickness_DK.csv')
-df_Juelich_Thickness_Schaefer = pd.read_csv('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/raw_datasets/Juelich/Juelich_thickness_Schaefer.csv')
-df_Juelich_Area_DK = pd.read_csv('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/raw_datasets/Juelich/Juelich_area_DK.csv')
-df_Juelich_Area_Schaefer = pd.read_csv('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/raw_datasets/Juelich/Juelich_area_Schaefer.csv')
+df_Juelich_Thickness_DK = pd.read_csv(PROJECT_ROOT + '/Data/raw_datasets/Juelich/Juelich_thickness_DK.csv')
+df_Juelich_Thickness_Schaefer = pd.read_csv(PROJECT_ROOT + '/Data/raw_datasets/Juelich/Juelich_thickness_Schaefer.csv')
+df_Juelich_Area_DK = pd.read_csv(PROJECT_ROOT + '/Data/raw_datasets/Juelich/Juelich_area_DK.csv')
+df_Juelich_Area_Schaefer = pd.read_csv(PROJECT_ROOT + '/Data/raw_datasets/Juelich/Juelich_area_Schaefer.csv')
 
-df_Juelich_subcor_raw = pd.read_csv('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/raw_datasets/Juelich/Juelich_subcortical_volume.csv')  # edit to your data file name
+df_Juelich_subcor_raw = pd.read_csv(PROJECT_ROOT + '/Data/raw_datasets/Juelich/Juelich_subcortical_volume.csv')  # edit to your data file name
 
 # %%
 # rename columns

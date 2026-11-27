@@ -1,3 +1,4 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT
 import os
 import sys
 import argparse
@@ -35,7 +36,7 @@ feature_comb = 'Sleep_Cov'
 print("\nStarting UMAP of the Sleep_Cov subgroups.\n")
 
 # %%
-code_path = Path('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation')
+code_path = Path(PROJECT_ROOT + '/Code/Out-of-sample_validation')
 model_paths = {t: code_path / f'models/AutoGluon/{t}/{feature_comb}' for t in targets}
 # Greifswald subgroups (numbered from 1) written by plot_SHAP-IQ_networks_publication_Sleep_Cov.py
 output_path = code_path / 'models/AutoGluon/SHAP-IQ_publication_Sleep_Cov'

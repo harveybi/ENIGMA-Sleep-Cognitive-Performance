@@ -1,3 +1,4 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT
 import os
 import sys
 import re
@@ -33,7 +34,7 @@ warnings.filterwarnings('ignore', category=pd.errors.SettingWithCopyWarning)
 # Config
 # -------------------------------
 # load the feature lists from feature_lists.pkl
-feature_lists_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/feature_lists.pkl'  # where the feature lists are saved
+feature_lists_path = PROJECT_ROOT + '/Code/Out-of-sample_validation/feature_lists.pkl'  # where the feature lists are saved
 with open(feature_lists_path, 'rb') as f:
     feature_lists = pickle.load(f)
 
@@ -47,7 +48,7 @@ Area_DK = feature_lists[6]
 Area_Schaefer = feature_lists[7]
 Subcortical = feature_lists[8]
 
-MODEL_DIR = Path("/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/models")
+MODEL_DIR = Path(PROJECT_ROOT + "/Code/Out-of-sample_validation/models")
 MODEL  = "AutoGluon"  # 'AutoGluon' or 'XGBoost'
 TARGET = ("Memory")  # 'Stroop' or 'Memory' (set as needed)
 FEATURE_COMB = "Sleep_Cov_Brain"  # 'Sleep_Cov' or 'Sleep_Cov_Brain'

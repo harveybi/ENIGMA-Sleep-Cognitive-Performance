@@ -1,6 +1,7 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, TRAINING_LIB
 import os
 import sys
-sys.path.append('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/lib')
+sys.path.append(TRAINING_LIB)
 import utils
 
 import re
@@ -395,8 +396,8 @@ def run_corrected_ttests(prepared_frames_ordered: list[pd.DataFrame]) -> tuple[p
 # ------------------------------------------------------------------
 # Config
 # ------------------------------------------------------------------
-BASE_DIR = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Results_making/model_results'
-NO_DK_DIR = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results/AutoGluon'  # nested CV scores of the no_DK AutoGluon models
+BASE_DIR = PROJECT_ROOT + '/Code/Results_making/model_results'
+NO_DK_DIR = PROJECT_ROOT + '/Results/AutoGluon'  # nested CV scores of the no_DK AutoGluon models
 # FEATURES = ['Sleep', 'Cov', 'Sleep_Cov', 'Sleep_Shuffle_Cov', 'Brain', 'Sleep_Cov_Brain', 'Sleep_Cov_Brain_Shuffle']
 FEATURES = ['Sleep', 'Sleep_APOE', 'Sleep_APOE_Shuffle',
             'Sleep_Cov', 'Sleep_Cov_APOE', 'Sleep_Cov_APOE_Shuffle',
@@ -408,7 +409,7 @@ MODELS   = ['AutoGluon']  # 'XGBoost', 'AutoGluon'
 PLOT_METRIC = 'test_spearmanr'      # or 'test_r_corr' or 'test_r2' or 'test_spearmanr'
 YLIM        = (-0.10, 0.60)     # e.g., (-0.15, 0.60) or None for auto
 SAVE_PLOTS  = True
-OUT_DIR     = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Results_making/new_figs_20261125/no_DK/SuppFig15'
+OUT_DIR     = PROJECT_ROOT + '/Code/Results_making/new_figs_20261125/no_DK/SuppFig15'
 
 SAVE_STATS = True
 STATS_DIR = os.path.join(OUT_DIR, "stats_tables")
@@ -444,7 +445,7 @@ N_TRAIN = None
 N_TEST  = None
 
 # Raw dataset config (used only if we need to rebuild CV sizes)
-RAW_DATA_DIR  = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/'
+RAW_DATA_DIR  = PROJECT_ROOT + '/Data/'
 RAW_DATA_CSV  = 'SHIP_Trend_dataset_renamed.csv'
 GROUP_LABEL   = 'Group_Age_SEX'     # column used for stratification if available
 USE_STRAT_CV  = True                # try stratified CV if GROUP_LABEL is present

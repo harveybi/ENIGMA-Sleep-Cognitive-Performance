@@ -1,3 +1,4 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT
 import os
 
 import starbars
@@ -29,11 +30,11 @@ cov_subcor_feature_list = ['Cov', 'Subcor', 'Cov_Subcor', 'Cov_Subcor_Shuffle']
 #                        'Sleep_Cov_Subcor_Shuffle', 'Cov_Subcor_Shuffle']
 
 # %%
-# for loop to check which model missed which feature's results. Results path is like /data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results/rf/Stroop/SHIP_Trend/Cov_Subcor_Shuffle/results.csv
+# for loop to check which model missed which feature's results. Results path is like <PROJECT_ROOT>/Results/rf/Stroop/SHIP_Trend/Cov_Subcor_Shuffle/results.csv
 print('\nStroop')
 for model in model_list:
     for feature in all_feature_list:
-        path = os.path.join('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results', model,
+        path = os.path.join(PROJECT_ROOT + '/Results', model,
                             'Stroop', 'SHIP_Trend', feature, 'results.csv')
         if not os.path.exists(path):
             print(model, feature, 'missing')
@@ -41,7 +42,7 @@ for model in model_list:
 print('\nMemory')
 for model in model_list:
     for feature in all_feature_list:
-        path = os.path.join('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results', model,
+        path = os.path.join(PROJECT_ROOT + '/Results', model,
                             'Memory', 'SHIP_Trend', feature, 'results.csv')
         if not os.path.exists(path):
             print(model, feature, 'missing')
@@ -60,7 +61,7 @@ def create_nan_df(columns):
 df_Stroop_results = None
 for model in model_list:
     for feature in all_feature_list:
-        path = os.path.join('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results', model,
+        path = os.path.join(PROJECT_ROOT + '/Results', model,
                             'Stroop', 'SHIP_Trend', feature, 'results.csv')
         if os.path.exists(path):
             df = pd.read_csv(path, index_col=0)
@@ -84,7 +85,7 @@ df_Stroop_results.reset_index(inplace=True, drop=True)
 df_Memory_results = None
 for model in model_list:
     for feature in all_feature_list:
-        path = os.path.join('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results', model,
+        path = os.path.join(PROJECT_ROOT + '/Results', model,
                             'Memory', 'SHIP_Trend', feature, 'results.csv')
         if os.path.exists(path):
             df = pd.read_csv(path, index_col=0)
@@ -186,7 +187,7 @@ Heatmap for sleep_cov_feature_list
 df_Stroop_results = None
 for model in model_list:
     for feature in sleep_cov_feature_list:
-        path = os.path.join('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results', model,
+        path = os.path.join(PROJECT_ROOT + '/Results', model,
                             'Stroop', 'SHIP_Trend', feature, 'results.csv')
         if os.path.exists(path):
             df = pd.read_csv(path, index_col=0)
@@ -210,7 +211,7 @@ df_Stroop_results.reset_index(inplace=True, drop=True)
 df_Memory_results = None
 for model in model_list:
     for feature in sleep_cov_feature_list:
-        path = os.path.join('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results', model,
+        path = os.path.join(PROJECT_ROOT + '/Results', model,
                             'Memory', 'SHIP_Trend', feature, 'results.csv')
         if os.path.exists(path):
             df = pd.read_csv(path, index_col=0)
@@ -310,7 +311,7 @@ Heatmap for sleep_cov_subcor_feature_list
 df_Stroop_results = None
 for model in model_list:
     for feature in sleep_cov_subcor_feature_list:
-        path = os.path.join('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results', model,
+        path = os.path.join(PROJECT_ROOT + '/Results', model,
                             'Stroop', 'SHIP_Trend', feature, 'results.csv')
         if os.path.exists(path):
             df = pd.read_csv(path, index_col=0)
@@ -334,7 +335,7 @@ df_Stroop_results.reset_index(inplace=True, drop=True)
 df_Memory_results = None
 for model in model_list:
     for feature in sleep_cov_subcor_feature_list:
-        path = os.path.join('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results', model,
+        path = os.path.join(PROJECT_ROOT + '/Results', model,
                             'Memory', 'SHIP_Trend', feature, 'results.csv')
         if os.path.exists(path):
             df = pd.read_csv(path, index_col=0)

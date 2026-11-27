@@ -1,5 +1,6 @@
 #!/bin/bash
-source /home/h.bi/anaconda3/etc/profile.d/conda.sh  # Change the path to your conda.sh file
+: "${ENIGMA_SLEEP_ROOT:?Set ENIGMA_SLEEP_ROOT to the workspace with Data/, Results/ and generated artefacts (see README, Configuration)}"
+source "${CONDA_SH:-$HOME/miniforge3/etc/profile.d/conda.sh}"  # Change the path to your conda.sh file
 
 conda deactivate
 conda activate XGBoost
@@ -12,7 +13,7 @@ fi
 
 # Define the script path
 validation_folder="$1"
-script_path="/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/${validation_folder}/run_XGBoost_${validation_folder}_validate.py"
+script_path="${ENIGMA_SLEEP_ROOT}/Code/Out-of-sample_validation/${validation_folder}/run_XGBoost_${validation_folder}_validate.py"
 
 # Check if the Python script exists
 if [ ! -f "$script_path" ]; then
@@ -21,4 +22,4 @@ if [ ! -f "$script_path" ]; then
 fi
 
 # Run the Python script
-python3 "$script_path" >> "/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/combined_logs/condor_XGBoost/XGBoost_${validation_folder}_validate.txt" 2>&1
+python3 "$script_path" >> "${ENIGMA_SLEEP_ROOT}/Code/Out-of-sample_validation/combined_logs/condor_XGBoost/XGBoost_${validation_folder}_validate.txt" 2>&1

@@ -1,3 +1,4 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT
 import os
 import shutil
 
@@ -14,8 +15,8 @@ feature_list = [
 ]
 
 # Roots
-original_folder = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results'
-target_folder   = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Results_making/results_file'
+original_folder = PROJECT_ROOT + '/Results'
+target_folder   = PROJECT_ROOT + '/Code/Results_making/results_file'
 
 # Constraints
 skip_models_for_rgo = {'Dummy', 'Linear', 'Ridge', 'SVM-linear', 'SVM-rbf', 'rf'}

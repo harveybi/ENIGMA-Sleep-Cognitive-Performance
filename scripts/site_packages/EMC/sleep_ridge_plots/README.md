@@ -24,7 +24,7 @@ The script:
 These are all files from your earlier runs. The paths below are the defaults the script expects.
 
 ```
-/home/hnguyen/ENIGMA-Sleep/
+/path/to/ENIGMA-Sleep/
 ├── lib/                                   (utils.py, as for the SHAP scripts)
 └── EMC_dataset_renamed_2910.csv           (the EMC data file of the SHAP runs)
 ```
@@ -43,11 +43,11 @@ your system, the script still saves the ridge plots as html files, and we can co
 
 ## Step 1: Copy the package
 
-Copy the whole folder `EMC_sleep_ridge_plot_package` to `/home/hnguyen/ENIGMA-Sleep/`. Keep the subfolder
+Copy the whole folder `EMC_sleep_ridge_plot_package` to `/path/to/ENIGMA-Sleep/`. Keep the subfolder
 `ship_files/` next to the script:
 
 ```
-/home/hnguyen/ENIGMA-Sleep/EMC_sleep_ridge_plot_package/
+/path/to/ENIGMA-Sleep/EMC_sleep_ridge_plot_package/
 ├── sleep_KDE_EMC.py
 ├── submit_sleep_KDE_EMC.sge
 ├── README.md
@@ -62,7 +62,7 @@ If any of your paths differ, edit them in the `.sge` file; you do not need to ed
 ## Step 2: Submit the job
 
 ```
-cd /home/hnguyen/ENIGMA-Sleep/EMC_sleep_ridge_plot_package
+cd /path/to/ENIGMA-Sleep/EMC_sleep_ridge_plot_package
 qsub submit_sleep_KDE_EMC.sge
 ```
 
@@ -70,7 +70,7 @@ The job needs one slot and little memory. You can also run the script directly i
 
 ```
 conda activate cpu_autogluon_Sleep_Cov_Brain
-python /home/hnguyen/ENIGMA-Sleep/EMC_sleep_ridge_plot_package/sleep_KDE_EMC.py --project_root /home/hnguyen/ENIGMA-Sleep
+python /path/to/ENIGMA-Sleep/EMC_sleep_ridge_plot_package/sleep_KDE_EMC.py --project_root /path/to/ENIGMA-Sleep
 ```
 
 ## Step 3: Check the log

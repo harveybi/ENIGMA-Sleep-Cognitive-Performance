@@ -5,15 +5,15 @@ import shutil
 
 # %%
 
-con_sub_path = '/data/project/sleep_ENIGMA_insomnia/KUMS_Iran_20.07.2021/KUMS/recon-all_control'
-pat_sub_path = '/data/project/sleep_ENIGMA_insomnia/KUMS_Iran_20.07.2021/KUMS/recon-all_patient'
+con_sub_path = '/path/to/freesurfer/subjects_controls'
+pat_sub_path = '/path/to/freesurfer/subjects_patients'
 
 # %%
 print('\nProjecting started')
 os.environ['SUBJECTS_DIR'] = con_sub_path
 
 subject_name = 'sub-01'
-gcs_file_dir = '/data/project/sleep_ENIGMA_insomnia/Codes/Yeo_FreeSurfer5.3/gcs'
+gcs_file_dir = '/path/to/Schaefer2018_gcs'
 
 command1 = 'mris_ca_label -l $SUBJECTS_DIR/' + subject_name + '/label/lh.cortex.label ' \
            + subject_name + ' lh $SUBJECTS_DIR/' + subject_name + '/surf/lh.sphere.reg ' \

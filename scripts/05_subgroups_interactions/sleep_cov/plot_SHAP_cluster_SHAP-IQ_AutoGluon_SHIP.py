@@ -1,7 +1,8 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, TRAINING_LIB
 import os
 import sys
 
-sys.path.append('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/lib/')
+sys.path.append(TRAINING_LIB)
 import utils
 import AutoGluon_pipeline
 from AutoGluon_pipeline import AdMLPipeline
@@ -75,8 +76,8 @@ target = args.target
 print(f"\nStarting SHAP-IQ for AutoGluon pipeline for {target} prediction with feature combination {feature_comb}.\n")
 
 # %%
-data_save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/'
-results_path = f'/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Results/AutoGluon/{target}/SHIP_Trend/'
+data_save_path = PROJECT_ROOT + '/Data/'
+results_path = PROJECT_ROOT + f'/Results/AutoGluon/{target}/SHIP_Trend/'
 
 df_SHIP = pd.read_csv(data_save_path + 'SHIP_Trend_dataset_renamed.csv')
 df_SHIP = df_SHIP.dropna(subset=['Stroop_Test', 'Memory_Test'])
@@ -136,10 +137,10 @@ silhouette_plot_path = SHAP_clustering_path + 'silhouette/'
 if not os.path.exists(silhouette_plot_path):
     os.makedirs(silhouette_plot_path)
 
-joblib_htcondor_path = "/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/AutoGluon/joblib_htcondor/SHAP_clustering/" + f"{target}/" + f"{feature_comb}"
+joblib_htcondor_path = PROJECT_ROOT + "/Code/AutoGluon/joblib_htcondor/SHAP_clustering/" + f"{target}/" + f"{feature_comb}"
 if not os.path.exists(joblib_htcondor_path):
     os.makedirs(joblib_htcondor_path)
-joblib_log_path =  "/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/AutoGluon/logs/SHAP_clustering/" + f"{target}/" + f"{feature_comb}"
+joblib_log_path =  PROJECT_ROOT + "/Code/AutoGluon/logs/SHAP_clustering/" + f"{target}/" + f"{feature_comb}"
 
 # load saved shap value by pickle
 print(f"\nLoading SHAP-IQ values for {feature_comb}, {target}.\n")

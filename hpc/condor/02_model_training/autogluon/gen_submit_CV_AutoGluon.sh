@@ -1,4 +1,6 @@
 #!/bin/bash
+: "${ENIGMA_SLEEP_ROOT:?Set ENIGMA_SLEEP_ROOT to the workspace with Data/, Results/ and generated artefacts (see README, Configuration)}"
+: "${ENIGMA_SLEEP_REPO:?Set ENIGMA_SLEEP_REPO to the root of this repository (see README, Configuration)}"
 
 # Output file for HTCondor submit
 submit_file="submit_CV_AutoGluon_SHIP_Stroop_NAI.submit"
@@ -20,13 +22,13 @@ echo "" >> $submit_file
 
 # Write the execution settings to the submit file
 echo "# Execution" >> $submit_file
-echo "executable = /data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/AutoGluon/run_CV_AutoGluon_SHIP_Stroop_NAI.sh" >> $submit_file
+echo "executable = ${ENIGMA_SLEEP_REPO}/hpc/condor/02_model_training/autogluon/run_CV_AutoGluon_SHIP_Stroop_NAI.sh" >> $submit_file
 echo "" >> $submit_file
 
 # Define common variables
-log_dir="/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/AutoGluon/condor_logs/SHIP/CV"
-output_dir="/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/AutoGluon/condor_outputs/SHIP/CV"
-error_dir="/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/AutoGluon/condor_errors/SHIP/CV"
+log_dir="${ENIGMA_SLEEP_ROOT}/Code/AutoGluon/condor_logs/SHIP/CV"
+output_dir="${ENIGMA_SLEEP_ROOT}/Code/AutoGluon/condor_outputs/SHIP/CV"
+error_dir="${ENIGMA_SLEEP_ROOT}/Code/AutoGluon/condor_errors/SHIP/CV"
 
 # Define the list of feature combinations, zscore cases, and targets
 feature_combs=("Sleep" "Cov" "Brain" "CT" "SA" "Subcor" "Sleep_Cov" "Sleep_Cov_Brain" "Sleep_Cov_CT" "Sleep_Cov_SA" "Sleep_Cov_Subcor" "Sleep_Brain" "Sleep_CT" "Sleep_SA" "Sleep_Subcor" "Cov_Brain" "Cov_CT" "Cov_SA" "Cov_Subcor" "Sleep_Shuffle_Cov" "Sleep_Cov_Subcor_Shuffle" "Sleep_Shuffle_Cov_Subcor" "Sleep_Shuffle_Subcor" "Cov_Brain_Shuffle" "Cov_Subcor_Shuffle")

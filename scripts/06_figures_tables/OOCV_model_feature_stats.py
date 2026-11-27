@@ -1,6 +1,7 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, TRAINING_LIB
 import os
 import sys
-sys.path.append('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/lib')
+sys.path.append(TRAINING_LIB)
 import utils
 
 from pathlib import Path
@@ -20,7 +21,7 @@ from statsmodels.stats.multitest import multipletests
 
 # %%
 # ------------------------------- configuration -------------------------------
-base_dir = Path("/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/Results")
+base_dir = Path(PROJECT_ROOT + "/Code/Out-of-sample_validation/Results")
 
 site_list = ['EMC', 'Juelich', 'KI', 'Liege', 'Pitts', 'VETSA']
 

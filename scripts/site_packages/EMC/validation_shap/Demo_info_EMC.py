@@ -1,6 +1,7 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT, TRAINING_LIB
 import os
 import sys
-sys.path.append('/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/lib/')  # path to the utils.py file
+sys.path.append(TRAINING_LIB)
 import utils
 
 import numpy as np
@@ -9,8 +10,8 @@ pd.set_option("display.max_columns", None)
 pd.set_option("display.width", None)
 
 # %%
-data_save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/'  # where the data is saved
-results_path = f'/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Code/Out-of-sample_validation/Results/AutoGluon/EMC/{target}/{feature_comb}/'  # where the results will be saved
+data_save_path = PROJECT_ROOT + '/Data/'  # where the data is saved
+results_path = PROJECT_ROOT + f'/Code/Out-of-sample_validation/Results/AutoGluon/EMC/{target}/{feature_comb}/'  # where the results will be saved
 
 
 def describe_and_count(df):

@@ -1,3 +1,4 @@
+from enigma_sleep_cognition.paths import PROJECT_ROOT
 import pandas as pd
 import numpy as np
 import seaborn as sns
@@ -10,7 +11,7 @@ from sklearn.preprocessing import StandardScaler
 # ==========================================
 # 1. 数据加载 (使用你的代码片段)
 # ==========================================
-data_save_path = '/data/project/sleep_ENIGMA_Cognition/Codes/ENIGMA_Sleep_Cognitive/Data/'
+data_save_path = PROJECT_ROOT + '/Data/'
 # 如果你是在本地运行，记得修改这里的路径
 try:
     df_SHIP = pd.read_csv(data_save_path + 'SHIP_Trend_dataset_renamed_all_cleaned.csv')

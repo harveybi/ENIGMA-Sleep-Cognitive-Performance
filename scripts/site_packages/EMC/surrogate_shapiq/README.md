@@ -31,7 +31,7 @@ In one run it does the same analyses as for the other validation cohorts:
 These are all files from your earlier runs. The paths below are the defaults the script expects.
 
 ```
-/home/hnguyen/ENIGMA-Sleep/
+/path/to/ENIGMA-Sleep/
 ├── lib/                                   (utils.py, as for the SHAP scripts)
 ├── feature_lists.pkl
 ├── EMC_dataset_renamed_2910.csv
@@ -48,11 +48,11 @@ Environment: `cpu_autogluon_Sleep_Cov_Brain`, the one you used for the Sleep_Cov
 
 ## Step 1: Copy the package
 
-Copy the whole folder `EMC_SHAP-IQ_surrogate_package` to `/home/hnguyen/ENIGMA-Sleep/`. Keep the subfolder
+Copy the whole folder `EMC_SHAP-IQ_surrogate_package` to `/path/to/ENIGMA-Sleep/`. Keep the subfolder
 `ship_files/Stroop/` next to the script:
 
 ```
-/home/hnguyen/ENIGMA-Sleep/EMC_SHAP-IQ_surrogate_package/
+/path/to/ENIGMA-Sleep/EMC_SHAP-IQ_surrogate_package/
 ├── SHAP-IQ_surrogate_Sleep_Cov_Brain_EMC.py
 ├── submit_SHAP-IQ_surrogate_Sleep_Cov_Brain_EMC.sge
 ├── README.md
@@ -70,7 +70,7 @@ If any of your paths differ, edit them in the `.sge` file; you do not need to ed
 ## Step 2: Submit the job
 
 ```
-cd /home/hnguyen/ENIGMA-Sleep/EMC_SHAP-IQ_surrogate_package
+cd /path/to/ENIGMA-Sleep/EMC_SHAP-IQ_surrogate_package
 qsub submit_SHAP-IQ_surrogate_Sleep_Cov_Brain_EMC.sge
 ```
 
