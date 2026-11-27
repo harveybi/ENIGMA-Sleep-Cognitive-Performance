@@ -305,41 +305,6 @@ with open(shapiq_path + 'ivs_SHIP_SHIP.pkl', 'wb') as f:
 # # first subject
 # interaction_values = ivs[2]
 
-# %%
-# # network plot
-# _ = shapiq.network_plot(
-#     first_order_values=interaction_values.get_n_order_values(1),
-#     second_order_values=interaction_values.get_n_order_values(2),
-#     feature_names=X,
-# )
-# plt.show()
-# plt.savefig(shapiq_path + "network_plot.png", dpi=300)
-#
-# # %%
-# # force plot
-# _ = shapiq.stacked_bar_plot(
-#     interaction_values=interaction_values,
-#     feature_names=X,
-# )
-# plt.savefig(shapiq_path + "stacked_bar_plot.png", dpi=300)
-#
-# # %%
-# # force plot
-# interaction_values.plot_force(feature_names=X)
-# plt.savefig(shapiq_path + "force_plot.png", dpi=300)
-#
-# # %%
-# # waterfall plot
-# # interaction_values.plot_waterfall(feature_names=X)
-# # plt.savefig(shapiq_path + "waterfall_plot.png", dpi=300)
-#
-# # %%
-# # upset plot
-# _ = shapiq.upset_plot(
-#     interaction_values=interaction_values,
-#     feature_names=X,
-# )
-# plt.savefig(shapiq_path + "upset_plot.png", dpi=300)
 
 # %%
 # save the explainer

@@ -262,11 +262,11 @@ class AdMLPipeline:
             self.X.remove('Age_at_Scan')
 
         # ============================================================
-        # 【新增】 Step A: Log 变换 (必须在 rgo_age 之前)
+        # Step A: log transform (must come before rgo_age)
         # ============================================================
         if self.log_target:
             print(f"Applying Log transformation (np.log1p) to target: {self.y}")
-            # 使用 log1p 防止 0 值报错
+            # log1p avoids errors for zero values
             self.df_train[self.y] = np.log1p(self.df_train[self.y])
 
         if self.rgo_age:
@@ -362,37 +362,37 @@ class AdMLPipeline:
     def test_perform_plot(self, df_test, fig_title=None):
         X_test = df_test[self.X].values
 
-        # 获取原始真实值 (Raw Truth)，用于最终计算 R2/MAE
+        # raw observed values, used for the final R2/MAE
         y_true_raw = df_test[self.y].values.copy()
 
-        # 1. 模型预测 (此时得到的可能是 Log后的值，或者是 Log后的残差)
+        # 1. model prediction (possibly on the log scale, or residuals on the log scale)
         df_test[self.X] = X_test
         y_pred = self.model.predict(df_test[self.X + [self.y]])  # Pandas Series
-        y_pred = y_pred.values  # 转 numpy
+        y_pred = y_pred.values  # to numpy
 
         # ============================================================
-        # 【修改】 还原预测值到原始空间 (Inverse Transform Pipeline)
+        # map the predictions back to the original scale (inverse transform pipeline)
         # ============================================================
 
-        # 2. 如果做了 rgo_age，先把年龄效应加回来
+        # 2. if rgo_age was applied, add the age effect back first
         if self.rgo_age:
             age_test = df_test['Age_at_Scan'].values.reshape(-1, 1)
             age_test_poly = self.whole_age_poly.transform(age_test)
             age_effect = self.whole_age_lr.predict(age_test_poly)
 
-            # 还原: 残差 + 年龄效应
+            # inverse: residual + age effect
             y_pred = y_pred + age_effect
 
-        # 3. 如果做了 Log，做 Exp 还原
+        # 3. if the log transform was applied, invert it with exp
         if self.log_target:
-            # 还原: exp(y) - 1
+            # inverse: exp(y) - 1
             y_pred = np.expm1(y_pred)
 
-        # 此时 y_pred 已经是原始单位（秒/分数）了，y_true_raw 也是原始单位
-        # 我们手动计算指标，而不再使用 model.evaluate (因为 model.evaluate 可能会基于 Log 空间计算)
+        # y_pred is now in the original unit (seconds or score), as is y_true_raw
+        # metrics are computed manually instead of with model.evaluate, which may work on the log scale
 
         # ============================================================
-        # 计算指标 (使用 sklearn 手动计算)
+        # metrics (computed with scikit-learn)
         # ============================================================
         r2 = r2_score(y_true_raw, y_pred)
         rmse = root_mean_squared_error(y_true_raw, y_pred)
@@ -400,14 +400,14 @@ class AdMLPipeline:
         corr = np.corrcoef(y_true_raw, y_pred)[0, 1]
         corr_spearman, _ = spearmanr(y_true_raw, y_pred)
 
-        # score_val 这里比较尴尬，因为 evaluate 算的是 Log 空间的
-        # 我们直接用 R2 作为 score_val 返回
+        # model.evaluate would return score_val on the log scale,
+        # so R2 is returned as score_val
         score_val = r2
 
         # Create a DataFrame for Seaborn
         data = pd.DataFrame({
-            'True Values': y_true_raw,  # 使用原始真实值
-            'Predicted Values': y_pred  # 使用还原后的预测值
+            'True Values': y_true_raw,  # raw observed values
+            'Predicted Values': y_pred  # back-transformed predictions
         })
 
         # Set plot style

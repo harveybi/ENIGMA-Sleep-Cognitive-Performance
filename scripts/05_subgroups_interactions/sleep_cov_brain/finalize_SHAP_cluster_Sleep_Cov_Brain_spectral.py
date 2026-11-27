@@ -183,42 +183,42 @@ def summarize_selection(data, output_path, target, k):
     selection = json.loads((final_path / 'selection.json').read_text())
     rules = pd.read_csv(output_path / 'rules/primary_rules.csv')
     drivers = pd.read_csv(final_path / 'drivers_by_feature.csv').sort_values('fraction', ascending=False, kind='stable')
-    report = [f'# SHIP {target}：844 特征 Spectral k={k} 簇级结果', '',
-              f'按用户查看 UMAP 图后的选择，复用原探索保存的 Spectral 标签；各簇人数为 {np.bincount(labels).tolist()}。'
-              'Spectral 聚类实际使用 844 维带符号普通 SHAP，UMAP 仅用于显示。',
-              f'Silhouette 为 {selection["selected_metrics"]["silhouette"]:.3f}。'
-              '该结果用于描述模型贡献模式，不能由二维投影推断真实生物学亚型。', '',
-              '## 簇均值', '',
-              '| 簇 | 人数 | 平均实际年龄 | Age SHAP | thickness 合计 | area 合计 | ASEG 合计 |',
+    report = [f'# SHIP {target}: cluster-level results of the 844-feature spectral clustering, k={k}', '',
+              f'The spectral labels saved by the exploratory run are reused, as selected after inspection of the UMAP projection; cluster sizes are {np.bincount(labels).tolist()}. '
+              'Spectral clustering was fitted on the 844 signed SHAP values; UMAP is used for display only.',
+              f'Silhouette: {selection["selected_metrics"]["silhouette"]:.3f}. '
+              'The result describes patterns of model contributions; biological subtypes cannot be inferred from the two-dimensional projection.', '',
+              '## Cluster means', '',
+              '| Cluster | n | Mean age (years) | Age SHAP | Thickness total | Area total | ASEG total |',
               '|---|---:|---:|---:|---:|---:|---:|']
     for c, row in profile.iterrows():
         report.append(f'| C{c} | {int(row.n_participants)} | {row.mean_age_years:.2f} | '
                       f'{row.mean_age_shap:+.3f} | {row.mean_CT_total_shap:+.3f} | '
                       f'{row.mean_SA_total_shap:+.3f} | {row.mean_ASEG_total_shap:+.3f} |')
-    report += ['', '这些值是簇均值，正负号只表示对预测分数的贡献方向；'
-               '脑板块为多个特征的带符号总和，不等于该板块在聚类距离中的份额。',
-               f'原 844 维簇间均值平方差占比最高的特征是 {drivers.iloc[0].feature} '
-               f'（{drivers.iloc[0].fraction:.1%}）。这是几何描述，不是因果解释。', '',
-               '## 主规则', '',
-               '| 簇 | 规则状态 | 全样本 precision | 全样本 recall |',
+    report += ['', 'These values are cluster means; the sign only indicates the direction of the contribution to the predicted score. '
+               'A brain block is the signed sum over several features and does not equal the share of that block in the clustering distance.',
+               f'The feature with the largest share of the between-cluster squared mean difference in the 844 dimensions is {drivers.iloc[0].feature} '
+               f'({drivers.iloc[0].fraction:.1%}). This is a geometric description, not a causal explanation.', '',
+               '## Primary rules', '',
+               '| Cluster | Rule status | Precision (full sample) | Recall (full sample) |',
                '|---|---|---:|---:|']
     for row in rules.itertuples():
         if row.status == 'no_rule':
-            report.append(f'| C{row.cluster} | 无合格规则 | — | — |')
+            report.append(f'| C{row.cluster} | no qualifying rule | — | — |')
         else:
-            report.append(f'| C{row.cluster} | 见 `rules/primary_rules.csv` | {row.precision:.1%} | {row.recall:.1%} |')
-    report += ['', '规则阈值均为原始特征 SHAP 贡献值，只用于描述固定标签，不重新分配成员。', '',
-               '## 文件', '',
-               '- `finalize/cluster_members.csv`：Sub_ID 与标签；`selected_PCA_UMAP.png`：二维展示。',
-               '- `finalize/interpretation_block_profiles.png`、`spectral_cluster_profiles.png`：贡献轮廓。',
-               '- `finalize/feature_shap_distributions.csv`、`pairwise_centroid_contrasts.csv`：844 维簇级数值。',
-               '- `finalize/previous_two_cluster_crosstab.csv`、`previous_gmm_crosstab.csv`：与已有方案对照。',
-               '- `SHAP-IQ_subgroup_figure_index.md`：每簇 41 组 SHAP-IQ 图片与数值表。',
-               '- `rules/primary_rules.csv`、`all_rules.csv`：规则与其描述性指标。',
-               '- `shapiq_delivery_audit.json`：图片、身份、交互统计和网络筛边审计。', '',
-               'SHAP-IQ 由完整 844 特征模型的已保存参与者级结果按 41 组事后汇总；'
-               '没有重训模型或重算普通 SHAP、SHAP-IQ。', '']
-    (output_path / 'spectral_summary_zh.md').write_text('\n'.join(report))
+            report.append(f'| C{row.cluster} | see `rules/primary_rules.csv` | {row.precision:.1%} | {row.recall:.1%} |')
+    report += ['', 'Rule thresholds are SHAP contribution values of the original features; they only describe the fixed labels and do not reassign members.', '',
+               '## Files', '',
+               '- `finalize/cluster_members.csv`: Sub_ID and label; `selected_PCA_UMAP.png`: two-dimensional display.',
+               '- `finalize/interpretation_block_profiles.png`, `spectral_cluster_profiles.png`: contribution profiles.',
+               '- `finalize/feature_shap_distributions.csv`, `pairwise_centroid_contrasts.csv`: cluster-level values in the 844 dimensions.',
+               '- `finalize/previous_two_cluster_crosstab.csv`, `previous_gmm_crosstab.csv`: comparison with the earlier solutions.',
+               '- `SHAP-IQ_subgroup_figure_index.md`: SHAP-IQ figures and value tables of the 41 groups per cluster.',
+               '- `rules/primary_rules.csv`, `all_rules.csv`: rules and their descriptive metrics.',
+               '- `shapiq_delivery_audit.json`: audit of figures, identities, interaction statistics and network edge filtering.', '',
+               'SHAP-IQ values were summarised post hoc into 41 groups from the saved participant-level results of the full 844-feature model; '
+               'no model was retrained and neither SHAP nor SHAP-IQ values were recomputed.', '']
+    (output_path / 'spectral_summary.md').write_text('\n'.join(report))
     cluster.write_json(output_path / 'spectral_delivery_status.json', {
         'status': 'PASS', 'target': target, 'algorithm': 'spectral', 'k': k,
         'cluster_sizes': np.bincount(labels), 'labels_equal_saved_candidate': True,

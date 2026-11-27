@@ -506,43 +506,6 @@ scores.to_csv(case_results_path + 'scores.csv', index=False)
 
 print(f"\nCV resulting finished")
 
-# %%
-# from sklearn.metrics import r2_score, mean_squared_error, mean_absolute_error
-# from scipy.stats import spearmanr
-#
-# if 'Age_at_Scan' in X_dict[feature_comb] and 'rgo_age' in y:
-#     if 'Stroop_Test' in y:
-#         y_target = 'Stroop_Test'
-#     elif 'Memory_Test' in y:
-#         y_target = 'Memory_Test'
-#
-#     # load transformer whole_age_poly.pkl and whole_age_lr.pkl
-#     # with open(case_results_path + 'whole_age_poly.pkl', 'rb') as file:
-#     #     whole_age_poly = pickle.load(file)
-#     # with open(case_results_path + 'whole_age_lr.pkl', 'rb') as file:
-#     #     whole_age_lr = pickle.load(file)
-#     whole_age_poly = joblib.load(case_results_path + 'whole_age_poly.pkl')
-#     whole_age_lr = joblib.load(case_results_path + 'whole_age_lr.pkl')
-#
-#     y_true = df_train[y_target]
-#     age_train = df_train['Age_at_Scan'].values.reshape(-1, 1)
-#     age_train_poly = whole_age_poly.transform(age_train)
-#     y_true = y_true - whole_age_lr.predict(age_train_poly)
-#     print(f"Age adjusted {y_target} is used for evaluation.")
-# else:
-#     print(f"{y} is used for evaluation.")
-#     print(X_dict[feature_comb])
-#     y_true = df_train[y]
-#
-# # %%
-# model = TabularPredictor.load(predictor_save_path)
-#
-# y_oof_predict = model.predict_oof()
-# r2_oof = r2_score(y_true, y_oof_predict)
-# mse_oof = mean_squared_error(y_true, y_oof_predict)
-# mae_oof = mean_absolute_error(y_true, y_oof_predict)
-# r_corr_oof = np.corrcoef(y_true, y_oof_predict)[0, 1]
-# r_spearman_oof, _ = spearmanr(y_true, y_oof_predict)
 
 # %%
 # load results csv

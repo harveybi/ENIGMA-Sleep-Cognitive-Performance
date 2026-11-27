@@ -452,69 +452,6 @@ for name, model in algo_dict.items():
         labels_dict[name] = model.predict(X_embed)
     else:
         labels_dict[name] = model.labels_        # they were fit already
-#
-# # ── helper to make *all three* figures for one algorithm ───────────────
-# def visualise_algo(algo_name, lbls):
-#     print(f"\nCreating visualisations for «{algo_name}»")
-#
-#     param_grid = [
-#         # ――― a balanced starter set ―――
-#         {"metric": "euclidean", "n_neighbors": 15, "min_dist": 0.1},
-#         {"metric": "euclidean", "n_neighbors": 30, "min_dist": 0.1},
-#         {"metric": "manhattan", "n_neighbors": 30, "min_dist": 0.1},
-#         {"metric": "chebyshev", "n_neighbors": 30, "min_dist": 0.1},
-#         # add / remove rows as you like
-#     ]
-#
-#     for p in param_grid:
-#         metric = p["metric"]
-#         nn = p["n_neighbors"]
-#         md = p["min_dist"]
-#
-#         reducer = umap.UMAP(
-#             n_components=2,
-#             n_neighbors=nn,
-#             min_dist=md,
-#             metric=metric,
-#             random_state=42
-#         )
-#         emb = reducer.fit_transform(X_embed)
-#
-#         df_umap = pd.DataFrame({
-#             "UMAP‑1": emb[:, 0],
-#             "UMAP‑2": emb[:, 1],
-#             "Cluster": lbls.astype(str)
-#         })
-#
-#         plt.figure(figsize=(7, 5))
-#         sns.scatterplot(
-#             data=df_umap,
-#             x="UMAP‑1", y="UMAP‑2",
-#             hue="Cluster",
-#             palette="viridis",
-#             s=50, alpha=0.9, linewidth=0
-#         )
-#
-#         title = (f"UMAP ({algo_name}, k={best_k})  |  "
-#                  f"metric={metric}, n_neighbors={nn}, min_dist={md}")
-#         plt.title(title)
-#         plt.axis("off")
-#         plt.legend(title="Cluster", frameon=False,
-#                    bbox_to_anchor=(1.05, 1), loc="upper left")
-#         plt.tight_layout()
-#
-#         umap_save_path = SHAP_clustering_path + "umap/"
-#         if not os.path.exists(umap_save_path):
-#             os.makedirs(umap_save_path)
-#         fname = umap_save_path + f"{algo_name}_k{best_k}_{metric}_nn{nn}_md{md}.png"
-#         plt.savefig(fname, dpi=300, bbox_inches="tight")
-#         plt.show()
-#         plt.close()
-#         print(f"saved {fname}")
-#
-# # ── run the helper for every algorithm ─────────────────────────────────
-# for algo_name, lbls in labels_dict.items():
-#     visualise_algo(algo_name, lbls)
 
 # %%
 def per_algo_diagnostics(algo_name, labels, k_used):

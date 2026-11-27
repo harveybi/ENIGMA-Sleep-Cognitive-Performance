@@ -275,48 +275,6 @@ class AdMLPipeline:
             # save the preprocessor
             joblib.dump(self.whole_age_poly, self.save_path + 'whole_age_poly.pkl')
             joblib.dump(self.whole_age_lr, self.save_path + 'whole_age_lr.pkl')
-        # ------------------- HTCondor parallelization -------------------
-        # cluster = HTCondorCluster(
-        #     cores=1,
-        #     memory="8GB",
-        #     disk="4GB",
-        #     submit_command_extra=(["-name", HTCONDOR_POOL] if HTCONDOR_POOL else []),
-        # )
-        #
-        # cluster.scale(jobs=self.num_cores)
-        # client = Client(cluster)
-        # client.wait_for_workers(n_workers=self.num_cores, timeout=2 ** 30)
-        # start_dask = time.time()
-        #
-        # with joblib.parallel_backend(backend="dask"):  # , wait_for_workers_timeout=2 ** 30
-        #     self.model = TabularPredictor(
-        #         label=self.y,
-        #         problem_type='regression',
-        #         eval_metric='r2',
-        #         path=predictor_save_path
-        #     ).fit(
-        #         train_data=self.df_train[self.X + [self.y]],
-        #         presets='best_quality',
-        #         auto_stack=True,
-        #         # Automatically sets `num_bag_folds` and `num_stack_levels` arguments based on dataset properties.
-        #         # num_bag_folds=5,
-        #         # num_bag_sets=10,
-        #         ds_args={
-        #             'memory_safe_fits': False,
-        #         },
-        #         # refit_full='best',
-        #         # set_best_to_refit_full=True,  # Set the refit model as the default for predictions
-        #         # keep_only_best=True,  # Keep only the best model (and its ancestors)
-        #         num_cpus=self.num_cores,
-        #         # save_space=True,
-        #         time_limit=3600,  # only for testing
-        #         verbosity=3,
-        #     )
-        #
-        # end_dask = time.time()
-        # print(f"\nTime taken for Dask: {end_dask - start_dask:.2f} seconds\n")
-        # cluster.close()
-        # client.close()
 
         # ------------------- No HTCondor parallelization version -------------------
         self.model = TabularPredictor(

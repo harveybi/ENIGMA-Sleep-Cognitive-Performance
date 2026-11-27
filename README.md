@@ -3,7 +3,7 @@
 Analysis code for the manuscript
 
 > Prediction of cognitive performance by demographics, sleep, and brain morphometry:
-> machine learning findings from the ENIGMA-Sleep Working Group (under review).
+> machine learning findings from ENIGMA-Sleep Working Group (under review).
 
 Models are trained and evaluated with nested cross-validation in the Greifswald cohort
 (SHIP-Trend) and then applied, without retraining, to six external cohorts. Model
@@ -48,29 +48,31 @@ Each folder under `scripts/` has a README that lists its scripts in the order th
 | `KI` | Stockholm cohort |
 | `Pitts` | Pittsburgh cohort |
 | `Juelich` | Jülich cohort |
-| `Cov` | demographics (the covariate feature set) |
-| `Sleep`, `Sleep_Cov`, `Brain`, `Sleep_Cov_Brain` | feature sets: sleep, sleep with demographics, brain morphometry, all three |
+| `Cov` | feature list with age, sex and BMI |
+| `Sleep` | feature list with the four sleep measures (duration and efficiency, from polysomnography and from questionnaires) and the depressive score |
+| `Sleep_Cov`, `Brain`, `Sleep_Cov_Brain` | feature sets: `Sleep` with `Cov` (eight features), brain morphometry, all three (844 features) |
 | `..._Shuffle` | negative-control feature sets with shuffled sleep or brain features |
 | `..._APOE` | feature sets that add APOE-ε4 carriership |
 | `Stroop`, `Memory` | Stroop test score and memory test score |
-| `_no_DK` in a file name | brain morphometry from the Schaefer atlas and ASEG volumes only (844 features), as reported in the manuscript |
+| `_no_DK` in a file name | script for the feature sets with brain morphometry (Schaefer atlas and ASEG volumes), as reported in the manuscript; scripts without this suffix were used for the feature sets without brain morphometry |
 | `OOCV` | out-of-cohort validation |
 
 ## Requirements
 
 Linux x86_64. The analyses were run on an HTCondor cluster; individual scripts also run on a
-workstation. Six conda environments were used; exact package lists are in `envs/`.
+workstation. The first three conda environments below correspond to the package versions given
+in the manuscript; three smaller ones were used for single steps. The package lists are in `envs/`.
 
 | Environment | Used for | Python | Key packages |
 |---|---|---|---|
 | `gpu_autogluon` | AutoGluon models that include brain morphometry: training, validation, SHAP, SHAP-IQ | 3.10.18 | AutoGluon 1.4.0, scikit-learn 1.7.2, XGBoost 3.0.5, SHAP 0.49.1, SHAP-IQ 1.3.1, NumPy 2.1.3, pandas 2.3.3 |
 | `new_autogluon` | AutoGluon models without brain morphometry: training, validation, SHAP, SHAP-IQ | 3.10.18 | AutoGluon 1.2, scikit-learn 1.4.0, XGBoost 2.1.4, SHAP 0.48.0, SHAP-IQ 1.3.1, NumPy 1.26.4, pandas 2.2.3 |
-| `XGBoost` | XGBoost models: training and validation | 3.10.18 | XGBoost 2.0.3, scikit-learn 1.5.0, Optuna 4.4.0 |
-| `julearn` | linear, ridge, SVM, random forest and dummy models | 3.10.18 | julearn 0.3.4, scikit-learn 1.5.2 |
-| `cluster_rules` | clustering, subgroup rules, UMAP | 3.10.18 | scikit-learn 1.7.0, Skope-Rules 1.0.1, UMAP-learn 0.5.7 |
 | `brain_visual` | brain maps | 3.11.14 | nilearn 0.12.1, nibabel 5.3.2, neuromaps 0.0.5, brainspace 0.1.20, surfplot 0.2.0 |
+| `XGBoost` | XGBoost models: hyperparameter search, training and validation | 3.10.18 | XGBoost, scikit-learn, Optuna |
+| `julearn` | linear, ridge, SVM, random forest and dummy models | 3.10.18 | julearn, scikit-learn |
+| `cluster_rules` | clustering, subgroup rules, UMAP | 3.10.18 | scikit-learn, Skope-Rules 1.0.1, UMAP-learn 0.5.7 |
 
-The environment files record the package versions installed on 2026-11-27.
+The environment files list the packages installed in each environment in November 2026.
 
 ## Installation
 

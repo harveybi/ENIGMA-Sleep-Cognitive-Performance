@@ -335,49 +335,6 @@ class AdMLPipeline:
             'Predicted Values': y_pred
         })
 
-        # # Set plot style
-        # # Set the seaborn theme to remove top and right spines
-        # custom_params = {"axes.spines.right": False, "axes.spines.top": False}
-        # sns.set_theme(style="ticks", rc=custom_params)
-        #
-        # # Globally set font size for labels, titles, and ticks
-        # sns.set_context("paper")  # 'talk' context is good for figures; font_scale adjusts overall size
-        #
-        # # Create lmplot
-        # lm = sns.lmplot(x='True Values', y='Predicted Values', data=data, ci=None, aspect=1.3, height=7)
-        # # Annotations
-        # text = f"MAE: {mae:.2f}  RMSE: {rmse:.2f}  R2: {r2:.2f}  CORR: {corr:.2f}  Spearman: {corr_spearman:.2f}"
-        # lm.ax.text(0.95, 0.05, text, verticalalignment='bottom', horizontalalignment='right', transform=lm.ax.transAxes,
-        #            fontsize=12)
-        # # Adjustments and display
-        # lm.set_axis_labels("True Values", "Predicted Values")
-        # # Set plot title
-        # if fig_title is None:
-        #     fig_title = "Actual vs Predicted"
-        # else:
-        #     fig_title = fig_title + " - Actual vs Predicted"
-        # plt.title(fig_title)
-        # plt.tight_layout()
-        # if self.save_path is not None:
-        #     plt.savefig(self.save_path + fig_title + ".png")
-        # plt.show()
-        # plt.close()
-        #
-        # # create jointplot
-        # join = sns.jointplot(x='True Values', y='Predicted Values', data=data, kind='reg', height=7)
-        # join.ax_joint.text(0.95, 0.05, text, verticalalignment='bottom', horizontalalignment='right',
-        #                    transform=join.ax_joint.transAxes, fontsize=12)
-        # join.set_axis_labels("True Values", "Predicted Values")
-        # if fig_title is None:
-        #     fig_title = "Actual vs Predicted"
-        # else:
-        #     fig_title = fig_title + " - Actual vs Predicted"
-        # plt.title(fig_title)
-        # plt.tight_layout()
-        # if self.save_path is not None:
-        #     plt.savefig(self.save_path + fig_title + "_jointplot.png")
-        # plt.show()
-        # plt.close()
 
         # Set plot style
         custom_params = {"axes.spines.right": False, "axes.spines.top": False}

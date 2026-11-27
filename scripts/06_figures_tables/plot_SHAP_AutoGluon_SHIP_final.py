@@ -488,30 +488,30 @@ plt.show()
 """
 1
 """
-# 创建主图（用来画蜂巢图）
+# main axes (for the beeswarm plot)
 # fig, ax1 = plt.subplots(figsize=(8, 10))
-# 在主图上绘制蜂巢图，并保留热度条
+# draw the beeswarm plot on the main axes and keep the colour bar
 shap.summary_plot(explanation, df_SHIP[X], feature_names=X, plot_type="dot", show=False, plot_size=(8, 10), sort=True)
-# plt.gca().set_position([0.2, 0.2, 0.65, 0.65])  # 调整图表位置，留出右侧空间放热度条
-# 获取共享的 y 轴
+# plt.gca().set_position([0.2, 0.2, 0.65, 0.65])  # leave room on the right for the colour bar
+# get the shared y axis
 ax1 = plt.gca()
-# 创建共享 y 轴的另一个图，绘制特征贡献图在顶部x轴
+# second axes sharing the y axis: feature-importance bars on the top x axis
 ax2 = ax1.twiny()
 shap.summary_plot(explanation, df_SHIP[X], feature_names=X, plot_type="bar", show=False, plot_size=(8, 10), sort=True)
-# plt.gca().set_position([0.2, 0.2, 0.65, 0.65])  # 调整图表位置，与蜂巢图对齐
-# 在顶部 X 轴添加一条横线
-ax2.axhline(y=8, color='gray', linestyle='-', linewidth=1)  # 注意y值应该对应顶部
-# 调整透明度
-bars = ax2.patches  # 获取所有的柱状图对象
+# plt.gca().set_position([0.2, 0.2, 0.65, 0.65])  # align with the beeswarm plot
+# horizontal line along the top x axis
+ax2.axhline(y=8, color='gray', linestyle='-', linewidth=1)  # the y value should correspond to the top
+# adjust the transparency
+bars = ax2.patches  # all bar patches
 for bar in bars:
-    bar.set_alpha(0.2)  # 设置透明度
-# 设置两个x轴的标签
+    bar.set_alpha(0.2)  # set the transparency
+# labels of the two x axes
 ax1.set_xlabel('Shapley Value Contribution (Bee Swarm)', fontsize=12)
 ax2.set_xlabel('Mean Shapley Value (Feature Importance)', fontsize=12)
-# 移动顶部的 X 轴，避免与底部 X 轴重叠
-ax2.xaxis.set_label_position('top')  # 将标签移动到顶部
-ax2.xaxis.tick_top()  # 将刻度也移动到顶部
-# 设置y轴标签
+# move the second x axis to the top so that it does not overlap the bottom one
+ax2.xaxis.set_label_position('top')  # move the label to the top
+ax2.xaxis.tick_top()  # move the ticks to the top as well
+# y-axis label
 ax1.set_ylabel('Features', fontsize=12)
 
 # Extract existing yticklabels
@@ -559,11 +559,11 @@ plt.close()
 """
 fig, ax1 = plt.subplots(figsize=(8, 10))
 shap.plots.bar(explanation, clustering_cutoff=0.8, show=False, ax=ax1, order=feature_order)
-# ax1.axhline(y=8, color='gray', linestyle='-', linewidth=1)  # 注意y值应该对应顶部
+# ax1.axhline(y=8, color='gray', linestyle='-', linewidth=1)  # the y value should correspond to the top
 ax1.set_xlabel('Mean Shapley Value (Feature Importance)', fontsize=12)
-# 移动顶部的 X 轴，避免与底部 X 轴重叠
-ax1.xaxis.set_label_position('top')  # 将标签移动到顶部
-ax1.xaxis.tick_top()  # 将刻度也移动到顶部
+# move the second x axis to the top so that it does not overlap the bottom one
+ax1.xaxis.set_label_position('top')  # move the label to the top
+ax1.xaxis.tick_top()  # move the ticks to the top as well
 
 # plt.tight_layout()
 plt.show()
@@ -591,24 +591,24 @@ updated_yticklabels = [label_replacements.get(label, label) for label in ytickla
 # Set new y-axis labels
 ax1.set_yticklabels(updated_yticklabels)
 
-# 创建共享 y 轴的另一个图，绘制特征贡献图在顶部x轴
+# second axes sharing the y axis: feature-importance bars on the top x axis
 ax2 = ax1.twiny()
 # fig, ax2 = plt.subplots(figsize=(8, 10))
 shap.plots.bar(explanation, clustering_cutoff=0.8, show=False, ax=ax2, order=feature_order)
-# plt.gca().set_position([0.2, 0.2, 0.65, 0.65])  # 调整图表位置，与蜂巢图对齐
-# 在顶部 X 轴添加一条横线
-ax2.axhline(y=8, color='gray', linestyle='-', linewidth=1)  # 注意y值应该对应顶部
-# 调整透明度
-bars = ax2.patches  # 获取所有的柱状图对象
+# plt.gca().set_position([0.2, 0.2, 0.65, 0.65])  # align with the beeswarm plot
+# horizontal line along the top x axis
+ax2.axhline(y=8, color='gray', linestyle='-', linewidth=1)  # the y value should correspond to the top
+# adjust the transparency
+bars = ax2.patches  # all bar patches
 for bar in bars:
-    bar.set_alpha(0.2)  # 设置透明度
-# 设置两个x轴的标签
+    bar.set_alpha(0.2)  # set the transparency
+# labels of the two x axes
 ax1.set_xlabel('Shapley Value Contribution (Bee Swarm)', fontsize=12)
 ax2.set_xlabel('Mean Shapley Value (Feature Importance)', fontsize=12)
-# 移动顶部的 X 轴，避免与底部 X 轴重叠
-ax2.xaxis.set_label_position('top')  # 将标签移动到顶部
-ax2.xaxis.tick_top()  # 将刻度也移动到顶部
-# 设置y轴标签
+# move the second x axis to the top so that it does not overlap the bottom one
+ax2.xaxis.set_label_position('top')  # move the label to the top
+ax2.xaxis.tick_top()  # move the ticks to the top as well
+# y-axis label
 ax1.set_ylabel('Features', fontsize=12)
 plt.tight_layout()
 # plt.savefig("SHAP_combined_with_top_line_corrected.pdf", format='pdf', bbox_inches='tight')

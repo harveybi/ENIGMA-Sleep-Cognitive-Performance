@@ -11,8 +11,7 @@ as cell scripts (`# %%`) and were run interactively, top to bottom.
 | `make_KI_dataset.py`, `make_Pitts_dataset.py`, `make_VETSA_dataset.py` | Cohort tables for Stockholm, Pittsburgh and San Diego. |
 | `make_Juelich_dataset.py` | Jülich sleep and cognition table; matches each test session to its polysomnography night. |
 | `make_Juelich_dataset_brain.py` | Jülich brain-morphometry table (in the working tree this file was also named `make_Juelich_dataset.py`). |
-| `every_data_checking_new.py` | Cleaning and harmonised naming of all cohort tables; distribution plots (Figure 1b, Supplementary Figure 1). |
-| `every_data_outlier_checking.py`, `Liege_data_checking.py` | Additional data checks. |
+| `every_data_checking_new.py` | Cleaning and harmonised naming of all cohort tables; distribution plots (Figure 1b, Supplementary Figure 1); demographic table (Supplementary Table 1). |
 | `templates/control_*.csv` | Column-name templates (header rows only) for the FreeSurfer tables. |
 
 The Rotterdam table is built by `../site_packages/EMC/validation_shap/make_EMC_dataset.py`.

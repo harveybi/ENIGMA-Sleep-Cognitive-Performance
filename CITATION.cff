@@ -4,15 +4,15 @@ title: "ENIGMA-Sleep cognitive performance prediction: analysis code"
 type: software
 authors:
   - family-names: "Bi"
-    given-names: "Harvey"
+    given-names: "Hanwen"
   - name: "ENIGMA-Sleep Working Group"
 repository-code: "https://github.com/harveybi/ENIGMA-Sleep-Cognitive-Performance"
 license: MIT
 preferred-citation:
   type: unpublished
-  title: "Prediction of cognitive performance by demographics, sleep, and brain morphometry: machine learning findings from the ENIGMA-Sleep Working Group"
+  title: "Prediction of cognitive performance by demographics, sleep, and brain morphometry: machine learning findings from ENIGMA-Sleep Working Group"
   authors:
     - family-names: "Bi"
-      given-names: "Harvey"
+      given-names: "Hanwen"
     - name: "ENIGMA-Sleep Working Group"
   notes: "Manuscript under review"

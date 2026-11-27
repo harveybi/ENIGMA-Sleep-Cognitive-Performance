@@ -638,66 +638,6 @@ else:
 
     results_df.to_csv(case_results_path + 'results.csv')
 
-# %%
-# '''
-# SHAP explanation
-# '''
-# print("\nStart SHAP explanation")
-#
-#
-# # create a wrapper class around AutoGluon to allow it to be called for prediction inside of the shap package
-# class AutogluonWrapper:
-#     def __init__(self, predictor, feature_names):
-#         self.ag_model = predictor
-#         self.feature_names = feature_names
-#
-#     def predict(self, X):
-#         if isinstance(X, pd.Series):
-#             X = X.values.reshape(1, -1)
-#         if not isinstance(X, pd.DataFrame):
-#             X = pd.DataFrame(X, columns=self.feature_names)
-#         return self.ag_model.predict(X)
-#
-#
-# SHAP_path = case_results_path + 'SHAP/'
-# if not os.path.exists(SHAP_path):
-#     os.makedirs(SHAP_path)
-#
-# ag_wrapper = AutogluonWrapper(model, X)
-# explainer_train_set = shap.explainers.Permutation(ag_wrapper.predict, df_train[X], max_evals=2000)
-#
-# # %%
-# # explanation for the training set
-# explanation_train_set_train = explainer_train_set(df_SHIP_ml[X])
-# with open(SHAP_path + 'explainer_train_set_train.pkl', 'wb') as f:
-#     pickle.dump(explanation_train_set_train, f)
-# # explanation for the test set
-# explanation_train_set_test_Liege = explainer_train_set(df_Liege_ml[X])
-# with open(SHAP_path + 'explainer_train_set_test_Liege.pkl', 'wb') as f:
-#     pickle.dump(explanation_train_set_test_Liege, f)
-#
-# explanation_train_set_test_Liege_COF = explainer_train_set(df_Liege_COF_ml[X])
-# with open(SHAP_path + 'explainer_train_set_test_Liege_COF.pkl', 'wb') as f:
-#     pickle.dump(explanation_train_set_test_Liege_COF, f)
-#
-# explanation_train_set_test_Liege_COGNAP = explainer_train_set(df_Liege_COGNAP_ml[X])
-# with open(SHAP_path + 'explainer_train_set_test_Liege_COGNAP.pkl', 'wb') as f:
-#     pickle.dump(explanation_train_set_test_Liege_COGNAP, f)
-#
-# if target == 'Memory':
-#     explanation_train_set_test_KI = explainer_train_set(df_KI_ml[X])
-#     with open(SHAP_path + 'explainer_train_set_test_KI.pkl', 'wb') as f:
-#         pickle.dump(explanation_train_set_test_KI, f)
-#
-# # %%
-# ml_pipe_instance.shap_explain(explanation_train_set_train, SHAP_path, 'train_set_train')
-# ml_pipe_instance.shap_explain(explanation_train_set_test_Liege, SHAP_path, 'train_set_test_Liege')
-# ml_pipe_instance.shap_explain(explanation_train_set_test_Liege_COF, SHAP_path, 'train_set_test_Liege_COF')
-# ml_pipe_instance.shap_explain(explanation_train_set_test_Liege_COGNAP, SHAP_path, 'train_set_test_Liege_COGNAP')
-# if target == 'Memory':
-#     ml_pipe_instance.shap_explain(explanation_train_set_test_KI, SHAP_path, 'train_set_test_KI')
-#
-# print("SHAP explanation completed.\n")
 
 # %%
 print(f"\nDone! AutoGluon pipeline for {target} prediction by {feature_comb} completed successfully.")
