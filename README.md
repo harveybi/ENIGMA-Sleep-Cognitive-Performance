@@ -9,6 +9,20 @@ Models are trained and evaluated with nested cross-validation in the Greifswald 
 (SHIP-Trend) and then applied, without retraining, to six external cohorts. Model
 explanations use SHAP and SHAP-IQ; participant subgroups are derived from SHAP values.
 
+<p align="center">
+  <img src="docs/figure1.png" width="100%" alt="Figure 1: cohorts and data types, age distributions of the cohorts, and the machine learning pipeline">
+</p>
+
+*Figure 1. Data description and machine learning pipeline. **a**, Data from 2,372 participants in
+seven cohorts of the ENIGMA-Sleep Working Group: demographics, sleep measurements, cognitive
+performance scores and brain morphometry from T1-weighted MRI. **b**, Age distributions of the
+cohorts; the Greifswald cohort spans early to late adulthood and was used for model development.
+**c**, T1 MRI was processed with FreeSurfer, participants with incomplete data and outliers were
+excluded, and models were trained in the Greifswald cohort with nested cross-validation. Stroop
+predictions were validated in Rotterdam, San Diego and Liège, memory predictions in San Diego,
+Liège, Stockholm, Pittsburgh and Jülich. Models were explained with SHAP and SHAP-IQ, and
+participant subgroups were identified by spectral clustering of SHAP values.*
+
 The repository contains code only. Participant-level data, trained models and result files
 are not included (see [Data availability](#data-availability)).
 
@@ -28,6 +42,7 @@ scripts/
     06_figures_tables/          manuscript figures and tables
 envs/                           conda environment specifications
 config/env.example.sh           template for the environment variables
+docs/figure1.png                Figure 1 of the manuscript (shown above)
 docs/figure_map.md              which script produces which figure and table
 docs/workspace_layout.md        folders the scripts read from and write to
 ```
