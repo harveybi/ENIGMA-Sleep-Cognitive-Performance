@@ -31,7 +31,6 @@ envs/                           conda environment specifications
 config/env.example.sh           template for the environment variables
 docs/figure_map.md              which script produces which figure and table
 docs/workspace_layout.md        folders the scripts read from and write to
-tools/                          environment report and repository safety check
 ```
 
 Each folder under `scripts/` has a README that lists its scripts in the order they are run.
