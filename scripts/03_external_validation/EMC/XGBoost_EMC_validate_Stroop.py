@@ -172,7 +172,7 @@ results_metrics_df = pd.DataFrame({
     'Performance Test Set Spearman r p-value EMC': [test_corr_spearman_p_EMC]
 })
 
-results_values_df = df_test_EMC['Age_at_Scan']
+results_values_df = df_test_EMC[['Age_at_Scan']].copy()
 results_values_df['EMC_pred'] = EMC_pred
 results_values_df['EMC_true'] = EMC_true
 

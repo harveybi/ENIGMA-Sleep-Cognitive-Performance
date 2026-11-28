@@ -67,7 +67,7 @@ renamed_dk_sa_df_columns = [col for col in example_dk_sa_df.columns if
 
 # %%
 """
-TODO: Check the Sub_ID in df_EMC_subcor. If the format of Sub_ID in df_EMC_subcor is different from the format of
+To adapt at the site: Check the Sub_ID in df_EMC_subcor. If the format of Sub_ID in df_EMC_subcor is different from the format of
 Sub_ID in df_EMC_demo_all and df_EMC_imaging, unify the format of Sub_ID in these three dataframes.
 Example:
 df_EMC_subcor['Sub_ID'] = df_EMC_subcor['Sub_ID'].str.replace('sub-', '')
@@ -115,14 +115,14 @@ df_EMC_renamed = df_EMC.rename(columns=all_rename_mappings)
 
 # %%
 """
-TODO: rename your depressive score column to 'Depression_score'
+To adapt at the site: rename your depressive score column to 'Depression_score'
 Example:
 df_EMC_renamed = df_EMC_renamed.rename(columns={'Depression_HADS': 'Depression_score'})
 """
 
 # %%
 """
-TODO: If your depressive score is in HADS scale, you can convert it to BDI scale using the following function:
+To adapt at the site: If your depressive score is in HADS scale, you can convert it to BDI scale using the following function:
 example:
 df_EMC_renamed['Depression_score'] = df_EMC_renamed['Depression_score'].apply(hads_to_bdi)
 """

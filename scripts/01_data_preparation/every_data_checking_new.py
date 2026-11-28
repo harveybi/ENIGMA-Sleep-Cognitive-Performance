@@ -792,9 +792,7 @@ plt.close()
 
 # %%
 """
-Rotterdam
-
-TODO: The saving of ture target value, predicted target value and the age is not correct. Revise it in the apply model script.
+Rotterdam: age and Stroop test score from the validation results returned by the site
 """
 df_EMC_results = pd.read_csv(PROJECT_ROOT + '/Code/Out-of-sample_validation/Results/XGBoost/EMC/Stroop/Brain/results_values.csv')
 
@@ -859,7 +857,8 @@ SEX: 1 = male, 2 = female. APOE4: 1 = ε4 present, 2 = ε4 absent; % of the subj
 Depression score is the one used in the models (PHQ-9 and HADS converted to the BDI-II scale).
 Missing values are excluded from mean ± SD.
 
-TODO: Rotterdam has only age here (from the EMC validation results). Fill the other columns with the EMC data.
+Rotterdam has only age here (from the validation results returned by the site); the other columns of its row
+come from Demo_info_EMC.py, which was run at the site.
 """
 def mean_sd(series, decimals=1):
     series = series.dropna()
@@ -997,8 +996,8 @@ ridge_plot_new(result_save_path, df_age, 'Age_at_Scan', 'Dataset', x_label='Age'
 """
 Ridge plot of sleep features: 'PSG_Sleep_Dur', 'Self_Sleep_Dur', 'PSG_Sleep_Eff', 'Self_Sleep_Eff'
 Sites without a sleep feature are skipped for that feature. Site colors are the same as in the age ridge plot.
-
-TODO: The sleep values of Rotterdam are random for now. Replace them with the real EMC sleep data.
+Rotterdam is not drawn here: its sleep data stay at the site, where sleep_KDE_EMC.py adds the Rotterdam curves
+to the density curves exported in the next cell and draws the complete ridge plots.
 """
 sleep_cols = sleep_dur_cols + sleep_eff_cols
 
@@ -1017,18 +1016,7 @@ df_Juelich_sleep['Dataset'] = 'Jülich'
 df_VETSA_sleep = utils.convert_units(df_VETSA_renamed_cld[['Self_Sleep_Dur', 'Self_Sleep_Eff']], ['Self_Sleep_Dur'], ['Self_Sleep_Eff'])
 df_VETSA_sleep['Dataset'] = 'San Diego'
 
-# random sleep values of EMC, same number of subjects as df_EMC_age
-rng = np.random.default_rng(42)
-n_EMC = len(df_EMC_results)
-df_EMC_sleep = pd.DataFrame({
-    'PSG_Sleep_Dur': np.clip(rng.normal(6.5, 1.0, n_EMC), 3, 10),
-    'Self_Sleep_Dur': np.clip(rng.normal(7.0, 1.0, n_EMC), 3, 12),
-    'PSG_Sleep_Eff': np.clip(rng.normal(0.85, 0.07, n_EMC), 0.5, 1),
-    'Self_Sleep_Eff': np.clip(rng.normal(0.88, 0.08, n_EMC), 0.3, 1),
-})
-df_EMC_sleep['Dataset'] = 'Rotterdam'
-
-df_sleep = pd.concat([df_SHIP_sleep, df_EMC_sleep, df_VETSA_sleep, df_Liege_sleep, df_KI_sleep, df_Pitts_sleep, df_Juelich_sleep])
+df_sleep = pd.concat([df_SHIP_sleep, df_VETSA_sleep, df_Liege_sleep, df_KI_sleep, df_Pitts_sleep, df_Juelich_sleep])
 # sleep efficiency in %
 df_sleep[sleep_eff_cols] = df_sleep[sleep_eff_cols] * 100
 
@@ -1059,8 +1047,8 @@ for sleep_col in sleep_cols:
 
 # %%
 """
-Density curves of the sleep features of all sites except Rotterdam, for the EMC sleep ridge plot package.
-EMC adds its own curves and draws the complete sleep ridge plots. Only density curves are shared, no participant data.
+Density curves of the sleep features of all sites except Rotterdam, read by sleep_KDE_EMC.py at the Rotterdam site.
+Only density curves are shared, no participant data.
 Same KDE as ridgeplot in ridge_plot_new (statsmodels, Gaussian kernel, FFT), settings from the package.
 """
 EMC_package_path = PROJECT_ROOT + '/Code/Out-of-sample_validation/EMC_sleep_ridge_plot_package/ship_files/'
@@ -1073,8 +1061,6 @@ for sleep_col in sleep_cols:
     points = np.linspace(setting['x_min'], setting['x_max'], kde_settings['n_points'])
     df_sleep_col = df_sleep[[sleep_col, 'Dataset']].dropna()
     for site in df_sleep_col['Dataset'].unique():
-        if site == 'Rotterdam':
-            continue
         # df_sleep is already in hours and %
         values = df_sleep_col.loc[df_sleep_col['Dataset'] == site, sleep_col].values
         dens = sm.nonparametric.KDEUnivariate(np.asarray(values, dtype=float))

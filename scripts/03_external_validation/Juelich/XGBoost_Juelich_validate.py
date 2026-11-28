@@ -230,7 +230,7 @@ results_metrics_df = pd.DataFrame({
     'Performance Test Set Spearman r p-value Juelich': [test_corr_spearman_p_Juelich]
 })
 
-results_values_df = df_test_Juelich['Age_at_Scan']
+results_values_df = df_test_Juelich[['Age_at_Scan']].copy()
 results_values_df['Juelich_pred'] = Juelich_pred
 results_values_df['Juelich_true'] = Juelich_true
 

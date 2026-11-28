@@ -198,7 +198,7 @@ results_metrics_df = pd.DataFrame({
     'Performance Test Set Spearman r p-value Pitts': [test_corr_spearman_p_Pitts]
 })
 
-results_values_df = df_test_Pitts['Age_at_Scan']
+results_values_df = df_test_Pitts[['Age_at_Scan']].copy()
 results_values_df['Pitts_pred'] = Pitts_pred
 results_values_df['Pitts_true'] = Pitts_true
 

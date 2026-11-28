@@ -794,7 +794,7 @@ else:
 abs_vals = np.abs(iv_avg.values)
 lo, hi   = np.percentile(abs_vals, [5, 95])   # 5-th to 95-th percentile
 
-fig, ax = shapiq.si_graph_plot(  # new signature :contentReference[oaicite:1]{index=1}
+fig, ax = shapiq.si_graph_plot(  # new signature
     interaction_values=iv_avg,
     feature_names=feature_names,
     show=False,
@@ -832,8 +832,7 @@ for cl in label_set:
         iv = ivs[s]
         ivs_list.append(iv)  # wrap the 2‑D matrix
 
-    iv_avg = aggregate_interaction_values(ivs_list, aggregation="mean")  # mean over subjects :contentReference[oaicite:0]{index=0}
-    # TODO: Double check if it's correct
+    iv_avg = aggregate_interaction_values(ivs_list, aggregation="mean")  # mean over subjects
     # -------------------------------------------------------------
     # network plot on the averaged orders
     # -------------------------------------------------------------
@@ -846,7 +845,7 @@ for cl in label_set:
     # abs_vals = np.abs(iv_avg.values)
     # lo, hi = np.percentile(abs_vals, [5, 95])  # 5-th to 95-th percentile
 
-    fig, ax = shapiq.si_graph_plot(  # new signature :contentReference[oaicite:1]{index=1}
+    fig, ax = shapiq.si_graph_plot(  # new signature
         interaction_values=iv_avg,
         feature_names=feature_names,
         show=False,
@@ -867,14 +866,14 @@ for cl in label_set:
     plt.close()
 
     expl_cluster = explanation[idx]  # simple slicing
-    shap.plots.beeswarm(expl_cluster,  # SHAP >=0.43 API :contentReference[oaicite:1]{index=1}
+    shap.plots.beeswarm(expl_cluster,  # SHAP >=0.43 API
                         clustering=False, show=False)
     plt.tight_layout()
     plt.show()
     plt.close()
 
     # iv_list = [ivs[s] for s in idx]
-    shapiq.plot.bar_plot(  # wrapper around SHAP bar :contentReference[oaicite:2]{index=2}
+    shapiq.plot.bar_plot(  # wrapper around SHAP bar
         ivs_list,
         feature_names=feature_names,
         abbreviate=False,
@@ -1123,7 +1122,7 @@ else:
 #     feature_names       = feature_names,             # same feature order
 #     draw_legend         = False,
 # )
-fig = shapiq.si_graph_plot(  # new signature :contentReference[oaicite:1]{index=1}
+fig = shapiq.si_graph_plot(  # new signature
     interaction_values=iv_all_avg,
     feature_names=feature_names,
     show=False,
@@ -1131,7 +1130,6 @@ fig = shapiq.si_graph_plot(  # new signature :contentReference[oaicite:1]{index=
     size_factor=5.0,
 )
 
-# TODO: Consider to use SI plot
 
 plt.title("Mean 1st/2nd order interactions (all subjects)",
           fontsize=13, pad=10)

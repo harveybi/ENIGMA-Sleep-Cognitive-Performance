@@ -71,24 +71,13 @@ print(f"\nStarting AutoGluon pipeline for {target} prediction with feature combi
 # %%
 data_save_path = PROJECT_ROOT + '/Data/'
 model_save_path = PROJECT_ROOT + f'/Results/AutoGluon/{target}/SHIP_Trend_no_DK/'
-# results_path = f'<PROJECT_ROOT>/Results/AutoGluon/{target}/SHIP_Trend/'
 
 # %%
 df_SHIP = pd.read_csv(data_save_path + 'SHIP_Trend_dataset_renamed.csv')
-df_Liege = pd.read_csv(data_save_path + 'Liege_dataset_renamed.csv')
-df_Liege_COF = pd.read_csv(data_save_path + 'Liege_COF_dataset_renamed.csv')
-df_Liege_COGNAP = pd.read_csv(data_save_path + 'Liege_COGNAP_dataset_renamed.csv')
-df_KI = pd.read_csv(data_save_path + 'KI_dataset_renamed.csv')
 
 # %%
-# for df_SHIP, df_Liege, df_Liege_COF, df_Liege_COGNAP, remove subjects with missing values in 'Stroop_Test' and 'Memory_Test'
+# remove subjects with missing values in 'Stroop_Test' and 'Memory_Test'
 df_SHIP = df_SHIP.dropna(subset=['Stroop_Test', 'Memory_Test'])
-df_Liege = df_Liege.dropna(subset=['Stroop_Test', 'Memory_Test'])
-df_Liege_COF = df_Liege_COF.dropna(subset=['Stroop_Test', 'Memory_Test'])
-df_Liege_COGNAP = df_Liege_COGNAP.dropna(subset=['Stroop_Test', 'Memory_Test'])
-
-# for df_KI, remove subjects with missing values in 'Memory_Test'
-df_KI = df_KI.dropna(subset=['Memory_Test'])
 
 # %%
 """
@@ -141,138 +130,14 @@ if feature_comb == 'Sleep_Cov_Brain_Shuffle':
     df_SHIP_ml[Area_Schaefer] = df_SHIP_ml[Area_Schaefer].sample(frac=1, random_state=33).reset_index(drop=True)
     df_SHIP_ml[Subcortical] = df_SHIP_ml[Subcortical].sample(frac=1, random_state=33).reset_index(drop=True)
 
-"""
-Data preprocessing for Liege dataset
-1. Convert sleep measurements units
-2. Brain correction by brain size using internal data normalisation
-3. Shuffle the features of the negative-control feature sets
-"""
-# convert sleep measurements units
-df_Liege_ml = utils.convert_units(df_Liege, sleep_dur_cols, sleep_eff_cols)
-
-# Brain correction by brain size using internal data normalisation
-df_Liege_ml[Thickness_Schaefer] = df_Liege_ml[Thickness_Schaefer].div(df_Liege_ml[Thickness_Schaefer].sum(axis=1),
-                                                                      axis=0)
-df_Liege_ml[Area_Schaefer] = df_Liege_ml[Area_Schaefer].div(df_Liege_ml[Area_Schaefer].sum(axis=1), axis=0)
-df_Liege_ml[Subcortical] = df_Liege_ml[Subcortical].div(df_Liege_ml['EstimatedTotalIntraCranialVol'], axis=0)
-
-df_Liege_ml['Memory_Test'] = df_Liege_ml['Memory_Test'] * 100
-df_Liege_ml['1-back_acc'] = df_Liege_ml['1-back_acc'] * 100
-df_Liege_ml['2-back_acc'] = df_Liege_ml['2-back_acc'] * 100
-df_Liege_ml['3-back_acc'] = df_Liege_ml['3-back_acc'] * 100
-
-# Shuffle the features of the negative-control feature sets
-if 'APOE_Shuffle' in feature_comb:
-    df_Liege_ml[APOE4] = df_Liege_ml[APOE4].sample(frac=1, random_state=33).reset_index(drop=True)
-if feature_comb == 'Sleep_Cov_Brain_Shuffle':
-    df_Liege_ml[Thickness_Schaefer] = df_Liege_ml[Thickness_Schaefer].sample(frac=1, random_state=33).reset_index(drop=True)
-    df_Liege_ml[Area_Schaefer] = df_Liege_ml[Area_Schaefer].sample(frac=1, random_state=33).reset_index(drop=True)
-    df_Liege_ml[Subcortical] = df_Liege_ml[Subcortical].sample(frac=1, random_state=33).reset_index(drop=True)
-
-"""
-Data preprocessing for Liege COF dataset
-1. Convert sleep measurements units
-2. Brain correction by brain size using internal data normalisation
-3. Shuffle the features of the negative-control feature sets
-"""
-# convert sleep measurements units
-df_Liege_COF_ml = utils.convert_units(df_Liege_COF, sleep_dur_cols, sleep_eff_cols)
-
-# Brain correction by brain size using internal data normalisation
-df_Liege_COF_ml[Thickness_Schaefer] = df_Liege_COF_ml[Thickness_Schaefer].div(
-    df_Liege_COF_ml[Thickness_Schaefer].sum(axis=1), axis=0)
-df_Liege_COF_ml[Area_Schaefer] = df_Liege_COF_ml[Area_Schaefer].div(df_Liege_COF_ml[Area_Schaefer].sum(axis=1), axis=0)
-df_Liege_COF_ml[Subcortical] = df_Liege_COF_ml[Subcortical].div(df_Liege_COF_ml['EstimatedTotalIntraCranialVol'],
-                                                                axis=0)
-
-df_Liege_COF_ml['Memory_Test'] = df_Liege_COF_ml['Memory_Test'] * 100
-df_Liege_COF_ml['1-back_acc'] = df_Liege_COF_ml['1-back_acc'] * 100
-df_Liege_COF_ml['2-back_acc'] = df_Liege_COF_ml['2-back_acc'] * 100
-df_Liege_COF_ml['3-back_acc'] = df_Liege_COF_ml['3-back_acc'] * 100
-
-# shuffle the features of the negative-control feature sets
-if 'APOE_Shuffle' in feature_comb:
-    df_Liege_ml[APOE4] = df_Liege_ml[APOE4].sample(frac=1, random_state=33).reset_index(drop=True)
-if feature_comb == 'Sleep_Cov_Brain_Shuffle':
-    df_Liege_COF_ml[Thickness_Schaefer] = df_Liege_COF_ml[Thickness_Schaefer].sample(frac=1, random_state=33).reset_index(
-        drop=True)
-    df_Liege_COF_ml[Area_Schaefer] = df_Liege_COF_ml[Area_Schaefer].sample(frac=1, random_state=33).reset_index(
-        drop=True)
-    df_Liege_COF_ml[Subcortical] = df_Liege_COF_ml[Subcortical].sample(frac=1, random_state=33).reset_index(drop=True)
-
-"""
-Data preprocessing for Liege COGNAP dataset
-1. Convert sleep measurements units
-2. Brain correction by brain size using internal data normalisation
-3. Shuffle the features of the negative-control feature sets
-"""
-# convert sleep measurements units
-df_Liege_COGNAP_ml = utils.convert_units(df_Liege_COGNAP, sleep_dur_cols, sleep_eff_cols)
-
-# Brain correction by brain size using internal data normalisation
-df_Liege_COGNAP_ml[Thickness_Schaefer] = df_Liege_COGNAP_ml[Thickness_Schaefer].div(
-    df_Liege_COGNAP_ml[Thickness_Schaefer].sum(axis=1), axis=0)
-df_Liege_COGNAP_ml[Area_Schaefer] = df_Liege_COGNAP_ml[Area_Schaefer].div(df_Liege_COGNAP_ml[Area_Schaefer].sum(axis=1),
-                                                                          axis=0)
-df_Liege_COGNAP_ml[Subcortical] = df_Liege_COGNAP_ml[Subcortical].div(
-    df_Liege_COGNAP_ml['EstimatedTotalIntraCranialVol'], axis=0)
-
-df_Liege_COGNAP_ml['Memory_Test'] = df_Liege_COGNAP_ml['Memory_Test'] * 100
-df_Liege_COGNAP_ml['1-back_acc'] = df_Liege_COGNAP_ml['1-back_acc'] * 100
-df_Liege_COGNAP_ml['2-back_acc'] = df_Liege_COGNAP_ml['2-back_acc'] * 100
-df_Liege_COGNAP_ml['3-back_acc'] = df_Liege_COGNAP_ml['3-back_acc'] * 100
-
-# shuffle the features of the negative-control feature sets
-if 'APOE_Shuffle' in feature_comb:
-    df_Liege_COGNAP_ml[APOE4] = df_Liege_COGNAP_ml[APOE4].sample(frac=1, random_state=33).reset_index(drop=True)
-if feature_comb == 'Sleep_Cov_Brain_Shuffle':
-    df_Liege_COGNAP_ml[Thickness_Schaefer] = df_Liege_COGNAP_ml[Thickness_Schaefer].sample(frac=1,
-                                                                                           random_state=33).reset_index(
-        drop=True)
-    df_Liege_COGNAP_ml[Area_Schaefer] = df_Liege_COGNAP_ml[Area_Schaefer].sample(frac=1, random_state=33).reset_index(
-        drop=True)
-    df_Liege_COGNAP_ml[Subcortical] = df_Liege_COGNAP_ml[Subcortical].sample(frac=1, random_state=33).reset_index(
-        drop=True)
-
-"""
-Data preprocessing for KI dataset
-1. Convert sleep measurements units
-2. Brain correction by brain size using internal data normalisation
-3. Shuffle the features of the negative-control feature sets
-"""
-# convert sleep measurements units
-df_KI_ml = utils.convert_units(df_KI, sleep_dur_cols, sleep_eff_cols)
-
-# Brain correction by brain size using internal data normalisation
-df_KI_ml[Thickness_Schaefer] = df_KI_ml[Thickness_Schaefer].div(df_KI_ml[Thickness_Schaefer].sum(axis=1), axis=0)
-df_KI_ml[Area_Schaefer] = df_KI_ml[Area_Schaefer].div(df_KI_ml[Area_Schaefer].sum(axis=1), axis=0)
-df_KI_ml[Subcortical] = df_KI_ml[Subcortical].div(df_KI_ml['EstimatedTotalIntraCranialVol'], axis=0)
-
-# shuffle the features of the negative-control feature sets
-if 'APOE_Shuffle' in feature_comb:
-    df_KI_ml[APOE4] = df_KI_ml[APOE4].sample(frac=1, random_state=33).reset_index(drop=True)
-if feature_comb == 'Sleep_Cov_Brain_Shuffle':
-    df_KI_ml[Thickness_Schaefer] = df_KI_ml[Thickness_Schaefer].sample(frac=1, random_state=33).reset_index(drop=True)
-    df_KI_ml[Area_Schaefer] = df_KI_ml[Area_Schaefer].sample(frac=1, random_state=33).reset_index(drop=True)
-    df_KI_ml[Subcortical] = df_KI_ml[Subcortical].sample(frac=1, random_state=33).reset_index(drop=True)
-
 # %%
 # convert data types of columns. 'SEX' and 'APOE4' convert to object. Sleep, 'Depression_score', 'Age_at_Scan', 'BMI', TIV and all imaging data to float64
 columns_to_object = ['SEX', 'APOE4']
 df_SHIP_ml[columns_to_object] = df_SHIP_ml[columns_to_object].astype('category')
-df_Liege_ml[columns_to_object] = df_Liege_ml[columns_to_object].astype('category')
-df_Liege_COF_ml[columns_to_object] = df_Liege_COF_ml[columns_to_object].astype('category')
-df_Liege_COGNAP_ml[columns_to_object] = df_Liege_COGNAP_ml[columns_to_object].astype('category')
-df_KI_ml[columns_to_object] = df_KI_ml[columns_to_object].astype('category')
 
 # Convert specified columns to 'float64' data type
 columns_to_float = Sleep + ['Depression_score', 'Age_at_Scan', 'BMI', TIV] + Thickness_Schaefer + Area_Schaefer + Subcortical + targets
-columns_to_float_KI = Sleep + ['Depression_score', 'Age_at_Scan', 'BMI', TIV] + Thickness_Schaefer + Area_Schaefer + Subcortical + ['Memory_Test']
 df_SHIP_ml[columns_to_float] = df_SHIP_ml[columns_to_float].astype('float64')
-df_Liege_ml[columns_to_float] = df_Liege_ml[columns_to_float].astype('float64')
-df_Liege_COF_ml[columns_to_float] = df_Liege_COF_ml[columns_to_float].astype('float64')
-df_Liege_COGNAP_ml[columns_to_float] = df_Liege_COGNAP_ml[columns_to_float].astype('float64')
-df_KI_ml[columns_to_float_KI] = df_KI_ml[columns_to_float_KI].astype('float64')
 
 # %%
 """

@@ -207,7 +207,7 @@ results_metrics_df = pd.DataFrame({
     'Performance Test Set Spearman r p-value VETSA': [test_corr_spearman_p_VETSA]
 })
 
-results_values_df = df_test_VETSA['Age_at_Scan']
+results_values_df = df_test_VETSA[['Age_at_Scan']].copy()
 results_values_df['VETSA_pred'] = VETSA_pred
 results_values_df['VETSA_true'] = VETSA_true
 

@@ -10,7 +10,7 @@ as cell scripts (`# %%`) and were run interactively, top to bottom.
 | `juelich_freesurfer/fs_results_extract_ENIGMA.py` | Extraction of the Jülich FreeSurfer outputs. |
 | `make_KI_dataset.py`, `make_Pitts_dataset.py`, `make_VETSA_dataset.py`, `make_EMC_dataset.py` | Cohort tables for Stockholm, Pittsburgh, San Diego and Rotterdam. |
 | `make_Juelich_dataset.py` | Jülich sleep and cognition table; matches each test session to its polysomnography night. |
-| `make_Juelich_dataset_brain.py` | Jülich brain-morphometry table (in the working tree this file was also named `make_Juelich_dataset.py`). |
+| `make_Juelich_dataset_brain.py` | Jülich brain-morphometry table. |
 | `every_data_checking_new.py` | Cleaning and harmonised naming of all cohort tables; distribution plots (Figure 1b, Supplementary Figure 1); demographic table (Supplementary Table 1). |
 | `Demo_info_EMC.py`, `sleep_KDE_EMC.py` | Rotterdam: demographic summary (Supplementary Table 1) and distributions of the sleep measurements (Supplementary Figure 1); `sleep_KDE_EMC.py` reads the density settings from the folder given by `--package_dir`. |
 | `templates/control_*.csv` | Column-name templates (header rows only) for the FreeSurfer tables. |

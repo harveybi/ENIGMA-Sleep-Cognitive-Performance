@@ -381,15 +381,6 @@ def plot_variable_distributions(df, variable_list, site_name, save_path):
     """
     colors = ['C0', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9']  # A list of colors
 
-    # TODO: Maybe try this?
-    # for feature in X_list:
-    #     sns.set_style("whitegrid")
-    #     plt.figure(figsize=(8, 6))
-    #     sns.histplot(df_SHIP_ml_cld_out[feature], kde=True)
-    #     plt.title(f"Distribution of {feature}")
-    #     plt.tight_layout()
-    #     plt.show()
-
     for i, variable in enumerate(variable_list):
         if variable in df.columns.to_list():
             data = df[variable].values

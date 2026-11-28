@@ -64,12 +64,6 @@ renamed_dk_sa_df_columns = [col for col in example_dk_sa_df.columns if
                             col not in ['subject_ID', 'BrainSegVolNotVent', 'eTIV']]
 
 # %%
-"""
-TODO: Check the Sub_ID in df_Juelich_subcor. If the format of Sub_ID in df_Juelich_subcor is different from the format of
-Sub_ID in df_Juelich_demo_all and df_Juelich_imaging, unify the format of Sub_ID in these three dataframes.
-Example:
-df_Juelich_subcor['Sub_ID'] = df_Juelich_subcor['Sub_ID'].str.replace('sub-', '')
-"""
 # sort these three dataframes by 'Sub_ID'
 df_Juelich_1 = df_Juelich_1.sort_values(by='Sub_ID')
 df_Juelich_2 = df_Juelich_2.sort_values(by='Sub_ID')
@@ -170,20 +164,6 @@ all_rename_mappings = {**rename_mapping_dk_ct, **rename_mapping_schaefer_ct,
 df_Juelich_1_all_renamed = df_Juelich_1_all.rename(columns=all_rename_mappings)
 df_Juelich_2_all_renamed = df_Juelich_2_all.rename(columns=all_rename_mappings)
 df_Juelich_SD_all_renamed = df_Juelich_SD_all.rename(columns=all_rename_mappings)
-
-# %%
-"""
-TODO: rename your depressive score column to 'Depression_score'
-Example:
-df_Juelich_renamed = df_Juelich_renamed.rename(columns={'Depression_HADS': 'Depression_score'})
-"""
-
-# %%
-"""
-TODO: If your depressive score is in HADS scale, you can convert it to BDI scale using the following function:
-example:
-df_Juelich_renamed['Depression_score'] = df_Juelich_renamed['Depression_score'].apply(hads_to_bdi)
-"""
 
 
 def hads_to_bdi(hads_score):
