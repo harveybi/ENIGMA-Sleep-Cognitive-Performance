@@ -29,7 +29,7 @@ feature_list = ['Sleep', 'Cov', 'Sleep_Cov', 'Sleep_Shuffle_Cov',
                 'Sleep_APOE', 'Sleep_APOE_Shuffle', 'Sleep_Cov_APOE',
                 'Sleep_Cov_APOE_Shuffle', 'Sleep_Cov_Brain_APOE', 'Sleep_Cov_Brain_APOE_Shuffle']
 
-target_list  = ['Stroop', 'Memory', 'Stroop_rgo_age', 'Memory_rgo_age']
+target_list  = ['Stroop', 'Memory']
 
 model_list   = ['Dummy', 'Linear', 'Ridge', 'SVM-linear', 'SVM-rbf',
                 'rf', 'XGBoost', 'AutoGluon']

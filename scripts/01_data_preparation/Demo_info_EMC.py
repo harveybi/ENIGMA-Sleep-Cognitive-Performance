@@ -11,7 +11,7 @@ pd.set_option("display.width", None)
 
 # %%
 data_save_path = PROJECT_ROOT + '/Data/'  # where the data is saved
-results_path = PROJECT_ROOT + f'/Code/Out-of-sample_validation/Results/AutoGluon/EMC/{target}/{feature_comb}/'  # where the results will be saved
+results_path = PROJECT_ROOT + '/Code/Out-of-sample_validation/Results/AutoGluon/EMC/'  # where the results will be saved
 
 
 def describe_and_count(df):

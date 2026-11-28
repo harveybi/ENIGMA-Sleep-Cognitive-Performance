@@ -7,7 +7,7 @@ results_path = PROJECT_ROOT + '/Results/XGBoost/'
 model_save_path = PROJECT_ROOT + '/Code/Out-of-sample_validation/models/XGBoost/'
 
 # %%
-target_list = ['Memory', 'Memory_rgo_age', 'Stroop', 'Stroop_rgo_age']
+target_list = ['Memory', 'Stroop']
 feature_list = ['Sleep', 'Cov', 'Sleep_Cov', 'Sleep_Shuffle_Cov',
                 'Brain', 'Sleep_Cov_Brain', 'Sleep_Cov_Brain_Shuffle',
                 'Sleep_APOE', 'Sleep_APOE_Shuffle', 'Sleep_Cov_APOE', 'Sleep_Cov_APOE_Shuffle',
@@ -16,9 +16,6 @@ feature_list = ['Sleep', 'Cov', 'Sleep_Cov', 'Sleep_Shuffle_Cov',
 # %%
 for feature in feature_list:
     for target in target_list:
-        # Check condition: if the target contains '_rgo_age', limit the features
-        if '_rgo_age' in target and feature not in ['Sleep_Cov', 'Sleep_Cov_Brain']:
-            continue  # Skip this iteration if the feature is not allowed
 
         original_model_folder = results_path + target + '/SHIP_Trend_htcondor/' + feature
         save_model_folder = model_save_path + target + '/' + feature + '/'
@@ -46,14 +43,5 @@ for feature in feature_list:
         os.system('cp ' + original_preprocessor_file + ' ' + save_preprocessor_file)
         os.system('cp ' + original_cat_file + ' ' + save_cat_file)
 
-        if '_rgo_age' in target:
-            original_age_lr_file = original_model_folder + '/whole_age_lr.pkl'
-            original_age_poly_file = original_model_folder + '/whole_age_poly.pkl'
-            save_age_lr_file = save_model_folder + 'whole_age_lr.pkl'
-            save_age_poly_file = save_model_folder + 'whole_age_poly.pkl'
-
-            # copy age files
-            os.system('cp ' + original_age_lr_file + ' ' + save_age_lr_file)
-            os.system('cp ' + original_age_poly_file + ' ' + save_age_poly_file)
 
         print(f'Copied model and preprocessor for target: {target}, feature: {feature}')

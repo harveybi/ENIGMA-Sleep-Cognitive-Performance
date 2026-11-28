@@ -42,11 +42,9 @@ Sleep = feature_lists[0]
 Cov = feature_lists[1]
 APOE4 = feature_lists[2]
 TIV = feature_lists[3]
-Thickness_DK = feature_lists[4]
-Thickness_Schaefer = feature_lists[5]
-Area_DK = feature_lists[6]
-Area_Schaefer = feature_lists[7]
-Subcortical = feature_lists[8]
+Thickness_Schaefer = feature_lists[4]
+Area_Schaefer = feature_lists[5]
+Subcortical = feature_lists[6]
 
 MODEL_DIR = Path(PROJECT_ROOT + "/Code/Out-of-sample_validation/models")
 MODEL  = "AutoGluon"  # 'AutoGluon' or 'XGBoost'
@@ -81,14 +79,12 @@ LABEL_REPLACEMENTS = {
 }
 
 TARGETS_BY_SITE = {
-    'VETSA':   ['Stroop', 'Memory_Digit', 'Memory_Letter', 'Stroop_rgo_age',
-                'Memory_Digit_rgo_age', 'Memory_Letter_rgo_age'],
-    'EMC':     ['Stroop', 'Stroop_rgo_age'],
-    'Liege':   ['Stroop', 'Memory', 'Stroop_rgo_age', 'Memory_rgo_age'],
-    'KI':      ['Memory', 'Memory_rgo_age'],
-    'Pitts':   ['Executive', 'Memory_Letter', 'Memory_Spatial', 'Executive_rgo_age',
-                'Memory_Letter_rgo_age', 'Memory_Spatial_rgo_age'],
-    'Juelich': ['Memory_Letter', 'Memory_Spatial', 'Memory_Letter_rgo_age', 'Memory_Spatial_rgo_age'],
+    'VETSA':   ['Stroop', 'Memory_Digit', 'Memory_Letter'],
+    'EMC':     ['Stroop'],
+    'Liege':   ['Stroop', 'Memory'],
+    'KI':      ['Memory'],
+    'Pitts':   ['Memory_Letter', 'Memory_Spatial'],
+    'Juelich': ['Memory_Letter', 'Memory_Spatial'],
 }
 
 # Feature ordering mode: 'train' | 'cohort' | 'none'
@@ -100,8 +96,8 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 # --- Build canonical group sets ---
 SLEEP_SET = set(Sleep)
 COV_SET = set(Cov)
-THICKNESS_SET = set(Thickness_DK) | set(Thickness_Schaefer)
-AREA_SET = set(Area_DK) | set(Area_Schaefer)
+THICKNESS_SET = set(Thickness_Schaefer)
+AREA_SET = set(Area_Schaefer)
 SUBCORT_SET = set(Subcortical)
 
 GROUP_SETS = {
@@ -193,9 +189,6 @@ def reindex_explanation(exp: shap.Explanation,
     )
 
 def pretty_target_label(t: str) -> str:
-    if t.endswith('_rgo_age'):
-        base = t[:-8].replace('_', ' ')
-        return f"{base} (regress out age)"
     return t.replace('_', ' ')
 
 def concrete_target_for_site(site: str, target_type: str) -> str:
@@ -203,10 +196,9 @@ def concrete_target_for_site(site: str, target_type: str) -> str:
         return target_type
     options = TARGETS_BY_SITE.get(site, [])
     if target_type == 'Stroop':
-        prefix = 'Executive' if site == 'Pitts' else 'Stroop'
-        choices = [t for t in options if t.startswith(prefix) and not t.endswith('_rgo_age')]
+        choices = [t for t in options if t.startswith('Stroop')]
     else:
-        choices = [t for t in options if ('Memory' in t) and not t.endswith('_rgo_age')]
+        choices = [t for t in options if 'Memory' in t]
     return choices[0] if choices else target_type
 
 def feature_group(name: str) -> str:

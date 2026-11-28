@@ -6,7 +6,7 @@ table. Most scripts have no command-line arguments; settings are constants at th
 | Script | Purpose |
 |---|---|
 | `cp_Results2Results_making.py` | Collect the cross-validation scores into `Code/Results_making/model_results/` |
-| `single_model_results_stats.py`, `cross_model_results_stats.py`, `all_model_feature_stats.py` | Corrected resampled t-tests and performance tables for the Greifswald cohort |
+| `all_model_feature_stats.py` | Performance tables for the Greifswald cohort |
 | `OOCV_model_feature_stats.py` | Performance tables for the external cohorts |
 | `supp_table_rows_no_DK.py` | Rows of Supplementary Tables 3–4 and 10–23 for the AutoGluon models with brain morphometry |
 | `new_plot_single_model_results_no_DK.py`, `..._APOE.py` | AutoGluon performance by feature set |

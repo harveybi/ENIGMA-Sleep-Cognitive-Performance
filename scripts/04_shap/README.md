@@ -10,5 +10,6 @@
 | `external/<cohort>/SHAP-IQ_AutoGluon_<cohort>.py`, `..._htcondor_no_DK.py` | SHAP-IQ in each external cohort | `new_autogluon`, `gpu_autogluon` |
 | `external/rename_shap_explanation_shap-iq_ivs.py` | Rename saved SHAP and SHAP-IQ files to the common naming | any |
 
-Arguments: `<feature_set> <target>`. The SHAP-IQ scripts distribute the computation over
+For Rotterdam, `external/EMC/` holds the SHAP-IQ script of the models with demographics and
+sleep. Arguments: `<feature_set> <target>`. The SHAP-IQ scripts distribute the computation over
 HTCondor with `joblib-htcondor`. Wrappers and generators: `hpc/condor/04_shap/`.

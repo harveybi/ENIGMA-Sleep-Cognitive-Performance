@@ -31,17 +31,12 @@ output_dir="${ENIGMA_SLEEP_ROOT}/Code/Out-of-sample_validation/condor_outputs/SH
 error_dir="${ENIGMA_SLEEP_ROOT}/Code/Out-of-sample_validation/condor_errors/SHAP-IQ/KI"
 
 # Define the list of feature combinations, zscore cases, and targets
-feature_combs=("Sleep" "Cov" "Sleep_Cov" "Sleep_Shuffle_Cov" "Brain" "Sleep_Cov_Brain" "Sleep_Cov_Brain_Shuffle" "Sleep_APOE" "Sleep_APOE_Shuffle" "Sleep_Cov_APOE" "Sleep_Cov_APOE_Shuffle" "Sleep_Cov_Brain_APOE" "Sleep_Cov_Brain_APOE_Shuffle")
-targets=("Memory" "Memory_rgo_age")
+feature_combs=("Sleep" "Cov" "Sleep_Cov" "Sleep_Shuffle_Cov" "Sleep_APOE" "Sleep_APOE_Shuffle" "Sleep_Cov_APOE" "Sleep_Cov_APOE_Shuffle")
+targets=("Memory")
 
 # Loop through each combination of feature_comb, zscore_case, and target
 for target in "${targets[@]}"; do
   for feature_comb in "${feature_combs[@]}"; do
-    # Apply condition: if the target contains '_rgo_age', limit the features
-    if [[ "$target" == *_rgo_age ]] && [[ "$feature_comb" != "Sleep_Cov" && "$feature_comb" != "Sleep_Cov_Brain" ]]; then
-      continue # Skip this iteration
-    fi
-
     echo "arguments = ${feature_comb} ${target}" >> $submit_file  # Here, use the num_cores variable
     echo "log       = ${log_dir}/${target}_${feature_comb}.log" >> $submit_file
     echo "output    = ${output_dir}/${target}_${feature_comb}.out" >> $submit_file

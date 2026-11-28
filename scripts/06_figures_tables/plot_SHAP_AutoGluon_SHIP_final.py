@@ -14,7 +14,6 @@ import numpy as np
 import matplotlib.pyplot as plt
 import shap
 import pickle
-from joblib import load
 from datetime import datetime
 
 import matplotlib as mpl
@@ -50,8 +49,6 @@ parser.add_argument('target', type=str, help='''Name of the target to be predict
     Available targets are:
     - Stroop: Stroop_Test
     - Memory: Memory_Test
-    - Stroop_rgo_age: Stroop_rgo_age
-    - Memory_rgo_age: Memory_rgo_age
 ''')
 
 args = parser.parse_args()
@@ -76,9 +73,7 @@ APOE4 = ['APOE4']
 TIV = 'EstimatedTotalIntraCranialVol'
 
 columns = df_SHIP.columns.tolist()
-Thickness_DK = columns[columns.index('lh_bankssts_thickness'):columns.index('rh_insula_thickness') + 1]
 Thickness_Schaefer = columns[columns.index('LH_Vis_1_thickness'):columns.index('RH_Default_pCunPCC_9_thickness') + 1]
-Area_DK = columns[columns.index('lh_bankssts_area'):columns.index('rh_insula_area') + 1]
 Area_Schaefer = columns[columns.index('LH_Vis_1_area'):columns.index('RH_Default_pCunPCC_9_area') + 1]
 Subcortical = columns[columns.index('Left-Lateral-Ventricle'):columns.index('CC_Anterior') + 1]
 
@@ -89,22 +84,20 @@ X_dict = {
     'Cov': Cov,
     'Sleep_Cov': Sleep + Cov,
     'Sleep_Shuffle_Cov': Sleep + Cov,
-    'Brain': Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical,
-    'Sleep_Cov_Brain': Sleep + Cov + Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical,
-    'Sleep_Cov_Brain_Shuffle': Sleep + Cov + Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical,
+    'Brain': Thickness_Schaefer + Area_Schaefer + Subcortical,
+    'Sleep_Cov_Brain': Sleep + Cov + Thickness_Schaefer + Area_Schaefer + Subcortical,
+    'Sleep_Cov_Brain_Shuffle': Sleep + Cov + Thickness_Schaefer + Area_Schaefer + Subcortical,
     'Sleep_APOE': Sleep + APOE4,
     'Sleep_APOE_Shuffle': Sleep + APOE4,
     'Sleep_Cov_APOE': Sleep + Cov + APOE4,
     'Sleep_Cov_APOE_Shuffle': Sleep + Cov + APOE4,
-    'Sleep_Cov_Brain_APOE': Sleep + Cov + Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical + APOE4,
-    'Sleep_Cov_Brain_APOE_Shuffle': Sleep + Cov + Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical + APOE4
+    'Sleep_Cov_Brain_APOE': Sleep + Cov + Thickness_Schaefer + Area_Schaefer + Subcortical + APOE4,
+    'Sleep_Cov_Brain_APOE_Shuffle': Sleep + Cov + Thickness_Schaefer + Area_Schaefer + Subcortical + APOE4
 }
 
 y_dict = {
     'Stroop': 'Stroop_Test',
     'Memory': 'Memory_Test',
-    'Stroop_rgo_age': 'Stroop_rgo_age',
-    'Memory_rgo_age': 'Memory_rgo_age'
 }
 
 X = X_dict[feature_comb]

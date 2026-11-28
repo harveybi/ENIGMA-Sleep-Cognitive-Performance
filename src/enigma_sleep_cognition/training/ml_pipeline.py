@@ -18,7 +18,7 @@ from scipy.stats import spearmanr
 import xgboost as xgb
 
 import joblib
-from joblib import dump, load, Parallel, delayed
+from joblib import dump, Parallel, delayed
 
 import shap
 import time

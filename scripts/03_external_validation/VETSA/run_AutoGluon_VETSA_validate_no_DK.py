@@ -37,9 +37,6 @@ def main():
     # Loop over the feature combinations and run the script
     for feature in feature_combines:
         for target in targets:
-            # Check condition: if the target contains '_rgo_age', limit the features
-            if '_rgo_age' in target and feature not in ['Sleep_Cov', 'Sleep_Cov_Brain']:
-                continue  # Skip this iteration if the feature is not allowed
 
             # Define the log file path
             log_file = os.path.join(log_dir, f'{target}_{feature}_log.txt')

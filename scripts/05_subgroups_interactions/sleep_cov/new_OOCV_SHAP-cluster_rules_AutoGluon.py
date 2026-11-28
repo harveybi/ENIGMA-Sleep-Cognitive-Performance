@@ -47,7 +47,7 @@ from skrules import SkopeRules
 from cluster_explorer import Explainer as CE_explainer  # noqa: F401
 
 import umap.umap_ as umap
-from joblib import dump, load  # noqa: F401
+from joblib import dump
 
 import warnings
 warnings.filterwarnings("ignore", category=FutureWarning)
@@ -141,39 +141,18 @@ with open(feature_lists_path, 'rb') as f:
 
 Sleep              = feature_lists[0]
 Cov                = feature_lists[1]
-APOE4              = feature_lists[2]
-TIV                = feature_lists[3]
-Thickness_DK       = feature_lists[4]
-Thickness_Schaefer = feature_lists[5]
-Area_DK            = feature_lists[6]
-Area_Schaefer      = feature_lists[7]
-Subcortical        = feature_lists[8]
-targets            = feature_lists[9]  # noqa: F841
+targets            = feature_lists[7]  # noqa: F841
 
 sleep_dur_cols = ['PSG_Sleep_Dur', 'Self_Sleep_Dur']
 sleep_eff_cols = ['PSG_Sleep_Eff', 'Self_Sleep_Eff']
 
 X_dict = {
-    'Sleep': Sleep,
-    'Cov': Cov,
-    'Sleep_Cov': Sleep + Cov,
-    'Sleep_Shuffle_Cov': Sleep + Cov,
-    'Brain': Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical,
-    'Sleep_Cov_Brain': Sleep + Cov + Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical,
-    'Sleep_Cov_Brain_Shuffle': Sleep + Cov + Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical,
-    'Sleep_APOE': Sleep + APOE4,
-    'Sleep_APOE_Shuffle': Sleep + APOE4,
-    'Sleep_Cov_APOE': Sleep + Cov + APOE4,
-    'Sleep_Cov_APOE_Shuffle': Sleep + Cov + APOE4,
-    'Sleep_Cov_Brain_APOE': Sleep + Cov + Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical + APOE4,
-    'Sleep_Cov_Brain_APOE_Shuffle': Sleep + Cov + Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical + APOE4
+    'Sleep_Cov': Sleep + Cov
 }
 
 y_dict = {
     'Stroop': 'Stroop_Test',
     'Memory': 'Memory_Test',
-    'Stroop_rgo_age': 'Stroop_rgo_age',
-    'Memory_rgo_age': 'Memory_rgo_age'
 }
 
 X = X_dict[feature_comb]
@@ -253,39 +232,19 @@ df_Juelich_SD['APOE4'] = None
 # ==========================
 # Dataset preprocessing
 # ==========================
-def prep(df, rs=33):
+def prep(df):
     df = df.copy()
 
     # unit conversion
     df = utils.convert_units(df, sleep_dur_cols, sleep_eff_cols)
 
-    # brain-size normalisation
-    for g in [Thickness_DK, Thickness_Schaefer, Area_DK, Area_Schaefer]:
-        df[g] = df[g].div(df[g].sum(axis=1), axis=0)
-    df[Subcortical] = df[Subcortical].div(df['EstimatedTotalIntraCranialVol'], axis=0)
-
     # memory score → %
     if 'Memory_Test' in df.columns:
         df['Memory_Test'] = df['Memory_Test'] / 16 * 100
 
-    # optional shuffles (still respect feature_comb)
-    r = dict(frac=1, random_state=rs)
-    if feature_comb in ['Sleep_Shuffle_Cov', 'Sleep_Shuffle_Cov_Subcor',
-                        'Sleep_Shuffle_Subcor']:
-        df[Sleep] = df[Sleep].sample(**r).reset_index(drop=True)
-    if feature_comb in ['Sleep_Cov_Subcor_Shuffle', 'Cov_Subcor_Shuffle']:
-        df[Subcortical] = df[Subcortical].sample(**r).reset_index(drop=True)
-    if feature_comb in ['Cov_Brain_Shuffle', 'Sleep_Cov_Brain_Shuffle']:
-        for g in [Thickness_DK, Thickness_Schaefer, Area_DK, Area_Schaefer, Subcortical]:
-            df[g] = df[g].sample(**r).reset_index(drop=True)
-    if 'APOE_Shuffle' in feature_comb:
-        df[APOE4] = df[APOE4].sample(**r).reset_index(drop=True)
-
     # dtypes
     df[['SEX', 'APOE4']] = df[['SEX', 'APOE4']].astype('category')
-    float_cols = (Sleep + ['Depression_score', 'Age_at_Scan', 'BMI', TIV] +
-                  Thickness_DK + Thickness_Schaefer +
-                  Area_DK + Area_Schaefer + Subcortical)
+    float_cols = (Sleep + ['Depression_score', 'Age_at_Scan', 'BMI'])
     df[float_cols] = df[float_cols].astype('float64')
 
     return df

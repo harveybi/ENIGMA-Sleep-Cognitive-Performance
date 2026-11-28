@@ -53,7 +53,7 @@ Each folder under `scripts/` has a README that lists its scripts in the order th
 | `..._Shuffle` | negative-control feature sets with shuffled sleep or brain features |
 | `..._APOE` | feature sets that add APOE-ε4 carriership |
 | `Stroop`, `Memory` | Stroop test score and memory test score |
-| `_no_DK` in a file name | script for the feature sets with brain morphometry (Schaefer atlas and ASEG volumes), as reported in the manuscript; scripts without this suffix were used for the feature sets without brain morphometry |
+| `_no_DK` in a file name | AutoGluon script for the feature sets with brain morphometry (Schaefer atlas and ASEG volumes); the AutoGluon scripts without this suffix handle the feature sets without brain morphometry |
 | `OOCV` | out-of-cohort validation |
 
 ## Requirements
@@ -126,8 +126,8 @@ jobs call the matching `run_*.sh` wrapper. The wrapper activates the conda envir
 starts the Python script. The submit files use `getenv = True`, so the variables above have
 to be set in the shell that submits the jobs.
 
-The Rotterdam cohort was analysed at the site by the local team, with adapted copies of these
-scripts; only summary results were returned. Those copies are not part of the repository.
+The scripts with `EMC` in their name were run at the Rotterdam site by the local team; only
+summary results were returned.
 
 ## Data availability
 

@@ -16,7 +16,7 @@ from julearn.models import register_model
 from scipy.stats import spearmanr
 
 import joblib
-from joblib import dump, load, Parallel, delayed, parallel_config
+from joblib import dump, Parallel, delayed, parallel_config
 from joblib_htcondor import register_htcondor
 
 import shap

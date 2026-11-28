@@ -129,8 +129,7 @@ from autogluon.tabular import TabularPredictor
 with open(project_root / 'feature_lists.pkl', 'rb') as f:
     feature_lists = pickle.load(f)
 Sleep, Cov = feature_lists[0], feature_lists[1]
-Thickness_DK, Thickness_Schaefer = feature_lists[4], feature_lists[5]
-Area_DK, Area_Schaefer, Subcortical = feature_lists[6], feature_lists[7], feature_lists[8]
+Thickness_Schaefer, Area_Schaefer, Subcortical = feature_lists[4], feature_lists[5], feature_lists[6]
 X_model = Sleep + Cov + Thickness_Schaefer + Area_Schaefer + Subcortical
 if X_model != X:
     raise ValueError('feature_lists.pkl does not give the 844 Sleep_Cov_Brain features in the package order.')
@@ -343,7 +342,6 @@ def plot_interaction_network(s1, r1, s2, r2, feature_names, blocks, node_max, ti
     plt.savefig(out_svg, bbox_inches="tight")
     plt.show(); plt.close()
     print(f"saved {out} (+ .svg)")
-
 
 
 # %%

@@ -31,7 +31,7 @@ output_dir="${ENIGMA_SLEEP_ROOT}/Code/AutoGluon/condor_outputs/SHIP/CV"
 error_dir="${ENIGMA_SLEEP_ROOT}/Code/AutoGluon/condor_errors/SHIP/CV"
 
 # Define the list of feature combinations, zscore cases, and targets
-feature_combs=("Sleep_APOE" "Sleep_APOE_Shuffle" "Sleep_Cov_APOE" "Sleep_Cov_APOE_Shuffle" "Cov_APOE" "Cov_APOE_Shuffle" "Brain_APOE" "Brain_APOE_Shuffle" "Subcor_APOE" "Subcor_APOE_Shuffle" "Sleep_Cov_Brain_APOE" "Sleep_Cov_Brain_APOE_Shuffle" "Sleep_Cov_Subcor_APOE" "Sleep_Cov_Subcor_APOE_Shuffle")
+feature_combs=("Sleep_APOE" "Sleep_APOE_Shuffle" "Sleep_Cov_APOE" "Sleep_Cov_APOE_Shuffle")
 targets=("Stroop" "Memory")
 
 # Loop through each combination of feature_comb, zscore_case, and target

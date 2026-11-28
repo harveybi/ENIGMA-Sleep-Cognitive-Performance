@@ -7,7 +7,7 @@ results_path = PROJECT_ROOT + '/Results/AutoGluon/'
 model_save_path = PROJECT_ROOT + '/Code/Out-of-sample_validation/models/AutoGluon/'
 
 # %%
-target_list = ['Memory', 'Memory_rgo_age', 'Stroop', 'Stroop_rgo_age']
+target_list = ['Memory', 'Stroop']
 feature_list = ['Sleep', 'Cov', 'Sleep_Cov', 'Sleep_Shuffle_Cov',
                 'Brain', 'Sleep_Cov_Brain', 'Sleep_Cov_Brain_Shuffle',
                 'Sleep_APOE', 'Sleep_APOE_Shuffle', 'Sleep_Cov_APOE', 'Sleep_Cov_APOE_Shuffle',
@@ -16,9 +16,6 @@ feature_list = ['Sleep', 'Cov', 'Sleep_Cov', 'Sleep_Shuffle_Cov',
 # %%
 for feature in feature_list:
     for target in target_list:
-        # Check condition: if the target contains '_rgo_age', limit the features
-        if '_rgo_age' in target and feature not in ['Sleep_Cov', 'Sleep_Cov_Brain']:
-            continue  # Skip this iteration if the feature is not allowed
 
         shap_path = model_save_path + target + '/' + feature + '/SHAP/'
 

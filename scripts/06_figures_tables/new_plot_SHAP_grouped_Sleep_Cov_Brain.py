@@ -90,14 +90,12 @@ SITE_LABEL = {
 }
 
 TARGETS_BY_SITE = {
-    'VETSA':   ['Stroop', 'Memory_Digit', 'Memory_Letter', 'Stroop_rgo_age',
-                'Memory_Digit_rgo_age', 'Memory_Letter_rgo_age'],
-    'EMC':     ['Stroop', 'Stroop_rgo_age'],
-    'Liege':   ['Stroop', 'Memory', 'Stroop_rgo_age', 'Memory_rgo_age'],
-    'KI':      ['Memory', 'Memory_rgo_age'],
-    'Pitts':   ['Executive', 'Memory_Letter', 'Memory_Spatial', 'Executive_rgo_age',
-                'Memory_Letter_rgo_age', 'Memory_Spatial_rgo_age'],
-    'Juelich': ['Memory_Letter', 'Memory_Spatial', 'Memory_Letter_rgo_age', 'Memory_Spatial_rgo_age'],
+    'VETSA':   ['Stroop', 'Memory_Digit', 'Memory_Letter'],
+    'EMC':     ['Stroop'],
+    'Liege':   ['Stroop', 'Memory'],
+    'KI':      ['Memory'],
+    'Pitts':   ['Memory_Letter', 'Memory_Spatial'],
+    'Juelich': ['Memory_Letter', 'Memory_Spatial'],
 }
 
 PLOT_DIR = "plots_grouped_41" if FEATURE_COMB == "Sleep_Cov_Brain" else "plots_grouped_8"
@@ -218,9 +216,6 @@ def reindex_explanation(exp: shap.Explanation,
     )
 
 def pretty_target_label(t: str) -> str:
-    if t.endswith('_rgo_age'):
-        base = t[:-8].replace('_', ' ')
-        return f"{base} (regress out age)"
     return t.replace('_', ' ')
 
 def concrete_target_for_site(site: str, target_type: str) -> str:
@@ -228,10 +223,9 @@ def concrete_target_for_site(site: str, target_type: str) -> str:
         return target_type
     options = TARGETS_BY_SITE.get(site, [])
     if target_type == 'Stroop':
-        prefix = 'Executive' if site == 'Pitts' else 'Stroop'
-        choices = [t for t in options if t.startswith(prefix) and not t.endswith('_rgo_age')]
+        choices = [t for t in options if t.startswith('Stroop')]
     else:
-        choices = [t for t in options if ('Memory' in t) and not t.endswith('_rgo_age')]
+        choices = [t for t in options if 'Memory' in t]
     return choices[0] if choices else target_type
 
 def load_mapping(mapping_file: Path, feature_names: List[str]) -> pd.DataFrame:

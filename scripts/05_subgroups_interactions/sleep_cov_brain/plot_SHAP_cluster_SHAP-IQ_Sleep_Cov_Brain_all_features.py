@@ -194,7 +194,6 @@ def load_inputs(target):
     return data
 
 
-
 def analysis_parameters():
     return {
         'n_features': 844, 'clustering_representation': 'feature_shap', 'random_state': 42, 'k': cluster_numbers, 'reference_count': n_references,
@@ -207,7 +206,6 @@ def analysis_parameters():
                 'selection': 'Smallest k with Gap(k) >= Gap(k+1) - SE(k+1); otherwise maximum Gap'},
         'umap': {'n_neighbors': 40, 'min_dist': 0.1, 'metric': 'euclidean', 'random_state': 42},
     }
-
 
 
 # %%
@@ -256,7 +254,6 @@ def fit_candidate(values, algorithm, k, seed):
     return labels, result
 
 
-
 def cluster_metrics(values, labels, result):
     validate_feature_matrix(values)
     result = dict(result)
@@ -273,7 +270,6 @@ def cluster_metrics(values, labels, result):
                           davies_bouldin=float(davies_bouldin_score(values, labels)),
                           negative_silhouette_fraction=float((samples < 0).mean()))
     return result, samples
-
 
 
 def gap_suggestion(rows):
@@ -325,7 +321,6 @@ def plot_candidate(values, labels, samples, names, title, output_path, show):
     fig.suptitle(title, fontsize=16)
     fig.subplots_adjust(bottom=0.30, top=0.94)
     save_figure(fig, output_path, 'diagnostics', show)
-
 
 
 def plot_four_metrics(table, target, output_path, show):
@@ -392,7 +387,6 @@ def plot_exploration(rows, labels, coordinates, target, output_path, show):
             fig.suptitle(f'{target} | {algorithm} | Shared {method} coordinates; visualization only')
             fig.tight_layout(rect=[0, 0, 1, 0.965])
             save_figure(fig, output_path, f'{algorithm}_{method}_comparison', show)
-
 
 
 # %%
@@ -600,7 +594,6 @@ def explore(data, output_path, target, show):
         'elapsed_seconds_this_invocation': time.monotonic() - started,
         'peak_memory_mb': resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024,
         'interpretation': 'Exploratory segmentation of saved SHAP profiles; two-dimensional islands alone do not establish clusters.'})
-
 
 
 def require_exploration(data, output_path):
@@ -863,7 +856,6 @@ def consistency(data, output_path, target, show):
     print(f'Consistency figures added for {len(masks)} participant sets under {stage_path}', flush=True)
 
 
-
 # %%
 def rule_mask(values, rule, feature_names):
     """Evaluate structured rule terms without rounding or executing rule text."""
@@ -912,7 +904,6 @@ def plot_rule_summary(main_table, target, stage_path, show, space='original-feat
     fig.suptitle(f'{target} | Rules in 844-dimensional {space}')
     fig.tight_layout()
     save_figure(fig, stage_path, 'rule_fidelity_and_coverage', show)
-
 
 
 def write_report(output_path, target):
@@ -993,7 +984,6 @@ def write_report(output_path, target):
         seconds = report.get('elapsed_seconds', report.get('elapsed_seconds_this_invocation'))
         lines.append(f'| {stage} | {seconds:.2f} | {report["peak_memory_mb"]:.2f} |')
     (output_path / 'analysis_report.md').write_text('\n'.join(lines) + '\n')
-
 
 
 def rules(data, output_path, target, show):
@@ -1123,7 +1113,6 @@ def rules(data, output_path, target, show):
     write_report(output_path, target)
 
 
-
 def parse_args():
     parser = argparse.ArgumentParser(description='Cluster all 844 signed feature SHAP values and summarize saved SHAP-IQ for SHIP.')
     parser.add_argument('feature_comb', choices=['Sleep_Cov_Brain'])
@@ -1142,7 +1131,6 @@ def parse_args():
     return args
 
 
-
 def main():
     args = parse_args()
     with threadpool_limits(limits=1):
@@ -1158,7 +1146,6 @@ def main():
             consistency(data, output_path, args.target, args.show)
         else:
             rules(data, output_path, args.target, args.show)
-
 
 
 # %%

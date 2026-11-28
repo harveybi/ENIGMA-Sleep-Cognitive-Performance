@@ -1,15 +1,13 @@
 from enigma_sleep_cognition.paths import HTCONDOR_POOL
 import os
 import shutil
-import copy
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-from sklearn.preprocessing import StandardScaler, PolynomialFeatures, OneHotEncoder
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
 from sklearn.compose import ColumnTransformer
-from sklearn.linear_model import LinearRegression
 from sklearn.metrics import r2_score, root_mean_squared_error, mean_absolute_error, make_scorer
 from sklearn.model_selection import KFold, RepeatedKFold, StratifiedKFold, RepeatedStratifiedKFold, GridSearchCV, cross_val_score
 
@@ -38,9 +36,6 @@ class AdMLPipeline:
         self.num_cores = num_cores
         self.save_path = save_path
         self.model = model
-        self.rgo_age = False
-        self.whole_age_poly = None
-        self.whole_age_lr = None
 
     def generate_kfold_finalized(self, y=None, n_splits=5, random_state=0, stratified=False, n_repeats=1):
         output = []
@@ -75,40 +70,8 @@ class AdMLPipeline:
         repeat_num, fold_num = repeat_fold
         cv_str = f"R{repeat_num + 1}F{fold_num + 1}"
         print(f"\nStart training for fold {cv_str}...")
-        y_train = self.df_train.iloc[train_index][self.y]
-        y_test = self.df_train.iloc[test_index][self.y]
-
         train_data = self.df_train.iloc[train_index]
         test_data = self.df_train.iloc[test_index]
-
-        if self.rgo_age:
-            age_train = self.df_train.iloc[train_index]['Age_at_Scan'].values.reshape(-1, 1)
-            age_test = self.df_train.iloc[test_index]['Age_at_Scan'].values.reshape(-1, 1)
-
-            # y_train = train_data[self.y]
-            # y_test = test_data[self.y]
-
-            # Create polynomial features
-            poly = PolynomialFeatures(degree=2)  # You can adjust the degree as necessary
-            age_train_poly = poly.fit_transform(age_train)
-            age_test_poly = poly.transform(age_test)
-
-            # Fit a linear model to remove age effect
-            lr = LinearRegression()
-            lr.fit(age_train_poly, y_train)
-
-            # print the r2 score of the linear regression model on train and test data
-            print(f"\nLinear regression model r2 score on train data: {lr.score(age_train_poly, y_train)}")
-            print(f"Linear regression model r2 score on test data: {lr.score(age_test_poly, y_test)}")
-
-            # Predict and remove age-related effects from the target
-            y_train = y_train - lr.predict(age_train_poly)
-            y_test = y_test - lr.predict(age_test_poly)
-
-            train_data.loc[:, self.y] = y_train
-            test_data.loc[:, self.y] = y_test
-            # train_data[self.y] = y_train
-            # test_data[self.y] = y_test
 
         # Model training, AutoGluon
         print('\nStart training for fold ' + cv_str + '...')
@@ -187,16 +150,6 @@ class AdMLPipeline:
             cv_splitter = self.generate_kfold_finalized(y=None, n_splits=5, random_state=42, stratified=False,
                                                         n_repeats=10)  # n_repeats=10
 
-        if 'Age_at_Scan' in self.X and 'rgo_age' in self.y:
-            if 'Stroop_Test' in self.y:
-                self.y = 'Stroop_Test'
-            elif 'Memory_Test' in self.y:
-                self.y = 'Memory_Test'
-
-            self.rgo_age = True
-
-            self.X = copy.deepcopy(self.X)
-            self.X.remove('Age_at_Scan')
 
         # execute the autogluon_cross_val_iteration one by one
         performance_dfs = None
@@ -246,35 +199,6 @@ class AdMLPipeline:
         if os.path.exists(predictor_save_path):
             shutil.rmtree(predictor_save_path)
 
-        if 'Age_at_Scan' in self.X and 'rgo_age' in self.y:
-            if 'Stroop_Test' in self.y:
-                self.y = 'Stroop_Test'
-            elif 'Memory_Test' in self.y:
-                self.y = 'Memory_Test'
-
-            self.rgo_age = True
-            # self.X.remove('Age_at_Scan')
-            self.X = copy.deepcopy(self.X)
-            self.X.remove('Age_at_Scan')
-
-        if self.rgo_age:
-            y_train = self.df_train[self.y]
-            age_train = self.df_train['Age_at_Scan'].values.reshape(-1, 1)
-
-            # Create polynomial features
-            self.whole_age_poly = PolynomialFeatures(degree=2)
-            age_train_poly = self.whole_age_poly.fit_transform(age_train)
-
-            self.whole_age_lr = LinearRegression()
-            self.whole_age_lr.fit(age_train_poly, y_train)
-
-            y_train = y_train - self.whole_age_lr.predict(age_train_poly)
-
-            self.df_train[self.y] = y_train
-
-            # save the preprocessor
-            joblib.dump(self.whole_age_poly, self.save_path + 'whole_age_poly.pkl')
-            joblib.dump(self.whole_age_lr, self.save_path + 'whole_age_lr.pkl')
 
         # ------------------- No HTCondor parallelization version -------------------
         self.model = TabularPredictor(
@@ -305,31 +229,11 @@ class AdMLPipeline:
 
         return self.model
 
-    def test_perform_plot(self, df_test, age_poly=None, age_lr=None,fig_title=None, scatter_color=None):
-        if 'Age_at_Scan' in self.X and 'rgo_age' in self.y:
-            self.y = self.y.replace('_rgo_age', '_Test')
-            self.rgo_age = True
-            self.X.remove('Age_at_Scan')
+    def test_perform_plot(self, df_test, fig_title=None, scatter_color=None):
 
         y_test = df_test[self.y].values
 
-        if self.rgo_age:
-            self.whole_age_poly = age_poly
-            self.whole_age_lr = age_lr
-
-            age_test = df_test['Age_at_Scan'].values.reshape(-1, 1)
-
-            age_test_poly = self.whole_age_poly.transform(age_test)
-
-            y_test = y_test - self.whole_age_lr.predict(age_test_poly)
-
-            y_true = y_test
-            df_test[self.y] = y_test
-
-            print(f"\ny_true range: {y_true.min()} - {y_true.max()}\n")
-
-        else:
-            y_true = y_test
+        y_true = y_test
 
         y_pred = self.model.predict(df_test[self.X + [self.y]])
 

@@ -27,7 +27,7 @@ from sklearn.utils.validation import check_array
 
 import umap.umap_ as umap
 
-from joblib import dump, load
+from joblib import dump
 
 import warnings
 # Ignore FutureWarning in the whole script
@@ -46,27 +46,13 @@ mpl.rcParams['font.sans-serif']  = ['Arial', 'Helvetica', 'Liberation Sans', 'De
 parser = argparse.ArgumentParser(description='SHAP-IQ for AutoGluon, SHIP_Trend dataset.')
 parser.add_argument('feature_comb', type=str, help='''Name of the feature combination to be used.
     Available combinations are:
-    - Sleep: Uses sleep features only.
-    - Cov: Uses covariates only.
     - Sleep_Cov: Uses sleep features combined with covariates.
-    - Sleep_Shuffle_Cov: Uses sleep features (shuffled) and covariates.
-    - Brain: Uses brain features only.
-    - Sleep_Cov_Brain: Uses sleep features, covariates, and brain features.
-    - Sleep_Cov_Brain_Shuffle: Uses sleep features, covariates, and brain features (shuffled).
-    - Sleep_APOE: Uses sleep features and APOE4.
-    - Sleep_APOE_Shuffle: Uses sleep features (shuffled) and APOE4.
-    - Sleep_Cov_APOE: Uses sleep features, covariates, and APOE4.
-    - Sleep_Cov_APOE_Shuffle: Uses sleep features, covariates (shuffled), and APOE4.
-    - Sleep_Cov_Brain_APOE: Uses sleep features, covariates, brain features, and APOE4.
-    - Sleep_Cov_Brain_APOE_Shuffle: Uses sleep features, covariates, brain features (shuffled), and APOE4.
 ''')
 
 parser.add_argument('target', type=str, help='''Name of the target to be predicted.
     Available targets are:
     - Stroop: Stroop_Test
     - Memory: Memory_Test
-    - Stroop_rgo_age: Stroop_rgo_age
-    - Memory_rgo_age: Memory_rgo_age
 ''')
 
 args = parser.parse_args()
@@ -87,39 +73,16 @@ Define feature lists
 """
 Sleep = ['PSG_Sleep_Dur', 'PSG_Sleep_Eff', 'Self_Sleep_Dur', 'Self_Sleep_Eff']
 Cov = ['Depression_score', 'Age_at_Scan', 'SEX', 'BMI']
-APOE4 = ['APOE4']
-TIV = 'EstimatedTotalIntraCranialVol'
-
-columns = df_SHIP.columns.tolist()
-Thickness_DK = columns[columns.index('lh_bankssts_thickness'):columns.index('rh_insula_thickness') + 1]
-Thickness_Schaefer = columns[columns.index('LH_Vis_1_thickness'):columns.index('RH_Default_pCunPCC_9_thickness') + 1]
-Area_DK = columns[columns.index('lh_bankssts_area'):columns.index('rh_insula_area') + 1]
-Area_Schaefer = columns[columns.index('LH_Vis_1_area'):columns.index('RH_Default_pCunPCC_9_area') + 1]
-Subcortical = columns[columns.index('Left-Lateral-Ventricle'):columns.index('CC_Anterior') + 1]
 
 targets = ['Stroop_Test', 'Memory_Test']
 
 X_dict = {
-    'Sleep': Sleep,
-    'Cov': Cov,
-    'Sleep_Cov': Sleep + Cov,
-    'Sleep_Shuffle_Cov': Sleep + Cov,
-    'Brain': Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical,
-    'Sleep_Cov_Brain': Sleep + Cov + Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical,
-    'Sleep_Cov_Brain_Shuffle': Sleep + Cov + Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical,
-    'Sleep_APOE': Sleep + APOE4,
-    'Sleep_APOE_Shuffle': Sleep + APOE4,
-    'Sleep_Cov_APOE': Sleep + Cov + APOE4,
-    'Sleep_Cov_APOE_Shuffle': Sleep + Cov + APOE4,
-    'Sleep_Cov_Brain_APOE': Sleep + Cov + Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical + APOE4,
-    'Sleep_Cov_Brain_APOE_Shuffle': Sleep + Cov + Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical + APOE4
+    'Sleep_Cov': Sleep + Cov
 }
 
 y_dict = {
     'Stroop': 'Stroop_Test',
     'Memory': 'Memory_Test',
-    'Stroop_rgo_age': 'Stroop_rgo_age',
-    'Memory_rgo_age': 'Memory_rgo_age'
 }
 
 X = X_dict[feature_comb]
@@ -236,22 +199,6 @@ else:
     print("Error: Loaded 'explanation' object is not a recognized SHAP Explanation object or NumPy array.")
 
 # %%
-# if 'Brain' in feature_comb, reduce the dimensions of the brain features' SHAP values
-if 'Brain' in feature_comb:
-    # Select the brain features from the DataFrame
-    brain_features = shap_df[Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical]
-
-    # Apply UMAP to reduce dimensions to 10 components
-    reducer = umap.UMAP(n_components=10, random_state=42)
-    reduced_brain_features = reducer.fit_transform(brain_features)
-    # Create a DataFrame with the reduced features
-    reduced_brain_df = pd.DataFrame(reduced_brain_features, columns=[f'UMAP_{i+1}' for i in range(10)])
-    # Concatenate the reduced features with the original DataFrame
-    shap_df = pd.concat([shap_df, reduced_brain_df], axis=1)
-    # Drop the original brain features
-    shap_df = shap_df.drop(columns=Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical)
-    # Print the new shape of the DataFrame
-    print(f"New shape of shap_df after UMAP reduction: {shap_df.shape}")
 
 # %%
 """

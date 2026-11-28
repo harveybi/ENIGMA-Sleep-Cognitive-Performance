@@ -12,7 +12,6 @@ import argparse
 import pandas as pd
 import shap
 import pickle
-from joblib import load
 from datetime import datetime
 
 import warnings
@@ -24,17 +23,9 @@ warnings.filterwarnings("ignore", category=FutureWarning)
 parser = argparse.ArgumentParser(description='SHAP for AutoGluon, SHIP_Trend dataset.')
 parser.add_argument('feature_comb', type=str, help='''Name of the feature combination to be used.
     Available combinations are:
-    - Sleep: Uses sleep features only.
-    - Cov: Uses covariates only.
-    - Sleep_Cov: Uses sleep features combined with covariates.
-    - Sleep_Shuffle_Cov: Uses sleep features (shuffled) and covariates.
     - Brain: Uses brain features only.
     - Sleep_Cov_Brain: Uses sleep features, covariates, and brain features.
     - Sleep_Cov_Brain_Shuffle: Uses sleep features, covariates, and brain features (shuffled).
-    - Sleep_APOE: Uses sleep features and APOE4.
-    - Sleep_APOE_Shuffle: Uses sleep features (shuffled) and APOE4.
-    - Sleep_Cov_APOE: Uses sleep features, covariates, and APOE4.
-    - Sleep_Cov_APOE_Shuffle: Uses sleep features, covariates (shuffled), and APOE4.
     - Sleep_Cov_Brain_APOE: Uses sleep features, covariates, brain features, and APOE4.
     - Sleep_Cov_Brain_APOE_Shuffle: Uses sleep features, covariates, brain features (shuffled), and APOE4.
 ''')
@@ -43,8 +34,6 @@ parser.add_argument('target', type=str, help='''Name of the target to be predict
     Available targets are:
     - Stroop: Stroop_Test
     - Memory: Memory_Test
-    - Stroop_rgo_age: Stroop_rgo_age
-    - Memory_rgo_age: Memory_rgo_age
 ''')
 
 args = parser.parse_args()
@@ -71,9 +60,7 @@ APOE4 = ['APOE4']
 TIV = 'EstimatedTotalIntraCranialVol'
 
 columns = df_SHIP.columns.tolist()
-Thickness_DK = columns[columns.index('lh_bankssts_thickness'):columns.index('rh_insula_thickness') + 1]
 Thickness_Schaefer = columns[columns.index('LH_Vis_1_thickness'):columns.index('RH_Default_pCunPCC_9_thickness') + 1]
-Area_DK = columns[columns.index('lh_bankssts_area'):columns.index('rh_insula_area') + 1]
 Area_Schaefer = columns[columns.index('LH_Vis_1_area'):columns.index('RH_Default_pCunPCC_9_area') + 1]
 Subcortical = columns[columns.index('Left-Lateral-Ventricle'):columns.index('CC_Anterior') + 1]
 
@@ -85,7 +72,7 @@ Data preprocessing for SHIP_Trend dataset
 1. Convert sleep measurements units
 2. Brain correction by brain size using internal data normalisation
 3. NAI_Wordlist_Test transfer to accuracy
-4. Shuffle the corresponding features when Sleep_Shuffle_Cov, Sleep_Cov_Subcor_Shuffle, Cov_Brain_Shuffle, Cov_Subcor_Shuffle
+4. Shuffle the features of the negative-control feature sets
 """
 # convert sleep measurements units
 sleep_dur_cols = ['PSG_Sleep_Dur', 'Self_Sleep_Dur']
@@ -93,45 +80,25 @@ sleep_eff_cols = ['PSG_Sleep_Eff', 'Self_Sleep_Eff']
 df_SHIP_ml = utils.convert_units(df_SHIP, sleep_dur_cols, sleep_eff_cols)
 
 # Brain correction by brain size using internal data normalisation
-df_SHIP_ml[Thickness_DK] = df_SHIP_ml[Thickness_DK].div(df_SHIP_ml[Thickness_DK].sum(axis=1), axis=0)
 df_SHIP_ml[Thickness_Schaefer] = df_SHIP_ml[Thickness_Schaefer].div(df_SHIP_ml[Thickness_Schaefer].sum(axis=1), axis=0)
-df_SHIP_ml[Area_DK] = df_SHIP_ml[Area_DK].div(df_SHIP_ml[Area_DK].sum(axis=1), axis=0)
 df_SHIP_ml[Area_Schaefer] = df_SHIP_ml[Area_Schaefer].div(df_SHIP_ml[Area_Schaefer].sum(axis=1), axis=0)
 df_SHIP_ml[Subcortical] = df_SHIP_ml[Subcortical].div(df_SHIP_ml['EstimatedTotalIntraCranialVol'], axis=0)
 
 # NAI_Wordlist_Test transfer to accuracy
 df_SHIP_ml['Memory_Test'] = df_SHIP_ml['Memory_Test'].apply(lambda x: x / 16) * 100
 
-# Shuffle the corresponding features when Sleep_Shuffle_Cov, Sleep_Cov_Subcor_Shuffle, Cov_Brain_Shuffle, Cov_Subcor_Shuffle
-if feature_comb == 'Sleep_Shuffle_Cov':
-    df_SHIP_ml[Sleep] = df_SHIP_ml[Sleep].sample(frac=1, random_state=33).reset_index(drop=True)
-if feature_comb == 'Sleep_Cov_Subcor_Shuffle':
-    df_SHIP_ml[Subcortical] = df_SHIP_ml[Subcortical].sample(frac=1, random_state=33).reset_index(drop=True)
-if feature_comb == 'Sleep_Shuffle_Cov_Subcor':
-    df_SHIP_ml[Sleep] = df_SHIP_ml[Sleep].sample(frac=1, random_state=33).reset_index(drop=True)
-if feature_comb == 'Sleep_Shuffle_Subcor':
-    df_SHIP_ml[Sleep] = df_SHIP_ml[Sleep].sample(frac=1, random_state=33).reset_index(drop=True)
-if feature_comb == 'Cov_Brain_Shuffle':
-    df_SHIP_ml[Thickness_DK] = df_SHIP_ml[Thickness_DK].sample(frac=1, random_state=33).reset_index(drop=True)
-    df_SHIP_ml[Thickness_Schaefer] = df_SHIP_ml[Thickness_Schaefer].sample(frac=1, random_state=33).reset_index(drop=True)
-    df_SHIP_ml[Area_DK] = df_SHIP_ml[Area_DK].sample(frac=1, random_state=33).reset_index(drop=True)
-    df_SHIP_ml[Area_Schaefer] = df_SHIP_ml[Area_Schaefer].sample(frac=1, random_state=33).reset_index(drop=True)
-    df_SHIP_ml[Subcortical] = df_SHIP_ml[Subcortical].sample(frac=1, random_state=33).reset_index(drop=True)
-if feature_comb == 'Cov_Subcor_Shuffle':
-    df_SHIP_ml[Subcortical] = df_SHIP_ml[Subcortical].sample(frac=1, random_state=33).reset_index(drop=True)
+# Shuffle the features of the negative-control feature sets
 if 'APOE_Shuffle' in feature_comb:
     df_SHIP_ml[APOE4] = df_SHIP_ml[APOE4].sample(frac=1, random_state=33).reset_index(drop=True)
 if feature_comb == 'Sleep_Cov_Brain_Shuffle':
-    df_SHIP_ml[Thickness_DK] = df_SHIP_ml[Thickness_DK].sample(frac=1, random_state=33).reset_index(drop=True)
     df_SHIP_ml[Thickness_Schaefer] = df_SHIP_ml[Thickness_Schaefer].sample(frac=1, random_state=33).reset_index(drop=True)
-    df_SHIP_ml[Area_DK] = df_SHIP_ml[Area_DK].sample(frac=1, random_state=33).reset_index(drop=True)
     df_SHIP_ml[Area_Schaefer] = df_SHIP_ml[Area_Schaefer].sample(frac=1, random_state=33).reset_index(drop=True)
     df_SHIP_ml[Subcortical] = df_SHIP_ml[Subcortical].sample(frac=1, random_state=33).reset_index(drop=True)
 
 columns_to_object = ['SEX', 'APOE4']
 df_SHIP_ml[columns_to_object] = df_SHIP_ml[columns_to_object].astype('category')
 
-columns_to_float = Sleep + ['Depression_score', 'Age_at_Scan', 'BMI', TIV] + Thickness_DK + Thickness_Schaefer + Area_DK + Area_Schaefer + Subcortical + targets
+columns_to_float = Sleep + ['Depression_score', 'Age_at_Scan', 'BMI', TIV] + Thickness_Schaefer + Area_Schaefer + Subcortical + targets
 df_SHIP_ml[columns_to_float] = df_SHIP_ml[columns_to_float].astype('float64')
 
 # %%
@@ -139,17 +106,9 @@ df_SHIP_ml[columns_to_float] = df_SHIP_ml[columns_to_float].astype('float64')
 Define X and y
 """
 X_dict = {
-    'Sleep': Sleep,
-    'Cov': Cov,
-    'Sleep_Cov': Sleep + Cov,
-    'Sleep_Shuffle_Cov': Sleep + Cov,
     'Brain': Thickness_Schaefer + Area_Schaefer + Subcortical,
     'Sleep_Cov_Brain': Sleep + Cov + Thickness_Schaefer + Area_Schaefer + Subcortical,
     'Sleep_Cov_Brain_Shuffle': Sleep + Cov + Thickness_Schaefer + Area_Schaefer + Subcortical,
-    'Sleep_APOE': Sleep + APOE4,
-    'Sleep_APOE_Shuffle': Sleep + APOE4,
-    'Sleep_Cov_APOE': Sleep + Cov + APOE4,
-    'Sleep_Cov_APOE_Shuffle': Sleep + Cov + APOE4,
     'Sleep_Cov_Brain_APOE': Sleep + Cov + Thickness_Schaefer + Area_Schaefer + Subcortical + APOE4,
     'Sleep_Cov_Brain_APOE_Shuffle': Sleep + Cov + Thickness_Schaefer + Area_Schaefer + Subcortical + APOE4
 }
@@ -157,8 +116,6 @@ X_dict = {
 y_dict = {
     'Stroop': 'Stroop_Test',
     'Memory': 'Memory_Test',
-    'Stroop_rgo_age': 'Stroop_rgo_age',
-    'Memory_rgo_age': 'Memory_rgo_age'
 }
 
 # %%
@@ -194,38 +151,11 @@ df_train = df_SHIP_ml
 model = TabularPredictor.load(predictor_save_path)
 
 # %%
-if 'Age_at_Scan' in X and 'rgo_age' in y:
-    whole_age_poly_saved_path = case_results_path + 'whole_age_poly.pkl'
-    whole_age_poly = load(whole_age_poly_saved_path)
 
-    whole_age_lr_saved_path = case_results_path + 'whole_age_lr.pkl'
-    whole_age_lr = load(whole_age_lr_saved_path)
-else:
-    whole_age_poly = None
-    whole_age_lr = None
-
-rgo_age = False
-if 'Age_at_Scan' in X and 'rgo_age' in y:
-    y = y.replace('_rgo_age', '_Test')
-    rgo_age = True
-    X.remove('Age_at_Scan')
 
 y_train = df_train[y].values
 
-if rgo_age:
-    age_train = df_train['Age_at_Scan'].values.reshape(-1, 1)
-
-    age_train_poly = whole_age_poly.transform(age_train)
-
-    y_train = y_train - whole_age_lr.predict(age_train_poly)
-
-    y_true = y_train
-    df_train[y] = y_train
-
-    print(f"\ny_true range: {y_true.min()} - {y_true.max()}\n")
-
-else:
-    y_true = y_train
+y_true = y_train
 
 # %%
 ag_wrapper = AutogluonWrapper(model, X)

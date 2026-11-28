@@ -1,17 +1,23 @@
 from enigma_sleep_cognition.paths import PROJECT_ROOT, REPO_ROOT
 import os
 from pathlib import Path
+import subprocess
 
 
-# Function to run the Python script using Spyder's runfile() method
-def run_script_in_spyder(script_path, feature, target, log_file):
-    with open(log_file, 'a') as log:
-        # Prepare the arguments to be passed to the script
-        args = f"{feature} {target}"
+# Function to run the Python script using subprocess
+def run_script(script_path, feature, target, log_file):
+    with open(log_file, 'a') as log:  # Open the log file in append mode
+        cmd = ["python3", script_path, feature, target]
 
         # Write a header for better log readability
         log.write(f"\n\n=== Running script for feature: {feature}, target: {target} ===\n")
-        runfile(script_path, args=args)
+
+        # Run the command and capture the output in the log file
+        try:
+            subprocess.run(cmd, stdout=log, stderr=log, check=True)
+        except subprocess.CalledProcessError as e:
+            log.write(f"\nError occurred while running: {cmd}\n")
+            log.write(str(e) + "\n")
 
 
 # Main execution
@@ -30,11 +36,9 @@ def main():
     # Loop over the feature combinations and run the script
     for feature in feature_combines:
         for target in targets:
-            if '_rgo_age' in target and feature not in ['Sleep_Cov', 'Sleep_Cov_Brain']:
-                continue  # Skip this iteration if the feature is not allowed
             log_file = os.path.join(log_dir, f'{target}_{feature}_log.txt')
             print(f'Running script for feature: {feature}, target: {target}')
-            run_script_in_spyder(script_path, feature, target, log_file)
+            run_script(script_path, feature, target, log_file)
 
 
 if __name__ == '__main__':

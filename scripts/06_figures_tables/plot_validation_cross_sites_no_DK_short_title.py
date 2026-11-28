@@ -57,21 +57,16 @@ SITE_META = {
 
 # Targets per site
 TARGETS_BY_SITE = {
-    'VETSA':   ['Stroop', 'Memory_Digit', 'Memory_Letter', 'Stroop_rgo_age',
-                'Memory_Digit_rgo_age', 'Memory_Letter_rgo_age'],
-    'EMC':     ['Stroop', 'Stroop_rgo_age'],
-    'Liege':   ['Stroop', 'Memory', 'Stroop_rgo_age', 'Memory_rgo_age'],
-    'KI':      ['Memory', 'Memory_rgo_age'],
-    'Pitts':   ['Executive', 'Memory_Letter', 'Memory_Spatial', 'Executive_rgo_age',
-                'Memory_Letter_rgo_age', 'Memory_Spatial_rgo_age'],
-    'Juelich': ['Memory_Letter', 'Memory_Spatial', 'Memory_Letter_rgo_age', 'Memory_Spatial_rgo_age'],
+    'VETSA':   ['Stroop', 'Memory_Digit', 'Memory_Letter'],
+    'EMC':     ['Stroop'],
+    'Liege':   ['Stroop', 'Memory'],
+    'KI':      ['Memory'],
+    'Pitts':   ['Memory_Letter', 'Memory_Spatial'],
+    'Juelich': ['Memory_Letter', 'Memory_Spatial'],
 }
 
 # Juelich sessions (each has its own CSV)
 JUELICH_SESSIONS = ['sess-1', 'sess-2', 'sess-SD']
-
-# rgo_age rule: allow only for these features
-ALLOWED_FOR_RGO_AGE = {'Sleep_Cov', 'Sleep_Cov_Brain'}
 
 # %%
 # -------------------------------
@@ -129,9 +124,6 @@ def read_y_true_pred(csv_path: Path, site: Optional[str]) -> tuple[np.ndarray, n
     mask = np.isfinite(y_true) & np.isfinite(y_pred)
     return y_true[mask], y_pred[mask]
 
-def is_rgo_age_target(t: str) -> bool:
-    return t.endswith('_rgo_age')
-
 def csv_path_for(site_key: str, target: str, feature: str, session: Optional[str]) -> Path:
     # no_DK: feature combinations with brain use the AutoGluon models without DK atlas
     base = Path(BASE_DIR) / (MODEL_NO_DK if 'Brain' in feature else MODEL)
@@ -157,32 +149,21 @@ def output_path_for(site_key: str,
     stem_name = f"{pretty_site}" if session is None else f"{pretty_site}_{session}"
     return out_dir / f"{stem_name}_jointplot"
 
-def is_stroop_name(site_key: str, t: str) -> bool:
-    """Pitts uses 'Executive*'; others use 'Stroop*'."""
-    return (t.startswith('Executive') if site_key == 'Pitts' else t.startswith('Stroop'))
-
 def is_memory_name(t: str) -> bool:
     return 'Memory' in t
 
 def classify_target_type(site_key: str, t: str) -> str:
     """
-    Returns one of: 'Stroop', 'Memory', 'Stroop_rgo_age', 'Memory_rgo_age'
-    Pitts uses 'Executive*' for Stroop variants.
+    Returns 'Stroop' or 'Memory'.
     """
-    is_rgo = t.endswith('_rgo_age')
-    base = t[:-8] if is_rgo else t  # strip suffix '_rgo_age'
-    if site_key == 'Pitts':
-        # Stroop-like at Pitts are 'Executive*'
-        if base.startswith('Executive'):
-            return 'Stroop_rgo_age' if is_rgo else 'Stroop'
-    # Everyone else: Stroop*
+    base = t
     if base.startswith('Stroop'):
-        return 'Stroop_rgo_age' if is_rgo else 'Stroop'
+        return 'Stroop'
     # Memory-like (anything containing 'Memory')
     if 'Memory' in base:
-        return 'Memory_rgo_age' if is_rgo else 'Memory'
+        return 'Memory'
     # Fallback (treat as Memory if unknown but contains Memory later)
-    return 'Memory_rgo_age' if is_rgo else 'Memory'
+    return 'Memory'
 
 def site_targets_for_type(site_key: str, target_type: str) -> List[str]:
     """
@@ -198,20 +179,13 @@ def site_targets_for_type(site_key: str, target_type: str) -> List[str]:
 def pretty_target_label(t: str) -> str:
     """
     'Memory_Spatial' -> 'Memory Spatial'
-    'Stroop_rgo_age' -> 'Stroop (regress out age)'
-    'Executive_rgo_age' -> 'Executive (regress out age)'
     """
-    if t.endswith('_rgo_age'):
-        base = t[:-8]               # strip '_rgo_age'
-        base_clean = base.replace('_', ' ')
-        return f"{base_clean} (regress out age)"
     return t.replace('_', ' ')
 
 def common_ylim_for_type(target_type: str, feature: str) -> Optional[Tuple[float, float]]:
     """
     Compute a common y-limit for (target_type, feature) across all sites (and Juelich sessions),
     aggregating *predicted* values from the concrete targets that belong to that type.
-    Applies the rgo_age feature gating.
     """
     ymin, ymax = np.inf, -np.inf
     found = False
@@ -220,14 +194,9 @@ def common_ylim_for_type(target_type: str, feature: str) -> Optional[Tuple[float
         if not concrete_targets:
             continue
 
-        def ok_feature_for(tname: str) -> bool:
-            return (not tname.endswith('_rgo_age')) or (feature in ALLOWED_FOR_RGO_AGE)
-
         if site_key == 'Juelich':
             for sess in JUELICH_SESSIONS:
                 for tname in concrete_targets:
-                    if not ok_feature_for(tname):
-                        continue
                     csv_p = csv_path_for(site_key, tname, feature, sess)
                     if not csv_p.exists():
                         continue
@@ -237,8 +206,6 @@ def common_ylim_for_type(target_type: str, feature: str) -> Optional[Tuple[float
                     ymin = min(ymin, yp.min()); ymax = max(ymax, yp.max()); found = True
         else:
             for tname in concrete_targets:
-                if not ok_feature_for(tname):
-                    continue
                 csv_p = csv_path_for(site_key, tname, feature, None)
                 if not csv_p.exists():
                     continue
@@ -446,9 +413,6 @@ TARGET_TYPES = ["Stroop", "Memory"]
 
 for target_type in TARGET_TYPES:
     for feature in FEATURES:
-        # rgo_age target types require features in ALLOWED_FOR_RGO_AGE
-        if target_type.endswith("_rgo_age") and feature not in ALLOWED_FOR_RGO_AGE:
-            continue
 
         # Common y-limits across all sites/sessions for this (target_type, feature)
         ylim = common_ylim_for_type(target_type, feature)
@@ -461,14 +425,9 @@ for target_type in TARGET_TYPES:
             if site_key == "Juelich":
                 for sess in JUELICH_SESSIONS:
                     for tname in concrete_targets:
-                        # (defensive) gate rgo_age again at concrete-target level
-                        if tname.endswith("_rgo_age") and feature not in ALLOWED_FOR_RGO_AGE:
-                            continue
                         # plot_one_joint(site_key, tname, feature, ylim=ylim, session=sess)
                         plot_one_lm(site_key, tname, feature, ylim=ylim, session=sess)
             else:
                 for tname in concrete_targets:
-                    if tname.endswith("_rgo_age") and feature not in ALLOWED_FOR_RGO_AGE:
-                        continue
                     # plot_one_joint(site_key, tname, feature, ylim=ylim)
                     plot_one_lm(site_key, tname, feature, ylim=ylim)

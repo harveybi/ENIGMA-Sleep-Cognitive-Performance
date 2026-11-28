@@ -14,7 +14,7 @@ log_path="${ENIGMA_SLEEP_ROOT}/Code/Out-of-sample_validation/combined_logs/prepr
 mkdir -p "$log_path"
 
 # Define the combinations of features and the target variable
-feature_combines=('Sleep' 'Cov' 'Sleep_Cov' 'Sleep_Shuffle_Cov' 'Brain' 'Sleep_Cov_Brain' 'Sleep_Cov_Brain_Shuffle')  # 'Sleep_APOE' 'Sleep_APOE_Shuffle' 'Sleep_Cov_APOE' 'Sleep_Cov_APOE_Shuffle' 'Sleep_Cov_Brain_APOE' 'Sleep_Cov_Brain_APOE_Shuffle'
+feature_combines=('Sleep' 'Cov' 'Sleep_Cov' 'Sleep_Shuffle_Cov' 'Brain' 'Sleep_Cov_Brain' 'Sleep_Cov_Brain_Shuffle' 'Sleep_APOE' 'Sleep_APOE_Shuffle' 'Sleep_Cov_APOE' 'Sleep_Cov_APOE_Shuffle' 'Sleep_Cov_Brain_APOE' 'Sleep_Cov_Brain_APOE_Shuffle')
 target='Stroop'
 
 # Loop over each feature combination to run the script and log outputs

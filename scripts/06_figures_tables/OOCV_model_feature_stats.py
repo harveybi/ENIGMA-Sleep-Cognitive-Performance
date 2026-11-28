@@ -25,14 +25,14 @@ base_dir = Path(PROJECT_ROOT + "/Code/Out-of-sample_validation/Results")
 
 site_list = ['EMC', 'Juelich', 'KI', 'Liege', 'Pitts', 'VETSA']
 
-target_list_EMC = ['Stroop', 'Stroop_rgo_age']
-target_list_KI = ['Memory', 'Memory_rgo_age']
-target_list_Liege = ['Stroop', 'Memory', 'Stroop_rgo_age', 'Memory_rgo_age']
-target_list_Pitts = ['Executive', 'Memory_Letter', 'Memory_Spatial', 'Executive_rgo_age', 'Memory_Letter_rgo_age', 'Memory_Spatial_rgo_age']
-target_list_VETSA = ['Stroop', 'Memory_Digit', 'Memory_Letter', 'Stroop_rgo_age', 'Memory_Digit_rgo_age', 'Memory_Letter_rgo_age']
+target_list_EMC = ['Stroop']
+target_list_KI = ['Memory']
+target_list_Liege = ['Stroop', 'Memory']
+target_list_Pitts = ['Memory_Letter', 'Memory_Spatial']
+target_list_VETSA = ['Stroop', 'Memory_Digit', 'Memory_Letter']
 
 session_list_Juelich = ['sess-1', 'sess-2', 'sess-SD']
-raw_target_list_Juelich = ['Memory_Letter', 'Memory_Letter_rgo_age', 'Memory_Spatial', 'Memory_Spatial_rgo_age']
+raw_target_list_Juelich = ['Memory_Letter', 'Memory_Spatial']
 
 target_list_Juelich = []
 for session in session_list_Juelich:

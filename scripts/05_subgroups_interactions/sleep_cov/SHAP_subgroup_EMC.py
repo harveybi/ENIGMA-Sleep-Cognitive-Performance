@@ -35,8 +35,6 @@ FEATURE_COMB = "Sleep_Cov"
 TARGET_TO_COLUMN = {
     "Stroop": "Stroop_Test",
     "Memory": "Memory_Test",
-    "Stroop_rgo_age": "Stroop_rgo_age",
-    "Memory_rgo_age": "Memory_rgo_age",
 }
 
 SLEEP_DUR_COLS = ["PSG_Sleep_Dur", "Self_Sleep_Dur"]

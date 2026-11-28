@@ -13,8 +13,8 @@ export NUMEXPR_NUM_THREADS=1
 export OMP_NUM_THREADS=1
 
 # Define feature combinations and targets
-feature_comb_list=("Sleep" "Cov" "Sleep_Cov" "Sleep_Shuffle_Cov" "Brain" "Sleep_Cov_Brain" "Sleep_Cov_Brain_Shuffle" "Sleep_APOE" "Sleep_APOE_Shuffle" "Sleep_Cov_APOE" "Sleep_Cov_APOE_Shuffle" "Sleep_Cov_Brain_APOE" "Sleep_Cov_Brain_APOE_Shuffle")
-target_list=("Stroop" "Memory" "Stroop_rgo_age" "Memory_rgo_age")
+feature_comb_list=("Sleep" "Cov" "Sleep_Cov" "Sleep_Shuffle_Cov" "Sleep_APOE" "Sleep_APOE_Shuffle" "Sleep_Cov_APOE" "Sleep_Cov_APOE_Shuffle")
+target_list=("Stroop" "Memory")
 
 # Directory for logs
 log_dir="${ENIGMA_SLEEP_ROOT}/Code/AutoGluon/combined_logs/SHIP/ml_pipeline"
@@ -23,11 +23,6 @@ script_path="${ENIGMA_SLEEP_REPO}/scripts/02_model_training/autogluon/AutoGluon_
 # Loop through feature combinations and targets
 for feature in "${feature_comb_list[@]}"; do
     for target in "${target_list[@]}"; do
-        # Apply condition: if the target contains '_rgo_age', limit the features
-        if [[ "$target" == *_rgo_age ]] && [[ "$feature" != "Sleep_Cov" && "$feature" != "Sleep_Cov_Brain" ]]; then
-            continue # Skip this iteration
-        fi
-
         # Define log file path
         log_file="${log_dir}/${target}_${feature}_log.txt"
 
