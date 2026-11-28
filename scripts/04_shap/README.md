@@ -12,4 +12,4 @@
 
 For Rotterdam, `external/EMC/` holds the SHAP-IQ script of the models with demographics and
 sleep. Arguments: `<feature_set> <target>`. The SHAP-IQ scripts distribute the computation over
-HTCondor with `joblib-htcondor`. Wrappers and generators: `hpc/condor/04_shap/`.
+HTCondor with `joblib-htcondor`.

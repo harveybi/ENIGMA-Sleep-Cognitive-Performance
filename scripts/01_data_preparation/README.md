@@ -15,6 +15,6 @@ as cell scripts (`# %%`) and were run interactively, top to bottom.
 | `Demo_info_EMC.py`, `sleep_KDE_EMC.py` | Rotterdam: demographic summary (Supplementary Table 1) and distributions of the sleep measurements (Supplementary Figure 1); `sleep_KDE_EMC.py` reads the density settings from the folder given by `--package_dir`. |
 | `templates/control_*.csv` | Column-name templates (header rows only) for the FreeSurfer tables. |
 
-The FreeSurfer jobs for Jülich are in `hpc/condor/01_data_preparation/juelich_freesurfer/`.
+For Jülich, FreeSurfer 7.4 was run per participant with `recon-all -s sub-<ID> -i <T1w image> -all`.
 
 Environment: any of the analysis environments (pandas, NumPy, matplotlib, seaborn).

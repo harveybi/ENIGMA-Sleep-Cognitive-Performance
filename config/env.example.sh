@@ -1,13 +1,7 @@
-# Copy this file, fill in the paths and `source` it before running scripts or submitting jobs.
+# Copy this file, fill in the paths and `source` it before running the scripts.
 
 # Workspace with Data/, Results/ and the generated artefacts (docs/workspace_layout.md)
 export ENIGMA_SLEEP_ROOT=/path/to/workspace
-
-# Root of this repository (needed by the HTCondor wrappers)
-export ENIGMA_SLEEP_REPO=/path/to/ENIGMA-Sleep-Cognitive-Performance
-
-# conda.sh of your conda installation (default: $HOME/miniforge3/etc/profile.d/conda.sh)
-# export CONDA_SH=/path/to/conda/etc/profile.d/conda.sh
 
 # Name of the HTCondor scheduler for scripts that use joblib-htcondor (optional)
 # export ENIGMA_SLEEP_HTCONDOR_POOL=scheduler.example.org

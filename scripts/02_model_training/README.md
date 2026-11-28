@@ -12,5 +12,3 @@ All scripts take `<feature_set> <target> [<n_cores>]` and write to
 | `xgboost/XGBoost_SHIP_htcondor.py` | XGBoost with Optuna tuning, nested cross-validation and final fit, all thirteen feature sets | `XGBoost` |
 | `baselines/<model>/<model>_SHIP_Stroop_NAI.py` | Dummy, linear, ridge, SVM (linear, rbf) and random forest regressors (julearn); sleep, demographics, brain and their combinations, and the sleep-shuffled control | `julearn` |
 | `baselines/rf/htcondor_rf_SHIP_Stroop_NAI.py` | Random forest with the grid search distributed over HTCondor | `julearn` |
-
-Wrappers and submit-file generators: `hpc/condor/02_model_training/`.

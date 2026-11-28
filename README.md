@@ -26,7 +26,6 @@ scripts/
     04_shap/                    SHAP and SHAP-IQ values (Greifswald and external cohorts)
     05_subgroups_interactions/  SHAP-based clustering, subgroup rules, interaction analysis
     06_figures_tables/          manuscript figures and tables
-hpc/condor/                     HTCondor wrappers and submit-file generators, mirroring scripts/
 envs/                           conda environment specifications
 config/env.example.sh           template for the environment variables
 docs/figure_map.md              which script produces which figure and table
@@ -93,8 +92,6 @@ No path is written in the scripts. Copy `config/env.example.sh`, fill it in and 
 | Variable | Needed by | Meaning |
 |---|---|---|
 | `ENIGMA_SLEEP_ROOT` | all scripts | workspace with the data and everything the scripts generate ([layout](docs/workspace_layout.md)) |
-| `ENIGMA_SLEEP_REPO` | HTCondor wrappers | root of this repository |
-| `CONDA_SH` | HTCondor wrappers | path to `conda.sh`; defaults to `$HOME/miniforge3/etc/profile.d/conda.sh` |
 | `ENIGMA_SLEEP_HTCONDOR_POOL` | scripts that distribute work with `joblib-htcondor` | name of the HTCondor scheduler; leave unset to use the local default |
 | `ENIGMA_SLEEP_JUELICH_MRI` | Jülich FreeSurfer scripts | folder with the Jülich BIDS datasets and FreeSurfer outputs |
 | `ENIGMA_SLEEP_SCHAEFER_GCS` | Jülich FreeSurfer scripts | folder with the Schaefer2018 FreeSurfer classifier files |
@@ -120,10 +117,10 @@ python scripts/02_model_training/autogluon/CV_AutoGluon_SHIP_Stroop_NAI_no_DK.py
    on SHAP values, learn subgroup rules, estimate subgroup-level interactions.
 6. **Figures and tables** (`scripts/06_figures_tables/`): see [docs/figure_map.md](docs/figure_map.md).
 
-On an HTCondor cluster, each `gen_submit_*.sh` in `hpc/condor/` writes a submit file whose
-jobs call the matching `run_*.sh` wrapper. The wrapper activates the conda environment and
-starts the Python script. The submit files use `getenv = True`, so the variables above have
-to be set in the shell that submits the jobs.
+On the cluster, each combination of feature set and target was one HTCondor job that
+activated the conda environment of the stage and started the script. The SHAP-IQ scripts and
+`htcondor_rf_SHIP_Stroop_NAI.py` distribute their work over HTCondor themselves, through
+`joblib-htcondor`.
 
 The scripts with `EMC` in their name were run at the Rotterdam site by the local team; only
 summary results were returned.

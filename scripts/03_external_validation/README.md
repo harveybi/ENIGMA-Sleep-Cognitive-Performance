@@ -18,4 +18,3 @@ Cohort folders: `EMC` (Rotterdam, Stroop test score only), `KI` (Stockholm), `Li
 argument.
 
 Arguments: `<feature_set> <target>`. Outputs: `Code/Out-of-sample_validation/Results/`.
-Wrappers: `hpc/condor/03_external_validation/`.
