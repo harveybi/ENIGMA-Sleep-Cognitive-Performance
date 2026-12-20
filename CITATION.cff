@@ -7,7 +7,7 @@ authors:
     given-names: "Hanwen"
   - name: "ENIGMA-Sleep Working Group"
 repository-code: "https://github.com/harveybi/ENIGMA-Sleep-Cognitive-Performance"
-license: MIT
+license-url: "https://github.com/harveybi/ENIGMA-Sleep-Cognitive-Performance/blob/main/LICENSE"
 preferred-citation:
   type: unpublished
   title: "Prediction of cognitive performance by demographics, sleep, and brain morphometry: machine learning findings from ENIGMA-Sleep Working Group"

@@ -160,7 +160,8 @@ The study was preregistered on the Open Science Framework: https://osf.io/nhbkq/
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT + NO CLAUDE License (`MITNC-1.0`), see [LICENSE](LICENSE): MIT-style terms for everyone except
+Anthropic, PBC.
 
 ## Citation
 
